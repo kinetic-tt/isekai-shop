@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="여기선 이게 전설급입니다. 에피소드별 소환 아이템 모아보기">
+<meta name="theme-color" content="#0e1629">
+<meta property="og:type" content="website">
+<meta property="og:title" content="이세계 쓸모상점">
+<meta property="og:description" content="여기선 이게 전설급입니다. 에피소드별 소환 아이템 모아보기">
+<meta property="og:url" content="https://lg45245808-netizen.github.io/isekai-shop/">
+<meta property="og:image" content="https://lg45245808-netizen.github.io/isekai-shop/logo.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<title>이세계 쓸모상점</title>
+<style>
+  /*
+    Concept options:
+    1) Parchment adventurer ledger (warm paper, ink)
+    2) Medieval wooden apothecary shelf (oak brown, glass bottles)
+    3) [CHOSEN] Holographic [차원 상점] guild window floating in twilight sky
+       (deep midnight blue ground #0E1629, antique gold double frame #E8C15A,
+        crisp glowing ivory text #F7F4EA, legendary gold badge #FACC15)
+       Matches the channel's exact status window aesthetic from EP001!
+  */
+  :root {
+    --bg: #0e1629;
+    --bg-deep: #090e1c;
+    --panel: rgba(20, 31, 56, 0.92);
+    --panel-soft: rgba(27, 41, 74, 0.72);
+    --gold: #e8c15a;
+    --gold-bright: #facc15;
+    --gold-dim: rgba(232, 193, 90, 0.34);
+    --cyan: #67d8ff;
+    --text: #f7f4ea;
+    --muted: #b6c2dc;
+    --coupang: #ef4444;
+    --naver: #22c55e;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background:
+      radial-gradient(circle at 20% 0%, rgba(74, 118, 214, 0.28), transparent 45%),
+      radial-gradient(circle at 85% 18%, rgba(232, 193, 90, 0.16), transparent 40%),
+      linear-gradient(180deg, #13203d 0%, var(--bg) 38%, var(--bg-deep) 100%);
+    color: var(--text);
+    font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+  }
+
+  body {
+    padding: max(18px, env(safe-area-inset-top)) 16px calc(36px + env(safe-area-inset-bottom));
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Guild window frame */
+  .frame {
+    position: relative;
+    background: var(--panel);
+    border: 1.5px solid var(--gold);
+    border-radius: 18px;
+    box-shadow:
+      0 14px 36px rgba(0, 0, 0, 0.45),
+      inset 0 0 0 1px rgba(255, 232, 163, 0.14),
+      0 0 24px rgba(103, 216, 255, 0.08);
+    padding: 20px 18px;
+  }
+
+  .frame::before, .frame::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-color: var(--gold-bright);
+    border-style: solid;
+    pointer-events: none;
+  }
+  .frame::before {
+    top: 7px; left: 7px;
+    border-width: 2px 0 0 2px;
+    border-top-left-radius: 6px;
+  }
+  .frame::after {
+    bottom: 7px; right: 7px;
+    border-width: 0 2px 2px 0;
+    border-bottom-right-radius: 6px;
+  }
+
+  /* Hero */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .avatar-ring {
+    padding: 4px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #facc15, #67d8ff, #e8c15a);
+    box-shadow: 0 8px 24px rgba(250, 204, 21, 0.28);
+  }
+
+  .avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    display: block;
+    object-fit: cover;
+    border: 2px solid var(--bg-deep);
+  }
+
+  h1 {
+    margin: 2px 0 0;
+    font-family: "Black Han Sans", "Pretendard", "Noto Sans KR", sans-serif;
+    font-size: clamp(28px, 6vw, 36px);
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    color: var(--gold-bright);
+    text-shadow: 0 2px 10px rgba(250, 204, 21, 0.22);
+  }
+
+  .slogan {
+    margin: 0;
+    font-size: 16px;
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .sub {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 4px;
+    width: 100%;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 46px;
+    padding: 0 18px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.12s ease;
+  }
+  .btn:active { transform: scale(0.97); }
+
+  .btn-yt {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    flex: 1 1 150px;
+    max-width: 220px;
+  }
+
+  .btn-mail {
+    background: rgba(232, 193, 90, 0.14);
+    color: var(--gold-bright);
+    border: 1.5px solid var(--gold);
+    flex: 1 1 150px;
+    max-width: 220px;
+  }
+
+  /* Disclosure box */
+  .notice {
+    background: rgba(250, 204, 21, 0.06);
+    border: 1px solid rgba(250, 204, 21, 0.28);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  /* Search & Filter */
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .search {
+    width: 100%;
+    min-height: 46px;
+    border-radius: 12px;
+    border: 1.5px solid var(--gold-dim);
+    background: var(--bg-deep);
+    color: var(--text);
+    padding: 0 14px;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+  }
+  .search:focus { border-color: var(--gold-bright); }
+  .search::placeholder { color: #7f90b3; }
+
+  .section-title {
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: "Black Han Sans", "Pretendard", "Noto Sans KR", sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--cyan);
+  }
+  .section-count {
+    font-family: "Pretendard", sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  /* Grid of items */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  @media (min-width: 600px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .item-card {
+    background: var(--panel-soft);
+    border: 1px solid var(--gold-dim);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .item-card.featured {
+    border: 1.5px solid var(--gold-bright);
+    box-shadow: 0 8px 26px rgba(250, 204, 21, 0.16);
+  }
+
+  .thumb-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 5 / 4;
+    background: #111b31;
+    overflow: hidden;
+  }
+
+  .thumb-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .thumb-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: linear-gradient(145deg, #162442, #0d1527);
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .badge-row {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+  }
+  .pill-ep {
+    background: rgba(9, 14, 28, 0.85);
+    color: var(--text);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  .pill-legendary {
+    background: linear-gradient(135deg, #fde047, #eab308);
+    color: #1c1300;
+  }
+  .pill-soon {
+    background: rgba(148, 163, 184, 0.28);
+    color: #e2e8f0;
+    border: 1px solid rgba(226, 232, 240, 0.35);
+  }
+
+  .item-body {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .item-code {
+    font-size: 12px;
+    color: var(--cyan);
+    font-weight: 700;
+  }
+
+  .item-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .item-desc {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    flex: 1;
+  }
+
+  .btn-buy {
+    margin-top: 6px;
+    width: 100%;
+    min-height: 46px;
+    border-radius: 11px;
+    font-size: 15px;
+    font-weight: 800;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #facc15, #e8b024);
+    color: #1c1400;
+    box-shadow: 0 4px 14px rgba(250, 204, 21, 0.26);
+  }
+  .btn-buy:active { transform: scale(0.98); }
+
+  .btn-disabled {
+    margin-top: 6px;
+    width: 100%;
+    min-height: 46px;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(148, 163, 184, 0.14);
+    color: var(--muted);
+    border: 1px dashed rgba(182, 194, 220, 0.35);
+  }
+
+  .contact-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+  .contact-box p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .email-text {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gold-bright);
+  }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: #8293b5;
+    padding-top: 4px;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Mandatory Affiliate Disclosure (compact, very top) -->
+    <div class="notice">
+      쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다.
+    </div>
+
+    <!-- Hero Guild Card -->
+    <header class="frame hero">
+      <div class="avatar-ring">
+        <img class="avatar" src="logo.jpg" alt="이세계 쓸모상점 로고">
+      </div>
+      <h1>이세계 쓸모상점</h1>
+      <p class="slogan">"여기선 이게 전설급입니다."</p>
+      <p class="sub">에피소드별 소환 아이템 모아보기 · 에르디아 차원 상점</p>
+      <div class="hero-actions">
+        <button class="btn btn-mail" type="button" id="openContact">소환 의뢰하기</button>
+        <a class="btn btn-yt" href="https://www.youtube.com/@%EC%9D%B4%EC%84%B8%EA%B3%84%EC%93%B8%EB%AA%A8%EC%83%81%EC%A0%90" target="_blank" rel="noopener">모험 보러 가기</a>
+      </div>
+    </header>
+
+    <!-- Item Catalog -->
+    <section class="frame">
+      <div class="section-title">
+        <span>[차원 상점] 소환 도감</span>
+        <span class="section-count" id="countLabel">총 2개</span>
+      </div>
+
+      <div class="controls" style="margin-bottom: 14px;">
+        <input class="search" id="searchInput" type="search" placeholder="화수나 아이템 이름으로 찾기 (예: EP001, 고무 닭)" aria-label="아이템 검색">
+      </div>
+
+      <div class="grid" id="itemGrid">
+        <!-- EP001 LIVE -->
+        <article class="item-card featured" data-keywords="ep001 1화 고무 닭 비명 지르는 고무 닭 legendary 전설 쿠팡">
+          <div class="thumb-wrap">
+            <img src="ep001_thumb.jpg" alt="EP001 비명 지르는 고무 닭">
+            <div class="badge-row">
+              <span class="pill pill-ep">EP001</span>
+              <span class="pill pill-legendary">LEGENDARY</span>
+            </div>
+          </div>
+          <div class="item-body">
+            <div class="item-code">ITEM-0001</div>
+            <h2 class="item-title">비명 지르는 고무 닭</h2>
+            <p class="item-desc">왕궁을 발칵 뒤집어 놓은 바로 그 전설급 아이템. 눌러 보면 왜 중독되는지 알게 됩니다.</p>
+            <a class="btn-buy" href="https://link.coupang.com/a/jGxT5E87Vs" target="_blank" rel="noopener">신성한 황금닭 사러 가기</a>
+          </div>
+        </article>
+
+        <!-- EP002 TEASER (SPOILER-FREE) -->
+        <article class="item-card" data-keywords="ep002 2화 비밀 준비중 미공개">
+          <div class="thumb-wrap">
+            <div class="thumb-placeholder">
+              <span style="font-size: 40px; color: #facc15; font-weight: 800;">?</span>
+              <span>EP002 공개 예정</span>
+            </div>
+            <div class="badge-row">
+              <span class="pill pill-ep">EP002</span>
+              <span class="pill pill-soon">소환 대기</span>
+            </div>
+          </div>
+          <div class="item-body">
+            <div class="item-code">ITEM-0002 · 소환 대기 중</div>
+            <h2 class="item-title">???</h2>
+            <p class="item-desc">다음 화에 소환될 의문의 아이템. 에피소드가 공개되면 정체와 링크가 열립니다.</p>
+            <div class="btn-disabled">공개 후 오픈</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      이세계 쓸모상점 · 차원 상점의 능력치·등급은 작품 속 허구 설정입니다.
+    </footer>
+  </div>
+
+  <!-- Compact Contact Modal -->
+  <div id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle" style="display:none; position:fixed; inset:0; background:rgba(5,9,18,0.72); z-index:50; align-items:center; justify-content:center; padding:20px;">
+    <div class="frame" style="width:100%; max-width:340px; text-align:center; padding:22px 18px;">
+      <div id="contactModalTitle" class="section-title" style="justify-content:center; margin-bottom:8px;">이세계 소환 의뢰</div>
+      <p style="margin:0 0 10px; font-size:13.5px; color:var(--muted);">이세계에 소환하고 싶은 물건이 있다면<br>아래 메일로 편하게 연락해 주세요.<br><span style="font-size:12px; color:#8fa1c4;">(협찬 · 광고 · 브랜드 협업 제안 · 길게 눌러 복사)</span></p>
+      <div class="email-text" id="contactEmail" style="user-select:text; -webkit-user-select:text; padding:10px 14px; border-radius:10px; background:#090e1c; border:1px solid rgba(232,193,90,0.45); display:inline-block; margin-bottom:14px;">onlysun07@kakao.com</div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button class="btn btn-mail" type="button" id="copyEmail" style="width:100%; max-width:none;">이메일 복사</button>
+        <a class="btn btn-yt" href="mailto:onlysun07@kakao.com" style="width:100%; max-width:none; flex:none;">메일 보내기</a>
+        <button class="btn btn-mail" type="button" id="closeContact" style="width:100%; max-width:none;">닫기</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const input = document.getElementById('searchInput');
+  const cards = Array.from(document.querySelectorAll('.item-card'));
+  const countLabel = document.getElementById('countLabel');
+
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    let visible = 0;
+    cards.forEach(card => {
+      const hay = (card.dataset.keywords + ' ' + card.textContent).toLowerCase();
+      const show = !q || hay.includes(q);
+      card.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    countLabel.textContent = '총 ' + visible + '개';
+  });
+
+  const modal = document.getElementById('contactModal');
+  document.getElementById('openContact').addEventListener('click', () => {
+    modal.style.display = 'flex';
+  });
+  document.getElementById('closeContact').addEventListener('click', () => {
+    modal.style.display = 'none';
+  });
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.style.display = 'none';
+  });
+
+  const emailAddr = 'onlysun07@kakao.com';
+  const copyBtn = document.getElementById('copyEmail');
+  const copyLabel = copyBtn.textContent;
+  let copyTimer = null;
+  function showCopied() {
+    copyBtn.textContent = '복사했어요!';
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => { copyBtn.textContent = copyLabel; }, 1600);
+  }
+  copyBtn.addEventListener('click', async () => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(emailAddr);
+        showCopied();
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = emailAddr;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) showCopied();
+      }
+    } catch (err) {
+      /* clipboard unavailable: email text stays selectable */
+    }
+  });
+</script>
+</body>
+</html>
