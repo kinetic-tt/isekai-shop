@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="preload" as="image" href="hero-banner.jpg">
+<link rel="preload" as="image" href="hero-banner-v5.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <title>이세계 쓸모상점</title>
@@ -107,7 +107,7 @@
     border-bottom-right-radius: 6px;
   }
 
-  /* Hero — V5 2.5D theatrical backdrop (hero-banner.jpg = EP001 V4F HALLREVEAL wide crop) */
+  /* Hero — V5 2.5D animated backdrop (hero-loop.mp4 — Veo loop — poster: hero-banner-v5.jpg) */
   .hero {
     display: flex;
     flex-direction: column;
@@ -123,11 +123,29 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background-image: url("hero-banner.jpg");
+    overflow: hidden;
+    background-image: url("hero-banner-v5.jpg");
     background-size: cover;
-    background-position: center 12%;
+    background-position: center 22%;
     background-repeat: no-repeat;
     pointer-events: none;
+  }
+
+  .hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center 22%;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-video {
+      display: none;
+    }
   }
 
   .hero-bg::after {
@@ -379,6 +397,22 @@
     color: #e2e8f0;
     border: 1px solid rgba(226, 232, 240, 0.35);
   }
+  .pill-holy {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    align-self: flex-start;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    color: #ffe88f;
+    background: radial-gradient(circle at 30% 20%, rgba(250, 204, 21, 0.30), rgba(9, 14, 28, 0.68) 72%);
+    border: 1px solid rgba(250, 204, 21, 0.85);
+    box-shadow: 0 0 10px rgba(250, 204, 21, 0.25), inset 0 0 6px rgba(250, 204, 21, 0.18);
+    text-shadow: 0 0 8px rgba(250, 204, 21, 0.45);
+  }
 
   .item-body {
     padding: 14px;
@@ -475,7 +509,11 @@
 
     <!-- Hero Guild Card -->
     <header class="frame hero">
-      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-bg" aria-hidden="true">
+        <video class="hero-video" autoplay loop muted playsinline preload="metadata" poster="hero-banner-v5.jpg">
+          <source src="hero-loop.mp4" type="video/mp4">
+        </video>
+      </div>
       <div class="avatar-ring">
         <img class="avatar" src="logo.jpg" alt="이세계 쓸모상점 로고">
       </div>
@@ -511,6 +549,7 @@
           </div>
           <div class="item-body">
             <div class="item-code">ITEM-0001</div>
+            <span class="pill pill-holy">✦ 신성한 황금 닭</span>
             <h2 class="item-title">비명 지르는 고무 닭</h2>
             <p class="item-desc">왕궁을 발칵 뒤집어 놓은 바로 그 전설급 아이템. 눌러 보면 왜 중독되는지 알게 됩니다.</p>
             <a class="btn-buy" href="https://link.coupang.com/a/jGxT5E87Vs" target="_blank" rel="noopener">신성한 황금닭 사러 가기</a>
