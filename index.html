@@ -142,9 +142,32 @@
     pointer-events: none;
   }
 
+  @media (max-width: 599px) {
+    .hero-bg {
+      background-image: none;
+    }
+    .hero-video {
+      object-fit: contain;
+      object-position: 50% 0%;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .hero-video {
       display: none;
+    }
+    .hero-bg {
+      background-image: url("hero-banner-v5.jpg");
+      background-size: cover;
+      background-position: center 22%;
+      background-repeat: no-repeat;
+    }
+  }
+
+  @media (max-width: 599px) and (prefers-reduced-motion: reduce) {
+    .hero-bg {
+      background-size: contain;
+      background-position: center top;
     }
   }
 
