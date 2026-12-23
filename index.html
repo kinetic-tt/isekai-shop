@@ -41,6 +41,37 @@
     --muted: #b6c2dc;
     --coupang: #ef4444;
     --naver: #22c55e;
+
+    /* ── Event Theme tokens — 기본값은 현재 라이브 화면과 100% 동일 ──
+       이벤트 테마는 EVENT_THEMES 설정에서 이 변수들만 덮어씁니다. */
+    --bg-top: #13203d;
+    --bg-glow-1: rgba(74, 118, 214, 0.28);
+    --bg-glow-2: rgba(232, 193, 90, 0.16);
+    --frame-shadow:
+      0 14px 36px rgba(0, 0, 0, 0.45),
+      inset 0 0 0 1px rgba(255, 232, 163, 0.14),
+      0 0 24px rgba(103, 216, 255, 0.08);
+    --hero-poster: url("hero-banner-v5.jpg");
+    --hero-overlay:
+      radial-gradient(120% 78% at 50% 0%, rgba(250, 204, 21, 0.14), transparent 55%),
+      linear-gradient(180deg, rgba(9, 14, 28, 0.22) 0%, rgba(9, 14, 28, 0.50) 40%, rgba(11, 17, 32, 0.86) 74%, rgba(9, 14, 28, 0.95) 100%);
+    --avatar-ring-bg: linear-gradient(135deg, #facc15, #67d8ff, #e8c15a);
+    --avatar-ring-shadow:
+      0 8px 24px rgba(250, 204, 21, 0.28),
+      0 0 0 5px rgba(9, 14, 28, 0.42),
+      0 0 26px rgba(250, 204, 21, 0.22);
+    --h1-shadow:
+      0 2px 10px rgba(250, 204, 21, 0.22),
+      0 3px 16px rgba(9, 14, 28, 0.9);
+    --notice-bg: rgba(250, 204, 21, 0.06);
+    --notice-border: rgba(250, 204, 21, 0.28);
+    --btn-mail-bg: rgba(232, 193, 90, 0.14);
+    --buy-bg: linear-gradient(135deg, #facc15, #e8b024);
+    --buy-shadow: 0 4px 14px rgba(250, 204, 21, 0.26);
+    --featured-shadow: 0 8px 26px rgba(250, 204, 21, 0.16);
+    --thumb-bg: #111b31;
+    --placeholder-bg: linear-gradient(145deg, #162442, #0d1527);
+    --placeholder-text: #7f90b3;
   }
 
   * {
@@ -53,9 +84,9 @@
     padding: 0;
     min-height: 100%;
     background:
-      radial-gradient(circle at 20% 0%, rgba(74, 118, 214, 0.28), transparent 45%),
-      radial-gradient(circle at 85% 18%, rgba(232, 193, 90, 0.16), transparent 40%),
-      linear-gradient(180deg, #13203d 0%, var(--bg) 38%, var(--bg-deep) 100%);
+      radial-gradient(circle at 20% 0%, var(--bg-glow-1), transparent 45%),
+      radial-gradient(circle at 85% 18%, var(--bg-glow-2), transparent 40%),
+      linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 38%, var(--bg-deep) 100%);
     color: var(--text);
     font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, -apple-system, sans-serif;
     line-height: 1.5;
@@ -80,10 +111,7 @@
     background: var(--panel);
     border: 1.5px solid var(--gold);
     border-radius: 18px;
-    box-shadow:
-      0 14px 36px rgba(0, 0, 0, 0.45),
-      inset 0 0 0 1px rgba(255, 232, 163, 0.14),
-      0 0 24px rgba(103, 216, 255, 0.08);
+    box-shadow: var(--frame-shadow);
     padding: 20px 18px;
   }
 
@@ -124,7 +152,7 @@
     inset: 0;
     z-index: -1;
     overflow: hidden;
-    background-image: url("hero-banner-v5.jpg");
+    background-image: var(--hero-poster);
     background-size: cover;
     background-position: center 22%;
     background-repeat: no-repeat;
@@ -157,7 +185,7 @@
       display: none;
     }
     .hero-bg {
-      background-image: url("hero-banner-v5.jpg");
+      background-image: var(--hero-poster);
       background-size: cover;
       background-position: center 22%;
       background-repeat: no-repeat;
@@ -175,9 +203,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background:
-      radial-gradient(120% 78% at 50% 0%, rgba(250, 204, 21, 0.14), transparent 55%),
-      linear-gradient(180deg, rgba(9, 14, 28, 0.22) 0%, rgba(9, 14, 28, 0.50) 40%, rgba(11, 17, 32, 0.86) 74%, rgba(9, 14, 28, 0.95) 100%);
+    background: var(--hero-overlay);
   }
 
   @media (min-width: 600px) {
@@ -189,11 +215,8 @@
   .avatar-ring {
     padding: 4px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #facc15, #67d8ff, #e8c15a);
-    box-shadow:
-      0 8px 24px rgba(250, 204, 21, 0.28),
-      0 0 0 5px rgba(9, 14, 28, 0.42),
-      0 0 26px rgba(250, 204, 21, 0.22);
+    background: var(--avatar-ring-bg);
+    box-shadow: var(--avatar-ring-shadow);
   }
 
   .avatar {
@@ -212,9 +235,7 @@
     font-weight: 400;
     letter-spacing: 0.5px;
     color: var(--gold-bright);
-    text-shadow:
-      0 2px 10px rgba(250, 204, 21, 0.22),
-      0 3px 16px rgba(9, 14, 28, 0.9);
+    text-shadow: var(--h1-shadow);
   }
 
   .slogan {
@@ -270,7 +291,7 @@
   }
 
   .btn-mail {
-    background: rgba(232, 193, 90, 0.14);
+    background: var(--btn-mail-bg);
     color: var(--gold-bright);
     border: 1.5px solid var(--gold);
     flex: 1 1 150px;
@@ -279,8 +300,8 @@
 
   /* Disclosure box */
   .notice {
-    background: rgba(250, 204, 21, 0.06);
-    border: 1px solid rgba(250, 204, 21, 0.28);
+    background: var(--notice-bg);
+    border: 1px solid var(--notice-border);
     border-radius: 10px;
     padding: 8px 12px;
     font-size: 12px;
@@ -309,7 +330,7 @@
     outline: none;
   }
   .search:focus { border-color: var(--gold-bright); }
-  .search::placeholder { color: #7f90b3; }
+  .search::placeholder { color: var(--placeholder-text); }
 
   .section-title {
     margin: 0 0 12px;
@@ -355,14 +376,14 @@
 
   .item-card.featured {
     border: 1.5px solid var(--gold-bright);
-    box-shadow: 0 8px 26px rgba(250, 204, 21, 0.16);
+    box-shadow: var(--featured-shadow);
   }
 
   .thumb-wrap {
     position: relative;
     width: 100%;
     aspect-ratio: 5 / 4;
-    background: #111b31;
+    background: var(--thumb-bg);
     overflow: hidden;
   }
 
@@ -381,7 +402,7 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    background: linear-gradient(145deg, #162442, #0d1527);
+    background: var(--placeholder-bg);
     color: var(--muted);
     font-size: 14px;
     font-weight: 600;
@@ -477,9 +498,9 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    background: linear-gradient(135deg, #facc15, #e8b024);
+    background: var(--buy-bg);
     color: #1c1400;
-    box-shadow: 0 4px 14px rgba(250, 204, 21, 0.26);
+    box-shadow: var(--buy-shadow);
   }
   .btn-buy:active { transform: scale(0.98); }
 
@@ -521,6 +542,47 @@
     color: #8293b5;
     padding-top: 4px;
   }
+
+  /* ── Event Theme: 상단 시즌 리본 배지 (기본 테마에서는 hidden → 영향 0) ── */
+  .season-ribbon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--ribbon-border, rgba(155, 220, 255, 0.55));
+    background: var(--ribbon-bg, linear-gradient(90deg, rgba(155, 220, 255, 0.16), rgba(232, 193, 90, 0.16)));
+    background-size: 220% 100%;
+    color: var(--ribbon-text, #eaf6ff);
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+    text-align: center;
+    text-shadow: 0 0 10px rgba(155, 220, 255, 0.4);
+    box-shadow: 0 0 18px rgba(155, 220, 255, 0.12), inset 0 0 12px rgba(255, 255, 255, 0.05);
+  }
+  .season-ribbon[hidden] { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .season-ribbon { animation: ribbonSheen 7s ease-in-out infinite; }
+    @keyframes ribbonSheen {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+  }
+
+  /* ── Event Theme: 눈송이·겨울빛 반짝임 캔버스 (기본 테마에서는 hidden) ── */
+  .theme-fx {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+    z-index: 4;
+  }
+  .theme-fx[hidden] { display: none; }
 </style>
 </head>
 <body>
@@ -529,6 +591,9 @@
     <div class="notice">
       쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다.
     </div>
+
+    <!-- Event theme season ribbon badge (기본 테마에서는 hidden → 레이아웃 영향 0) -->
+    <div class="season-ribbon" id="seasonRibbon" hidden></div>
 
     <!-- Hero Guild Card -->
     <header class="frame hero">
@@ -606,6 +671,9 @@
     </footer>
   </div>
 
+  <!-- Event theme FX canvas (snow / winter glint) — 기본 테마에서는 hidden -->
+  <canvas class="theme-fx" id="themeFx" aria-hidden="true" hidden></canvas>
+
   <!-- Compact Contact Modal -->
   <div id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle" style="display:none; position:fixed; inset:0; background:rgba(5,9,18,0.72); z-index:50; align-items:center; justify-content:center; padding:20px;">
     <div class="frame" style="width:100%; max-width:340px; text-align:center; padding:22px 18px;">
@@ -680,6 +748,272 @@
       /* clipboard unavailable: email text stays selectable */
     }
   });
+</script>
+
+<script>
+  /* ══════════════════════════════════════════════════════════════════════
+     EVENT THEME SYSTEM — 이세계 쓸모상점 홈페이지
+     ─ 새 테마 추가: EVENT_THEMES 에 객체 1블록만 추가하면 끝.
+     ─ 자동 적용: enabled:true 이고 start~end (YYYY-MM-DD, KST 양끝 포함) 안이면
+       자동 적용, 기간이 끝나면 default 로 자동 복귀.
+     ─ 미리보기: ?theme=<id>  (기간·enabled 무관하게 즉시 적용)
+       예) https://kinetic-tt.github.io/isekai-shop/?theme=winter_festival
+     ─ 교체 슬롯: slots.heroVideo / heroPoster / logo  (null 이면 기본 자산 유지,
+       themes/<id>/ 에 파일을 넣고 경로만 연결하면 됨)
+     ══════════════════════════════════════════════════════════════════════ */
+  const EVENT_THEMES = {
+    default: {
+      label: '기본',
+      enabled: true, start: null, end: null, priority: 0,
+      bannerNote: null, text: null, themeColor: null,
+      vars: {}, slots: {}, effect: null
+    },
+
+    winter_festival: {
+      label: '겨울빛 축제',
+      enabled: false,        // ← 사용자 승인 후 true + start/end 를 넣으면 자동 적용
+      start: null,           // 예: '2026-12-24' (KST, 이 날 포함)
+      end: null,             // 예: '2027-01-04' (KST, 이 날 포함)
+      priority: 10,
+      bannerNote: '✦ 겨울빛 축제 시즌',
+      themeColor: '#0b1930',
+      text: null,            // 예: { slogan: '...', sub: '...' } — null 이면 기존 문구 유지
+      vars: {
+        '--bg': '#0b1930',
+        '--bg-deep': '#060f1f',
+        '--bg-top': '#102a4d',
+        '--bg-glow-1': 'rgba(120, 196, 255, 0.30)',
+        '--bg-glow-2': 'rgba(232, 193, 90, 0.14)',
+        '--panel': 'rgba(13, 28, 54, 0.92)',
+        '--panel-soft': 'rgba(19, 39, 74, 0.72)',
+        '--gold': '#e8c15a',
+        '--gold-bright': '#ffd966',
+        '--gold-dim': 'rgba(232, 193, 90, 0.32)',
+        '--cyan': '#9bdcff',
+        '--text': '#f5f8ff',
+        '--muted': '#b9cbe6',
+        '--frame-shadow': '0 14px 36px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(186, 226, 255, 0.16), 0 0 28px rgba(155, 220, 255, 0.14)',
+        '--hero-overlay': 'radial-gradient(120% 78% at 50% 0%, rgba(155, 220, 255, 0.18), transparent 55%), linear-gradient(180deg, rgba(6, 15, 31, 0.24) 0%, rgba(6, 15, 31, 0.52) 40%, rgba(8, 22, 44, 0.88) 74%, rgba(6, 15, 31, 0.96) 100%)',
+        '--avatar-ring-bg': 'linear-gradient(135deg, #bfe4ff, #ffd966, #7cc8ff)',
+        '--avatar-ring-shadow': '0 8px 24px rgba(155, 220, 255, 0.30), 0 0 0 5px rgba(6, 15, 31, 0.45), 0 0 28px rgba(232, 193, 90, 0.22)',
+        '--h1-shadow': '0 2px 12px rgba(255, 217, 102, 0.24), 0 3px 16px rgba(6, 15, 31, 0.92)',
+        '--notice-bg': 'rgba(155, 220, 255, 0.08)',
+        '--notice-border': 'rgba(155, 220, 255, 0.35)',
+        '--btn-mail-bg': 'rgba(155, 220, 255, 0.12)',
+        '--buy-bg': 'linear-gradient(135deg, #ffd966, #e8b024)',
+        '--buy-shadow': '0 4px 14px rgba(255, 217, 102, 0.28)',
+        '--featured-shadow': '0 8px 26px rgba(155, 220, 255, 0.20)',
+        '--thumb-bg': '#0c1c36',
+        '--placeholder-bg': 'linear-gradient(145deg, #14305a, #0a1830)',
+        '--placeholder-text': '#8ea6cb',
+        '--ribbon-border': 'rgba(155, 220, 255, 0.55)',
+        '--ribbon-bg': 'linear-gradient(90deg, rgba(155, 220, 255, 0.18), rgba(255, 217, 102, 0.16), rgba(155, 220, 255, 0.18))',
+        '--ribbon-text': '#eaf6ff'
+      },
+      slots: {
+        heroVideo: null,   // 예: 'themes/winter_festival/hero-loop.mp4'
+        heroPoster: null,  // 예: 'themes/winter_festival/hero-banner.jpg'
+        logo: null         // 예: 'themes/winter_festival/logo.jpg'
+      },
+      effect: 'snow'
+    }
+
+    /* ── 다음 이벤트는 아래 예시 1블록을 복사해 위에 추가하면 끝 ──────────
+    spring_blossom: {
+      label: '봄꽃 소환제', enabled: false, start: null, end: null, priority: 10,
+      bannerNote: '✿ 봄꽃 소환제 시즌', themeColor: '#132033', text: null,
+      vars: { '--bg': '#0f1b30', '--cyan': '#a8e6c1', '--gold-bright': '#ffe08a' },
+      slots: { heroVideo: null, heroPoster: null, logo: null },
+      effect: 'petal'
+    },
+    summer_beach: { ... }, demon_night: { ... }, milestone: { ... }
+    ─────────────────────────────────────────────────────────────────── */
+  };
+
+  (function () {
+    const THEMES = EVENT_THEMES;
+    const root = document.documentElement;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    // KST(Asia/Seoul) 기준 오늘 날짜 'YYYY-MM-DD'
+    function kstToday() {
+      return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).format(new Date());
+    }
+
+    function resolveThemeId() {
+      let requested = '';
+      try { requested = (new URLSearchParams(location.search).get('theme') || '').trim(); } catch (e) {}
+      // ?theme=<id> 미리보기: enabled·기간과 무관하게 즉시 적용
+      if (requested && Object.prototype.hasOwnProperty.call(THEMES, requested)) return requested;
+      // 자동 활성화: enabled 이고 오늘이 start~end(양끝 포함) 안이면 priority 최고 테마 적용
+      const today = kstToday();
+      let bestId = 'default';
+      let bestPri = -Infinity;
+      for (const id of Object.keys(THEMES)) {
+        if (id === 'default') continue;
+        const t = THEMES[id];
+        if (!t || !t.enabled || !t.start || !t.end) continue;
+        if (today < t.start || today > t.end) continue;
+        const pri = typeof t.priority === 'number' ? t.priority : 0;
+        if (pri > bestPri) { bestPri = pri; bestId = id; }
+      }
+      return bestId;
+    }
+
+    const themeId = resolveThemeId();
+    const theme = THEMES[themeId] || THEMES.default;
+
+    // 1) 테마 식별자 + CSS 변수
+    if (themeId !== 'default') root.setAttribute('data-theme', themeId);
+    if (theme.vars) {
+      for (const key of Object.keys(theme.vars)) {
+        if (theme.vars[key] != null) root.style.setProperty(key, theme.vars[key]);
+      }
+    }
+
+    // 2) 문구(선택)
+    if (theme.text) {
+      const map = { title: 'h1', slogan: '.slogan', sub: '.sub' };
+      for (const k of Object.keys(map)) {
+        if (theme.text[k]) {
+          const el = document.querySelector(map[k]);
+          if (el) el.textContent = theme.text[k];
+        }
+      }
+    }
+
+    // 3) 상단 시즌 리본 배지 (쿠팡 대가성 문구 바로 아래에 붙음)
+    if (theme.bannerNote) {
+      const ribbon = document.getElementById('seasonRibbon');
+      if (ribbon) { ribbon.textContent = theme.bannerNote; ribbon.hidden = false; }
+    }
+
+    // 4) 이미지/영상 교체 슬롯
+    const slots = theme.slots || {};
+    if (slots.heroPoster) {
+      root.style.setProperty('--hero-poster', 'url("' + slots.heroPoster + '")');
+      const video = document.querySelector('.hero-video');
+      if (video) video.setAttribute('poster', slots.heroPoster);
+    }
+    if (slots.heroVideo) {
+      const video = document.querySelector('.hero-video');
+      const source = video && video.querySelector('source');
+      if (source) {
+        source.setAttribute('src', slots.heroVideo);
+        if (video) video.load();
+      }
+    }
+    if (slots.logo) {
+      const avatar = document.querySelector('.avatar');
+      if (avatar) avatar.setAttribute('src', slots.logo);
+    }
+
+    // 5) theme-color 메타
+    if (theme.themeColor) {
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme.themeColor);
+    }
+
+    // 6) 효과: 가벼운 Canvas 눈송이 + 겨울빛 반짝임 (prefers-reduced-motion 존중)
+    if (themeId !== 'default' && theme.effect === 'snow') startSnowFx();
+
+    function startSnowFx() {
+      const canvas = document.getElementById('themeFx');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      const TAU = Math.PI * 2;
+      const rand = (a, b) => a + Math.random() * (b - a);
+      let w = 0, h = 0, dpr = 1, flakes = [], raf = 0, tick = 0, running = false, rzTimer = 0;
+
+      function rebuild() {
+        const count = Math.max(18, Math.min(56, Math.round(w / 15)));
+        flakes = [];
+        for (let i = 0; i < count; i++) {
+          const gold = i % 6 === 0;  // 6개 중 1개는 골드 글린트(겨울빛 반짝임)
+          flakes.push({
+            x: rand(0, w), y: rand(-h, h),
+            r: gold ? rand(0.9, 1.7) : rand(0.9, 2.3),
+            vy: gold ? rand(0.04, 0.14) : rand(0.22, 0.8),
+            amp: rand(0.2, 0.55), phase: rand(0, TAU),
+            tw: rand(0.012, 0.032), gold: gold
+          });
+        }
+      }
+
+      function resize() {
+        w = window.innerWidth; h = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.round(w * dpr));
+        canvas.height = Math.max(1, Math.round(h * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        rebuild();
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        tick += 1;
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          f.y += f.vy;
+          f.x += Math.sin(tick * 0.012 + f.phase) * f.amp * 0.35;
+          if (f.y > h + 6) { f.y = -6; f.x = rand(0, w); }
+          if (f.x < -6) f.x = w + 6; else if (f.x > w + 6) f.x = -6;
+          const wave = 0.5 + 0.5 * Math.sin(tick * f.tw + f.phase);
+          if (f.gold) {
+            const a = 0.10 + 0.72 * wave * wave;
+            ctx.fillStyle = 'rgba(255, 217, 102, ' + a.toFixed(3) + ')';
+            ctx.beginPath(); ctx.arc(f.x, f.y, f.r * (1.6 + wave), 0, TAU); ctx.fill();
+            ctx.fillStyle = 'rgba(255, 244, 214, ' + Math.min(1, a + 0.12).toFixed(3) + ')';
+            ctx.beginPath(); ctx.arc(f.x, f.y, f.r * 0.55, 0, TAU); ctx.fill();
+          } else {
+            const a = 0.28 + 0.38 * wave;
+            ctx.fillStyle = 'rgba(222, 240, 255, ' + a.toFixed(3) + ')';
+            ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, TAU); ctx.fill();
+          }
+        }
+        raf = window.requestAnimationFrame(draw);
+      }
+
+      function start() {
+        if (running || reduceMotion.matches || document.hidden) return;
+        canvas.hidden = false;
+        resize();
+        running = true;
+        raf = window.requestAnimationFrame(draw);
+      }
+
+      function stop() {
+        if (raf) { window.cancelAnimationFrame(raf); raf = 0; }
+        running = false;
+        ctx.clearRect(0, 0, w, h);
+        canvas.hidden = true;
+      }
+
+      window.addEventListener('resize', function () {
+        if (!running) return;
+        clearTimeout(rzTimer);
+        rzTimer = setTimeout(resize, 150);
+      }, { passive: true });
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+          if (raf) { window.cancelAnimationFrame(raf); raf = 0; }
+        } else if (running && !raf) {
+          raf = window.requestAnimationFrame(draw);
+        }
+      });
+
+      function onReduceChange() {
+        if (reduceMotion.matches) stop(); else start();
+      }
+      if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', onReduceChange);
+
+      start();
+    }
+  })();
 </script>
 </body>
 </html>
