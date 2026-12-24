@@ -16,8 +16,10 @@
     var q = new URLSearchParams(location.search);
     var f = document.getElementById('f');
     var tab = q.get('tab') || 'chars';
-    f.src = 'index.html' + (tab === 'chars' ? '#chars' : '');
-    f.addEventListener('load', function () {
+    var started = false;
+    function boot() {
+      if (started) return;
+      started = true;
       var w = f.contentWindow, d = f.contentDocument;
       var cardId = q.get('card');
       var pinIdx = parseInt(q.get('pin') || '-1', 10);
@@ -44,7 +46,14 @@
           w.scrollTo(0, parseInt(y, 10));
         }
       }, 900);
-    });
+    }
+    f.addEventListener('load', boot);
+    f.src = 'index.html' + (tab === 'chars' ? '#chars' : '');
+    setTimeout(function () {
+      try {
+        if (f.contentDocument && f.contentDocument.readyState === 'complete' && f.contentWindow.location.href.indexOf('index.html') >= 0) boot();
+      } catch (e) {}
+    }, 1500);
   })();
 </script>
 </body>
