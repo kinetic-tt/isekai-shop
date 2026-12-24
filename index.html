@@ -1316,6 +1316,41 @@
     }
   ];
 
+  function ep3(n) { return 'EP' + String(n).padStart(3, '0'); }
+
+  const itemGrid = document.getElementById('itemGrid');
+  const charGrid = document.getElementById('charGrid');
+  const countLabel = document.getElementById('countLabel');
+  const charCountLabel = document.getElementById('charCountLabel');
+  const input = document.getElementById('searchInput');
+
+  function renderItems() {
+    itemGrid.innerHTML = ITEMS.map((it) => {
+      const open = it.ep <= PUBLISHED_EPISODE;
+      const ep = ep3(it.ep);
+      if (!open) {
+        return '<article class="item-card" data-keywords="' + ep.toLowerCase() + ' 공개 예정 미공개">'
+          + '<div class="thumb-wrap"><div class="thumb-placeholder"><span style="font-size: 40px; color: #facc15; font-weight: 800;">?</span><span>' + ep + ' 공개 예정</span></div>'
+          + '<div class="badge-row"><span class="pill pill-ep">' + ep + '</span><span class="pill pill-soon">소환 대기</span></div></div>'
+          + '<div class="item-body"><div class="item-code">' + it.code + ' · 소환 대기 중</div><h2 class="item-title">???</h2>'
+          + '<p class="item-desc">다음 화에 소환될 의문의 아이템. 에피소드가 공개되면 정체와 링크가 열립니다.</p>'
+          + '<div class="btn-disabled">공개 후 오픈</div></div></article>';
+      }
+      const thumb = it.img
+        ? '<img src="' + it.img + '" alt="' + ep + ' ' + it.title + '">'
+        : '<div class="thumb-placeholder"><span style="font-size: 40px; color: #facc15; font-weight: 800;">✦</span><span>' + it.title + '</span></div>';
+      const action = it.link
+        ? '<a class="btn-buy" href="' + it.link + '" target="_blank" rel="noopener">' + it.cta + '</a>'
+        : '<div class="btn-disabled">링크 준비 중</div>';
+      return '<article class="item-card' + (it.featured ? ' featured' : '') + '" data-keywords="' + it.keywords + ' ' + ep.toLowerCase() + '">'
+        + '<div class="thumb-wrap">' + thumb
+        + '<div class="badge-row"><span class="pill pill-ep">' + ep + '</span><span class="pill ' + it.gradeClass + '">' + it.grade + '</span></div></div>'
+        + '<div class="item-body"><div class="item-code">' + it.code + '</div>'
+        + (it.holy ? '<span class="pill pill-holy">' + it.holy + '</span>' : '')
+        + '<h2 class="item-title">' + it.title + '</h2><p class="item-desc">' + it.desc + '</p>' + action + '</div></article>';
+    }).join('');
+  }
+
   /* 캐릭터별 현재 선택된 착장 인덱스 (기본 = 첫 공개 착장) */
   const activeOutfit = {};
 
