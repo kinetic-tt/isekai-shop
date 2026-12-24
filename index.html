@@ -486,6 +486,78 @@
     flex: 1;
   }
 
+  /* ── 아이템 도감 RPG 스테이터스 (길드 장비창 느낌 · 2열 컴팩트) ── */
+  .item-stats {
+    border: 1px solid rgba(232, 193, 90, 0.28);
+    border-radius: 10px;
+    background: linear-gradient(180deg, rgba(9, 14, 28, 0.62), rgba(20, 31, 56, 0.5));
+    box-shadow: inset 0 0 0 1px rgba(103, 216, 255, 0.06);
+    padding: 8px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .item-stats-title {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: var(--gold);
+  }
+  .item-stats-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(232, 193, 90, 0.5), transparent);
+  }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 10px;
+  }
+  .stat-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    column-gap: 6px;
+    row-gap: 3px;
+    min-width: 0;
+  }
+  .stat-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .stat-val {
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--gold-bright);
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-bar {
+    grid-column: 1 / -1;
+    display: block;
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.18);
+    overflow: hidden;
+  }
+  .stat-bar i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--cyan), var(--gold-bright));
+  }
+  .stat-row.is-minus .stat-val { color: #f87171; }
+  .stat-row.is-minus .stat-bar i { background: linear-gradient(90deg, #f87171, #fb923c); }
+
   .btn-buy {
     margin-top: 6px;
     width: 100%;
@@ -856,6 +928,24 @@
     border: 1px solid rgba(232, 193, 90, 0.16);
     min-width: 0;
   }
+  .goods-pick {
+    flex: 1;
+    min-width: 0;
+    min-height: 40px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+  .goods-pick:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
   .goods-name {
     font-size: 12.5px;
     font-weight: 700;
@@ -864,6 +954,21 @@
     word-break: keep-all;
     min-width: 0;
   }
+  .goods-caret {
+    flex: none;
+    margin-left: auto;
+    font-size: 10px;
+    line-height: 1;
+    color: var(--muted);
+    opacity: 0.7;
+    transition: transform 0.15s ease, color 0.15s ease;
+  }
+  .goods-item.is-active {
+    background: rgba(250, 204, 21, 0.09);
+    border-color: rgba(232, 193, 90, 0.62);
+  }
+  .goods-item.is-active .goods-name { color: var(--gold-bright); }
+  .goods-item.is-active .goods-caret { transform: rotate(180deg); color: var(--gold-bright); opacity: 1; }
   .goods-state {
     flex: none;
     display: inline-flex;
@@ -987,8 +1092,9 @@
   /* ── 핀 탭 시 인라인 미니 팝업 ── */
   .pin-pop {
     display: flex;
-    align-items: center;
-    gap: 10px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
     padding: 10px 10px 10px 12px;
     border-radius: 10px;
     border: 1.5px solid var(--gold);
@@ -996,6 +1102,24 @@
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
   }
   .pin-pop[hidden] { display: none; }
+  .pin-pop-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  /* 이세계 한 줄 설화 — 팝업 하단 서브 텍스트 (1~2줄) */
+  .pin-pop-lore {
+    margin: 0;
+    padding: 1px 0 1px 8px;
+    border-left: 2px solid rgba(232, 193, 90, 0.5);
+    font-size: 11.5px;
+    font-style: italic;
+    line-height: 1.5;
+    letter-spacing: -0.1px;
+    color: #e6d6a8;
+    word-break: keep-all;
+  }
   .pin-pop-text {
     flex: 1;
     min-width: 0;
@@ -1134,6 +1258,12 @@
       desc: '왕궁을 발칵 뒤집어 놓은 바로 그 전설급 아이템. 눌러 보면 왜 중독되는지 알게 됩니다.',
       img: 'ep001_thumb.jpg', link: 'https://link.coupang.com/a/jGxT5E87Vs',
       cta: '신성한 황금닭 사러 가기', featured: true,
+      stats: [
+        { label: '어그로', v: 99 },
+        { label: '소음 피해', v: 40 },
+        { label: '체면', v: -25 },
+        { label: '신성 기운', v: 1 }
+      ],
       keywords: 'ep001 1화 고무 닭 비명 지르는 고무 닭 legendary 전설 신성한 황금 닭 쿠팡'
     },
     {
@@ -1142,6 +1272,12 @@
       desc: '누르면 삑삑! 소리가 나는 노란 오리 목욕 인형. 안개 늪에서 시선을 돌린 그 물건.',
       img: '', link: 'https://link.coupang.com/a/jIsxA7cjxQ',
       cta: '삑삑이 오리 사러 가기',
+      stats: [
+        { label: '삑삑함', v: 85 },
+        { label: '시선 끌기', v: 70 },
+        { label: '목욕 만족', v: 60 },
+        { label: '잠행', v: -30 }
+      ],
       keywords: 'ep002 2화 삑삑이 오리 목욕 인형 uncommon 초록 오리'
     },
     {
@@ -1150,6 +1286,12 @@
       desc: '앉으면 뿌웅! 장터를 공포에 빠뜨린 소리 나는 장난감 쿠션.',
       img: '', link: 'https://link.coupang.com/a/jIsK1jAEQ9',
       cta: '뿌웅 방귀 쿠션 사러 가기',
+      stats: [
+        { label: '혼란 유발', v: 80 },
+        { label: '웃음 유발', v: 75 },
+        { label: '품위', v: -40 },
+        { label: '소문 효과', v: 90 }
+      ],
       keywords: 'ep003 3화 뿌웅 방귀 쿠션 normal 장터'
     }
   ];
@@ -1165,9 +1307,9 @@
           image: 'assets/chars/c001_hyunwoo_out001.webp', imgW: 395, imgH: 941,
           note: '갈색 가죽 여행복 재킷 · 아이보리 이너 · 검은 카고 바지 · 브라운 부츠 · 가죽 크로스백',
           hotspots: [
-            { name: '가죽 크로스백', x: 28, y: 44.5, link: 'https://link.coupang.com/a/jJYXDUgi8i' },
-            { name: '야상 재킷', x: 31, y: 24, link: 'https://link.coupang.com/a/jJYRa0ptaT' },
-            { name: '카고 팬츠', x: 32, y: 61, link: 'https://link.coupang.com/a/jJY1VBgEBE' }
+            { name: '가죽 크로스백', x: 28, y: 44.5, link: 'https://link.coupang.com/a/jJYXDUgi8i', lore: '지갑과 차원 코인, 영수증이 뒤섞여 굴러다니는 가죽 주머니.' },
+            { name: '야상 재킷', x: 31, y: 24, link: 'https://link.coupang.com/a/jJYRa0ptaT', lore: '야근 끝내고 걸친 채로 차원을 넘어 버린 방풍 외투.' },
+            { name: '카고 팬츠', x: 32, y: 61, link: 'https://link.coupang.com/a/jJY1VBgEBE', lore: '퇴근할 때 입었던 바지인데, 이세계에서 주머니 덕을 톡톡히 보는 중.' }
           ]
         },
         {
@@ -1175,8 +1317,8 @@
           image: 'assets/chars/c001_hyunwoo_out002.webp', imgW: 941, imgH: 1672,
           note: '딥네이비 밴드칼라 셔츠 · 차콜 트라우저 · 브라운 앵클부츠 · 크로스백',
           hotspots: [
-            { name: '딥네이비 밴드칼라 셔츠', link: '' },
-            { name: '브라운 레이스업 앵클부츠', link: '' }
+            { name: '딥네이비 밴드칼라 셔츠', link: '', lore: '현실의 출근 셔츠. 여관 식탁에 앉으니 괜히 귀족 도련님처럼 보인다.' },
+            { name: '브라운 레이스업 앵클부츠', link: '', lore: '퇴근길을 지켜 온 앵클부츠. 이세계 돌길에도 의외로 발이 편하다.' }
           ]
         }
       ]
@@ -1191,8 +1333,8 @@
           image: 'assets/chars/c002_seria_out001.webp', imgW: 941, imgH: 1672,
           note: '백색·은색 경갑 · 푸른 망토 · 금 월계관 머리띠 · 은색 장검 · 차콜 시어 스타킹(HOS-002)',
           hotspots: [
-            { name: '리본 헤어핀', x: 65.9, y: 11.6, link: 'https://link.coupang.com/a/jJY4cEllRI' },
-            { name: '레이스업 부츠', x: 53.8, y: 80, link: 'https://link.coupang.com/a/jJZgEutXMG' }
+            { name: '리본 헤어핀', x: 65.9, y: 11.6, link: 'https://link.coupang.com/a/jJY4cEllRI', lore: '출정 전 앞머리 사수용으로 동여맨 기사단의 작은 붉은 매듭.' },
+            { name: '레이스업 부츠', x: 53.8, y: 80, link: 'https://link.coupang.com/a/jJZgEutXMG', lore: '왕도 외곽 장인이 발목 보호용으로 두 번 덧대어 꿰맨 가죽 장화.' }
           ]
         },
         {
@@ -1200,8 +1342,8 @@
           image: 'assets/chars/c002_seria_out002.webp', imgW: 941, imgH: 1672,
           note: '아이보리 블라우스 · 딥네이비 코르셋·스커트 · 롱부츠 · 살색 시어 스타킹(10~15D)',
           hotspots: [
-            { name: '살색 시어 스타킹(10~15D)', link: '' },
-            { name: '네이비 코르셋 벨트', link: '' }
+            { name: '살색 시어 스타킹(10~15D)', link: '', lore: '여관 휴식용으로 챙긴 열다섯 겹 안개. 얇을수록 조심하라는 게 기사단의 잔소리.' },
+            { name: '네이비 코르셋 벨트', link: '', lore: '여관에서도 허리는 조여야 직성이 풀리는 성기사의 가죽 허리띠.' }
           ]
         },
         {
@@ -1209,8 +1351,8 @@
           image: 'assets/chars/c002_seria_out003.webp', imgW: 941, imgH: 1672,
           note: '크림 후드 케이프 · 아이보리 캐주얼 원피스 · 커스 10D 커피 브라운 시어 스타킹(HOS-003)',
           hotspots: [
-            { name: '커피 브라운 10D 시어 스타킹', link: '' },
-            { name: '버건디 리본 헤어핀', link: '' }
+            { name: '커피 브라운 10D 시어 스타킹', link: '', lore: '장터 외출용 열 겹의 커피빛 안개. 걸을 때마다 발끝이 살짝 흐려진다.' },
+            { name: '버건디 리본 헤어핀', link: '', lore: '장터 나들이에 꽂은 버건디 매듭. 갑옷 벗은 날에도 머리만은 단정하게.' }
           ]
         }
       ]
@@ -1225,8 +1367,8 @@
           image: 'assets/chars/c005_mochi.webp', imgW: 1672, imgH: 941,
           note: '반투명 하늘색 · 둥글고 말랑한 몸 · 머리 위 작은 물방울 장식',
           hotspots: [
-            { name: '말랑 슬라임 무드등', link: 'https://link.coupang.com/a/jJZeVEc5g4' },
-            { name: '하늘색 슬라임 스퀴시', link: 'https://link.coupang.com/a/jJZjGrwvsW' }
+            { name: '말랑 슬라임 무드등', link: 'https://link.coupang.com/a/jJZeVEc5g4', lore: '어두운 창고 구석에서 말랑하게 빛을 품어내는 수면용 빛방울.' },
+            { name: '하늘색 슬라임 스퀴시', link: 'https://link.coupang.com/a/jJZjGrwvsW', lore: '누를 때마다 기분이 뽀글하고 풀린다는 말랑한 하늘색 탄성 구슬.' }
           ]
         }
       ]
@@ -1241,7 +1383,7 @@
           image: 'assets/chars/c008_hoback.webp', imgW: 1254, imgH: 1254,
           note: '뿔 없는 검은 턱시도 아기 고양이 · 흰 가슴 패치 · 작은 박쥐 날개 1쌍 · 스페이드 꼬리',
           hotspots: [
-            { name: '검은 고양이 키링', link: '' }
+            { name: '검은 고양이 키링', link: '', lore: '작은 박쥐 날개까지 똑 닮은 검은 고양이 열쇠고리. 가방에 달면 괜히 신비롭다.' }
           ]
         }
       ]
@@ -1256,8 +1398,8 @@
           image: 'assets/chars/c009_elina_out001.webp', imgW: 941, imgH: 1672,
           note: '크림 블라우스 · 포레스트 그린 코르셋 조끼 · 브라운 롱 스커트 · 포레스트그린 20D 시어 스타킹(HOS-007)',
           hotspots: [
-            { name: '데이지 헤어핀', x: 57.5, y: 10.5, link: '' },
-            { name: '포레스트그린 20D 시어', x: 54, y: 56, link: '' }
+            { name: '데이지 헤어핀', x: 57.5, y: 10.5, link: '', lore: '장터 잡화점 주인이 손님을 맞기 전 늘 꽂는 작은 데이지 꽃핀.' },
+            { name: '포레스트그린 20D 시어', x: 54, y: 56, link: '', lore: '숲빛 스무 겹 안개. 장터 햇볕을 받으면 초록빛으로 물든다.' }
           ]
         }
       ]
@@ -1272,8 +1414,8 @@
           image: 'assets/chars/c010_yuria_out001.webp', imgW: 941, imgH: 1672,
           note: '흑은색 경갑 · 짙은 남색 전투 스커트 · 딥 네이비 불투명 타이츠(HOS-001) · 아머드 니하이 부츠',
           hotspots: [
-            { name: '포니테일 리본', x: 36.5, y: 7.5, link: '' },
-            { name: '딥 네이비 타이츠', x: 39, y: 64, link: '' }
+            { name: '포니테일 리본', x: 36.5, y: 7.5, link: '', lore: '정찰 출발 전 흩날리는 머리칼을 단단히 묶는 짙은 남색 매듭.' },
+            { name: '딥 네이비 타이츠', x: 39, y: 64, link: '', lore: '밤 정찰용 불투명 타이츠. 어둠 속에서도 소리 없이 발을 옮기게 해 준다.' }
           ]
         }
       ]
@@ -1306,12 +1448,27 @@
       const action = it.link
         ? '<a class="btn-buy" href="' + it.link + '" target="_blank" rel="noopener">' + it.cta + '</a>'
         : '<div class="btn-disabled">링크 준비 중</div>';
+      const stats = (it.stats && it.stats.length)
+        ? '<div class="item-stats" aria-label="이세계 스테이터스">'
+          + '<div class="item-stats-title">✦ 아이템 스테이터스</div>'
+          + '<div class="stat-grid">'
+          + it.stats.map((s) => {
+              const minus = s.v < 0;
+              const pct = Math.min(100, Math.abs(s.v));
+              return '<div class="stat-row' + (minus ? ' is-minus' : '') + '">'
+                + '<span class="stat-label">' + s.label + '</span>'
+                + '<span class="stat-val">' + (s.v > 0 ? '+' : '') + s.v + '</span>'
+                + '<span class="stat-bar" aria-hidden="true"><i style="width: ' + pct + '%;"></i></span></div>';
+            }).join('')
+          + '</div></div>'
+        : '';
       return '<article class="item-card' + (it.featured ? ' featured' : '') + '" data-keywords="' + it.keywords + ' ' + ep.toLowerCase() + '">'
         + '<div class="thumb-wrap">' + thumb
         + '<div class="badge-row"><span class="pill pill-ep">' + ep + '</span><span class="pill ' + it.gradeClass + '">' + it.grade + '</span></div></div>'
         + '<div class="item-body"><div class="item-code">' + it.code + '</div>'
         + (it.holy ? '<span class="pill pill-holy">' + it.holy + '</span>' : '')
-        + '<h2 class="item-title">' + it.title + '</h2><p class="item-desc">' + it.desc + '</p>' + action + '</div></article>';
+        + '<h2 class="item-title">' + it.title + '</h2><p class="item-desc">' + it.desc + '</p>'
+        + stats + action + '</div></article>';
     }).join('');
   }
 
@@ -1322,8 +1479,10 @@
     const act = g.link
       ? '<a class="goods-link" href="' + g.link + '" target="_blank" rel="noopener">바로 보기</a>'
       : '<span class="goods-state" aria-disabled="true">링크 준비 중</span>';
-    return '<div class="pin-pop-text"><span class="pin-pop-kicker">이 아이템은?</span><strong class="pin-pop-name">' + g.name + '</strong></div>'
-      + act + '<button class="pin-pop-close" type="button" aria-label="아이템 정보 닫기">✕</button>';
+    const lore = g.lore ? '<p class="pin-pop-lore">' + g.lore + '</p>' : '';
+    return '<div class="pin-pop-head"><div class="pin-pop-text"><span class="pin-pop-kicker">이 아이템은?</span><strong class="pin-pop-name">' + g.name + '</strong></div>'
+      + act + '<button class="pin-pop-close" type="button" aria-label="아이템 정보 닫기">✕</button></div>'
+      + lore;
   }
 
   function charCardHTML(c) {
@@ -1368,11 +1527,15 @@
       return '<button class="pin" type="button" data-hotspot="' + i + '" style="left: ' + g.x + '%; top: ' + g.y + '%;" aria-label="' + g.name + ' 위치 보기" aria-expanded="false"><span class="pin-plus" aria-hidden="true">+</span></button>';
     }).join('');
 
-    const goods = outfit.hotspots.map((g) => {
+    const goods = outfit.hotspots.map((g, i) => {
       const act = g.link
         ? '<a class="goods-link" href="' + g.link + '" target="_blank" rel="noopener">보러 가기</a>'
         : '<span class="goods-state" aria-disabled="true">준비 중</span>';
-      return '<li class="goods-item"><span class="goods-name">' + g.name + '</span>' + act + '</li>';
+      return '<li class="goods-item" data-hotspot="' + i + '">'
+        + '<button class="goods-pick" type="button" data-hotspot="' + i + '" aria-expanded="false">'
+        + '<span class="goods-name">' + g.name + '</span>'
+        + '<span class="goods-caret" aria-hidden="true">▾</span></button>'
+        + act + '</li>';
     }).join('');
     const goodsBlock = outfit.hotspots.length
       ? '<div class="goods-label">비슷한 분위기 코디·소품</div><ul class="goods-list">' + goods + '</ul>'
@@ -1405,7 +1568,36 @@
     if (card && c) card.outerHTML = charCardHTML(c);
   }
 
-  /* 착장 전환 칩 · + 핀 · 핀 팝업 처리 */
+  /* 코디 아이템(핫스팟) 선택 — + 핀·코디 행 어느 쪽을 눌러도 같은 상세 팝업(설화 포함)이 열림 */
+  function selectHotspot(card, idx) {
+    const c = CHARACTERS.find((x) => x.id === card.dataset.char);
+    if (!c) return;
+    const outfit = c.outfits[parseInt(card.dataset.outfitIndex, 10)];
+    const g = outfit && outfit.hotspots[idx];
+    if (!g) return;
+    const pop = card.querySelector('.pin-pop');
+    const key = String(idx);
+    const wasOpen = !pop.hidden && pop.dataset.hotspot === key;
+    const active = wasOpen ? null : key;
+    card.querySelectorAll('.pin').forEach((p) => p.setAttribute('aria-expanded', String(p.dataset.hotspot === active)));
+    card.querySelectorAll('.goods-pick').forEach((b) => b.setAttribute('aria-expanded', String(b.dataset.hotspot === active)));
+    card.querySelectorAll('.goods-item').forEach((li) => li.classList.toggle('is-active', li.dataset.hotspot === active));
+    if (wasOpen) {
+      pop.hidden = true;
+      pop.innerHTML = '';
+      delete pop.dataset.hotspot;
+      return;
+    }
+    pop.innerHTML = pinPopHTML(g);
+    pop.dataset.hotspot = key;
+    pop.hidden = false;
+    const rect = pop.getBoundingClientRect();
+    if (rect.top < 8 || rect.bottom > window.innerHeight - 8) {
+      pop.scrollIntoView({ block: 'nearest' });
+    }
+  }
+
+  /* 착장 전환 칩 · + 핀 · 코디 행 · 핀 팝업 처리 */
   charGrid.addEventListener('click', (e) => {
     const chip = e.target.closest('.outfit-chip[data-outfit]');
     if (chip) {
@@ -1418,30 +1610,19 @@
     }
     const pin = e.target.closest('.pin');
     if (pin) {
-      const card = pin.closest('.char-card');
-      const c = CHARACTERS.find((x) => x.id === card.dataset.char);
-      const outfit = c.outfits[parseInt(card.dataset.outfitIndex, 10)];
-      const g = outfit.hotspots[parseInt(pin.dataset.hotspot, 10)];
-      const pop = card.querySelector('.pin-pop');
-      const wasOpen = pin.getAttribute('aria-expanded') === 'true' && !pop.hidden;
-      card.querySelectorAll('.pin').forEach((p) => p.setAttribute('aria-expanded', 'false'));
-      if (wasOpen) {
-        pop.hidden = true;
-        pop.innerHTML = '';
-      } else {
-        pin.setAttribute('aria-expanded', 'true');
-        pop.innerHTML = pinPopHTML(g);
-        pop.hidden = false;
-      }
+      selectHotspot(pin.closest('.char-card'), parseInt(pin.dataset.hotspot, 10));
+      return;
+    }
+    const pick = e.target.closest('.goods-pick');
+    if (pick) {
+      selectHotspot(pick.closest('.char-card'), parseInt(pick.dataset.hotspot, 10));
       return;
     }
     const closeBtn = e.target.closest('.pin-pop-close');
     if (closeBtn) {
       const card = closeBtn.closest('.char-card');
       const pop = card.querySelector('.pin-pop');
-      pop.hidden = true;
-      pop.innerHTML = '';
-      card.querySelectorAll('.pin').forEach((p) => p.setAttribute('aria-expanded', 'false'));
+      if (pop && pop.dataset.hotspot != null) selectHotspot(card, parseInt(pop.dataset.hotspot, 10));
     }
   });
 
