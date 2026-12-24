@@ -693,21 +693,31 @@
 
   .char-photo {
     position: relative;
-    flex: 0 0 40%;
-    max-width: 150px;
+    flex: 0 0 42%;
+    max-width: 160px;
     aspect-ratio: 9 / 16;
     border-radius: 10px;
     overflow: hidden;
     background: #f1f1f3;
     border: 1px solid rgba(232, 193, 90, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
-  .char-photo img {
+  .char-photo-inner { position: relative; flex: none; }
+  .char-photo-inner img {
     width: 100%;
     height: 100%;
     display: block;
     object-fit: contain;
   }
-  .char-photo img.fit-cover { object-fit: cover; }
+  .char-photo-inner img.fit-cover { object-fit: cover; }
+  .char-photo > img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+  }
 
   .char-card.is-locked .char-photo {
     background: radial-gradient(circle at 50% 30%, #23355c 0%, #0c1426 72%);
@@ -919,6 +929,138 @@
     white-space: nowrap;
   }
   .goods-link:active { transform: scale(0.97); }
+
+  /* ── 착장 전환 칩 (OUT-001 기본 / OUT-002 여관 / 🔒 EP00X 해금) ── */
+  .outfit-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .outfit-chip {
+    min-height: 40px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(232, 193, 90, 0.42);
+    background: rgba(9, 14, 28, 0.5);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: -0.1px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
+  }
+  .outfit-chip:active { transform: scale(0.97); }
+  .outfit-chip .outfit-chip-id { color: var(--cyan); font-size: 11px; }
+  .outfit-chip.is-active {
+    background: var(--buy-bg);
+    border-color: transparent;
+    color: #1c1400;
+    box-shadow: var(--buy-shadow);
+  }
+  .outfit-chip.is-active .outfit-chip-id { color: #4a3500; }
+  .outfit-chip.is-locked {
+    border-style: dashed;
+    border-color: rgba(182, 194, 220, 0.3);
+    background: rgba(9, 14, 28, 0.28);
+    color: var(--muted);
+    cursor: default;
+    font-weight: 700;
+  }
+  .outfit-chip:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+  /* ── + 핫스팟 핀 (무신사·핀터레스트 스타일 태그) ── */
+  .pin {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 1.5px solid #fff8e1;
+    background: radial-gradient(circle at 34% 30%, #fde047, #eab308 72%);
+    color: #1c1400;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 3;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(250, 204, 21, 0.25);
+    animation: pinPulse 2.4s ease-in-out infinite;
+  }
+  .pin::before {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+  }
+  .pin .pin-plus { pointer-events: none; transform: translateY(-0.5px); }
+  .pin[aria-expanded="true"] {
+    background: radial-gradient(circle at 34% 30%, #ffffff, #facc15 75%);
+    box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.45), 0 2px 10px rgba(0, 0, 0, 0.6);
+  }
+  .pin:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+  @keyframes pinPulse {
+    0%, 100% { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(250, 204, 21, 0.25); }
+    50% { box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55), 0 0 0 5px rgba(250, 204, 21, 0.1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pin { animation: none; }
+  }
+
+  /* ── 핀 탭 시 인라인 미니 팝업 ── */
+  .pin-pop {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 10px 10px 12px;
+    border-radius: 10px;
+    border: 1.5px solid var(--gold);
+    background: rgba(9, 14, 28, 0.92);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  }
+  .pin-pop[hidden] { display: none; }
+  .pin-pop-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .pin-pop-kicker {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    color: var(--cyan);
+  }
+  .pin-pop-name {
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--text);
+  }
+  .pin-pop-close {
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    border: 1px solid rgba(182, 194, 220, 0.3);
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .pin-pop-close:active { transform: scale(0.96); }
 </style>
 </head>
 <body>
@@ -979,7 +1121,7 @@
         <span class="section-count" id="charCountLabel">공개 0 / 0</span>
       </div>
 
-      <p class="panel-note">공개된 에피소드에 등장한 인물부터 순서대로 열립니다. 「비슷한 분위기 코디·소품」은 제휴 링크가 발급된 항목만 버튼이 켜집니다.</p>
+      <p class="panel-note">공개된 에피소드에 등장한 인물부터 순서대로 열립니다. 착장 칩으로 코디를 바꾸고, 사진 위 + 핀을 누르면 가방·상의·스타킹 등 아이템을 확인할 수 있어요. 제휴 링크가 발급된 항목만 버튼이 켜집니다.</p>
 
       <div class="char-grid" id="charGrid">
         <!-- CHARACTERS 데이터에서 JS 렌더링 · appear_ep <= PUBLISHED_EPISODE 만 공개 -->
@@ -1051,21 +1193,23 @@
     {
       id: 'C001', name: '강현우', appear_ep: 1,
       role: '남주인공 · 29세',
-      img: 'assets/chars/c001_hyunwoo_out001.jpg',
       intro: '이세계에 소환된 29세 직장인.\n[쓸모없는 차원 상점]의 주인.',
-      looks: [
+      outfits: [
         {
-          code: 'OUT-001', title: '기본 · 모험 여행복', appear_ep: 1,
+          id: 'OUT-001', chip: '기본', label: '기본 · 모험 여행복', appear_ep: 1,
+          image: 'assets/chars/c001_hyunwoo_out001.jpg', imgW: 395, imgH: 941,
           note: '갈색 가죽 여행복 재킷 · 아이보리 이너 · 검은 카고 바지 · 브라운 부츠 · 가죽 크로스백',
-          goods: [
-            { name: '빈티지 가죽 크로스백', link: '' },
-            { name: '카키 야상 재킷', link: '' }
+          hotspots: [
+            { name: '가죽 크로스백', x: 28, y: 44.5, link: '' },
+            { name: '야상 재킷', x: 31, y: 24, link: '' },
+            { name: '카고 팬츠', x: 32, y: 61, link: '' }
           ]
         },
         {
-          code: 'OUT-002', title: '마을 · 여관 휴식', appear_ep: 6,
+          id: 'OUT-002', chip: '여관', label: '마을 · 여관 휴식', appear_ep: 6,
+          image: 'assets/chars/c001_hyunwoo_out002.jpg', imgW: 700, imgH: 1244,
           note: '딥네이비 밴드칼라 셔츠 · 차콜 트라우저 · 브라운 앵클부츠 · 크로스백',
-          goods: [
+          hotspots: [
             { name: '딥네이비 밴드칼라 셔츠', link: '' },
             { name: '브라운 레이스업 앵클부츠', link: '' }
           ]
@@ -1075,29 +1219,32 @@
     {
       id: 'C002', name: '세리아', appear_ep: 1,
       role: '왕국 성기사 · 메인 여주인공',
-      img: 'assets/chars/c002_seria_out001.jpg',
       intro: '왕국의 성기사, 메인 여주인공.\n진지하지만 귀여운 것에 약한 허당.',
-      looks: [
+      outfits: [
         {
-          code: 'OUT-001', title: '기본 · 임무 (백은 경갑)', appear_ep: 1,
-          note: '백색·은색 경갑 · 푸른 망토 · 금 월계관 머리띠 · 은색 장검 · 차콜 시스루 스타킹(HOS-002)',
-          goods: [
-            { name: '리본 헤어핀', link: '' },
-            { name: '차콜 블랙 시스루 스타킹', link: '' }
+          id: 'OUT-001', chip: '기본', label: '기본 · 임무 (백은 경갑)', appear_ep: 1,
+          image: 'assets/chars/c002_seria_out001.jpg', imgW: 516, imgH: 941,
+          note: '백색·은색 경갑 · 푸른 망토 · 금 월계관 머리띠 · 은색 장검 · 차콜 시어 스타킹(HOS-002)',
+          hotspots: [
+            { name: '리본 헤어핀', x: 64.5, y: 12, link: '' },
+            { name: '시어 스타킹', x: 37, y: 57, link: '' },
+            { name: '레이스업 부츠', x: 61, y: 90, link: '' }
           ]
         },
         {
-          code: 'OUT-002', title: '일상 · 여관', appear_ep: 6,
+          id: 'OUT-002', chip: '여관', label: '일상 · 여관', appear_ep: 6,
+          image: 'assets/chars/c002_seria_out002.jpg', imgW: 700, imgH: 1244,
           note: '아이보리 블라우스 · 딥네이비 코르셋·스커트 · 롱부츠 · 살색 시어 스타킹(10~15D)',
-          goods: [
+          hotspots: [
             { name: '살색 시어 스타킹(10~15D)', link: '' },
             { name: '네이비 코르셋 벨트', link: '' }
           ]
         },
         {
-          code: 'OUT-003', title: '시장 · 외출', appear_ep: 7,
+          id: 'OUT-003', chip: '장터', label: '시장 · 외출', appear_ep: 7,
+          image: 'assets/chars/c002_seria_out003.jpg', imgW: 700, imgH: 1244,
           note: '크림 후드 케이프 · 아이보리 캐주얼 원피스 · 커스 10D 커피 브라운 시어 스타킹(HOS-003)',
-          goods: [
+          hotspots: [
             { name: '커피 브라운 10D 시어 스타킹', link: '' },
             { name: '버건디 리본 헤어핀', link: '' }
           ]
@@ -1107,12 +1254,13 @@
     {
       id: 'C005', name: '모찌', appear_ep: 1,
       role: '희귀 슬라임 · 마스코트',
-      img: 'assets/chars/c005_mochi.jpg',
       intro: '차원 상점과 연결된 희귀 슬라임.\n먹보·장난꾸러기, 말 대신 효과음으로 말한다.',
-      looks: [
+      outfits: [
         {
-          appear_ep: 1,
-          goods: [
+          id: 'BASE', chip: '기본', label: '기본 모습', appear_ep: 1,
+          image: 'assets/chars/c005_mochi.jpg', imgW: 414, imgH: 515,
+          note: '반투명 하늘색 · 둥글고 말랑한 몸 · 머리 위 작은 물방울 장식',
+          hotspots: [
             { name: '말랑 슬라임 무드등', link: '' },
             { name: '하늘색 슬라임 스퀴시', link: '' }
           ]
@@ -1122,13 +1270,13 @@
     {
       id: 'C008', name: '호박이', appear_ep: 3,
       role: '공식 반려펫 · 마스코트',
-      img: 'assets/chars/c008_hoback.jpg',
-      imgFit: 'cover', imgPos: '50% 42%',
       intro: '상자 뒤에서 나타난 검은 턱시도 아기 고양이형 마수.\n작은 박쥐 날개를 가진 공식 반려펫.',
-      looks: [
+      outfits: [
         {
-          appear_ep: 3,
-          goods: [
+          id: 'BASE', chip: '기본', label: '기본 모습', appear_ep: 3,
+          image: 'assets/chars/c008_hoback.jpg', imgW: 800, imgH: 800,
+          note: '뿔 없는 검은 턱시도 아기 고양이 · 흰 가슴 패치 · 작은 박쥐 날개 1쌍 · 스페이드 꼬리',
+          hotspots: [
             { name: '검은 고양이 키링', link: '' }
           ]
         }
@@ -1137,15 +1285,15 @@
     {
       id: 'C009', name: '엘리나', appear_ep: 3,
       role: '장터 잡화점 주인 · 상인 견습 감독',
-      img: 'assets/chars/c009_elina_out001.jpg',
       intro: '장터 잡화점 주인 겸 상인 감독.\n현우의 첫 상업적 협력자.',
-      looks: [
+      outfits: [
         {
-          code: 'OUT-001', title: '장터 · 잡화점', appear_ep: 3,
+          id: 'OUT-001', chip: '장터', label: '장터 · 잡화점', appear_ep: 3,
+          image: 'assets/chars/c009_elina_out001.jpg', imgW: 700, imgH: 1244,
           note: '크림 블라우스 · 포레스트 그린 코르셋 조끼 · 브라운 롱 스커트 · 포레스트그린 20D 시어 스타킹(HOS-007)',
-          goods: [
-            { name: '포레스트그린 시어 스타킹', link: '' },
-            { name: '데이지 헤어핀', link: '' }
+          hotspots: [
+            { name: '데이지 헤어핀', x: 57.5, y: 10.5, link: '' },
+            { name: '포레스트그린 20D 시어', x: 54, y: 56, link: '' }
           ]
         }
       ]
@@ -1153,93 +1301,148 @@
     {
       id: 'C010', name: '유리아', appear_ep: 10,
       role: '왕국 정찰기사 부단장',
-      img: 'assets/chars/c010_yuria_out001.jpg',
       intro: '왕국 정찰기사 부단장, 세리아의 선배.\n냉정한 관찰자이자 세리아를 지키는 인물.',
-      looks: [
+      outfits: [
         {
-          code: 'OUT-001', title: '기본 · 정찰', appear_ep: 10,
+          id: 'OUT-001', chip: '정찰', label: '기본 · 정찰', appear_ep: 10,
+          image: 'assets/chars/c010_yuria_out001.jpg', imgW: 700, imgH: 1244,
           note: '흑은색 경갑 · 짙은 남색 전투 스커트 · 딥 네이비 불투명 타이츠(HOS-001) · 아머드 니하이 부츠',
-          goods: [
-            { name: '딥 네이비 타이츠', link: '' },
-            { name: '포니테일 리본', link: '' }
+          hotspots: [
+            { name: '포니테일 리본', x: 36.5, y: 7.5, link: '' },
+            { name: '딥 네이비 타이츠', x: 39, y: 64, link: '' }
           ]
         }
       ]
     }
   ];
 
-  function ep3(n) { return 'EP' + String(n).padStart(3, '0'); }
+  /* 캐릭터별 현재 선택된 착장 인덱스 (기본 = 첫 공개 착장) */
+  const activeOutfit = {};
 
-  const itemGrid = document.getElementById('itemGrid');
-  const charGrid = document.getElementById('charGrid');
-  const countLabel = document.getElementById('countLabel');
-  const charCountLabel = document.getElementById('charCountLabel');
-  const input = document.getElementById('searchInput');
+  function pinPopHTML(g) {
+    const act = g.link
+      ? '<a class="goods-link" href="' + g.link + '" target="_blank" rel="noopener">바로 보기</a>'
+      : '<span class="goods-state" aria-disabled="true">링크 준비 중</span>';
+    return '<div class="pin-pop-text"><span class="pin-pop-kicker">이 아이템은?</span><strong class="pin-pop-name">' + g.name + '</strong></div>'
+      + act + '<button class="pin-pop-close" type="button" aria-label="아이템 정보 닫기">✕</button>';
+  }
 
-  function renderItems() {
-    itemGrid.innerHTML = ITEMS.map((it) => {
-      const open = it.ep <= PUBLISHED_EPISODE;
-      const ep = ep3(it.ep);
-      if (!open) {
-        return '<article class="item-card" data-keywords="' + ep.toLowerCase() + ' 공개 예정 미공개">'
-          + '<div class="thumb-wrap"><div class="thumb-placeholder"><span style="font-size: 40px; color: #facc15; font-weight: 800;">?</span><span>' + ep + ' 공개 예정</span></div>'
-          + '<div class="badge-row"><span class="pill pill-ep">' + ep + '</span><span class="pill pill-soon">소환 대기</span></div></div>'
-          + '<div class="item-body"><div class="item-code">' + it.code + ' · 소환 대기 중</div><h2 class="item-title">???</h2>'
-          + '<p class="item-desc">다음 화에 소환될 의문의 아이템. 에피소드가 공개되면 정체와 링크가 열립니다.</p>'
-          + '<div class="btn-disabled">공개 후 오픈</div></div></article>';
+  function charCardHTML(c) {
+    const base = c.outfits[0];
+    if (c.appear_ep > PUBLISHED_EPISODE) {
+      return '<article class="char-card is-locked" aria-label="아직 공개되지 않은 캐릭터">'
+        + '<div class="char-top"><div class="char-photo"><img src="' + base.image + '" alt="" aria-hidden="true" loading="lazy">'
+        + '<span class="char-lock-mark" aria-hidden="true">?</span></div>'
+        + '<div class="char-head"><h2 class="char-name">???</h2><div class="char-ep">' + ep3(c.appear_ep) + ' 등장 예정</div></div></div></article>';
+    }
+
+    let idx = activeOutfit[c.id];
+    if (idx == null || !c.outfits[idx] || c.outfits[idx].appear_ep > PUBLISHED_EPISODE) {
+      idx = c.outfits.findIndex((o) => o.appear_ep <= PUBLISHED_EPISODE);
+    }
+    if (idx < 0) idx = 0;
+    activeOutfit[c.id] = idx;
+    const outfit = c.outfits[idx];
+
+    /* 착장 전환 칩 — 공개 착장은 탭 전환, 미공개 착장은 🔒 EP00X 해금 */
+    const chips = c.outfits.map((o, i) => {
+      if (o.appear_ep > PUBLISHED_EPISODE) {
+        return '<span class="outfit-chip is-locked" aria-disabled="true" aria-label="' + o.id + ' ' + ep3(o.appear_ep) + ' 해금 예정">🔒 ' + ep3(o.appear_ep) + ' 해금</span>';
       }
-      const thumb = it.img
-        ? '<img src="' + it.img + '" alt="' + ep + ' ' + it.title + '">'
-        : '<div class="thumb-placeholder"><span style="font-size: 40px; color: #facc15; font-weight: 800;">✦</span><span>' + it.title + '</span></div>';
-      const action = it.link
-        ? '<a class="btn-buy" href="' + it.link + '" target="_blank" rel="noopener">' + it.cta + '</a>'
-        : '<div class="btn-disabled">링크 준비 중</div>';
-      return '<article class="item-card' + (it.featured ? ' featured' : '') + '" data-keywords="' + it.keywords + ' ' + ep.toLowerCase() + '">'
-        + '<div class="thumb-wrap">' + thumb
-        + '<div class="badge-row"><span class="pill pill-ep">' + ep + '</span><span class="pill ' + it.gradeClass + '">' + it.grade + '</span></div></div>'
-        + '<div class="item-body"><div class="item-code">' + it.code + '</div>'
-        + (it.holy ? '<span class="pill pill-holy">' + it.holy + '</span>' : '')
-        + '<h2 class="item-title">' + it.title + '</h2><p class="item-desc">' + it.desc + '</p>' + action + '</div></article>';
+      const active = i === idx;
+      return '<button class="outfit-chip' + (active ? ' is-active' : '') + '" type="button" data-outfit="' + i + '" aria-pressed="' + (active ? 'true' : 'false') + '">'
+        + '<span class="outfit-chip-id">' + o.id + '</span>' + o.chip + '</button>';
     }).join('');
+
+    /* + 핫스팟 핀 — 좌표(%)는 표시된 이미지 영역(inner) 기준 */
+    const boxAr = 9 / 16;
+    const r = outfit.imgW / outfit.imgH;
+    const innerStyle = r >= boxAr
+      ? 'width: 100%; height: ' + (boxAr / r * 100).toFixed(2) + '%;'
+      : 'height: 100%; width: ' + (r / boxAr * 100).toFixed(2) + '%;';
+
+    const pins = outfit.hotspots.map((g, i) => {
+      if (typeof g.x !== 'number' || typeof g.y !== 'number') return '';
+      return '<button class="pin" type="button" data-hotspot="' + i + '" style="left: ' + g.x + '%; top: ' + g.y + '%;" aria-label="' + g.name + ' 위치 보기" aria-expanded="false"><span class="pin-plus" aria-hidden="true">+</span></button>';
+    }).join('');
+
+    const goods = outfit.hotspots.map((g) => {
+      const act = g.link
+        ? '<a class="goods-link" href="' + g.link + '" target="_blank" rel="noopener">보러 가기</a>'
+        : '<span class="goods-state" aria-disabled="true">준비 중</span>';
+      return '<li class="goods-item"><span class="goods-name">' + g.name + '</span>' + act + '</li>';
+    }).join('');
+    const goodsBlock = outfit.hotspots.length
+      ? '<div class="goods-label">비슷한 분위기 코디·소품</div><ul class="goods-list">' + goods + '</ul>'
+      : '';
+
+    return '<article class="char-card" data-char="' + c.id + '" data-outfit-index="' + idx + '">'
+      + '<div class="char-top"><div class="char-photo"><div class="char-photo-inner" style="' + innerStyle + '">'
+      + '<img src="' + outfit.image + '" alt="' + c.name + ' ' + outfit.id + ' 2.5D v5 마스터 일러스트" loading="lazy">' + pins + '</div></div>'
+      + '<div class="char-head"><div class="char-code">' + c.id + '</div><h2 class="char-name">' + c.name + '</h2>'
+      + '<div class="char-role">' + c.role + '</div><span class="char-ep">' + ep3(c.appear_ep) + ' 첫 등장</span>'
+      + '<p class="char-intro">' + c.intro + '</p></div></div>'
+      + '<div class="char-body">'
+      + '<div class="outfit-chips" role="group" aria-label="' + c.name + ' 착장 선택">' + chips + '</div>'
+      + '<div class="pin-pop" hidden aria-live="polite"></div>'
+      + '<div class="look"><div class="look-head"><span class="look-code">' + outfit.id + '</span><span class="look-title">' + outfit.label + '</span></div>'
+      + (outfit.note ? '<p class="look-note">' + outfit.note + '</p>' : '')
+      + goodsBlock + '</div>'
+      + '</div></article>';
   }
 
   function renderChars() {
     let openCount = 0;
-    charGrid.innerHTML = CHARACTERS.map((c) => {
-      const open = c.appear_ep <= PUBLISHED_EPISODE;
-      if (!open) {
-        return '<article class="char-card is-locked" aria-label="아직 공개되지 않은 캐릭터">'
-          + '<div class="char-top"><div class="char-photo"><img src="' + c.img + '" alt="" aria-hidden="true" loading="lazy">'
-          + '<span class="char-lock-mark" aria-hidden="true">?</span></div>'
-          + '<div class="char-head"><h2 class="char-name">???</h2><div class="char-ep">' + ep3(c.appear_ep) + ' 등장 예정</div></div></div></article>';
-      }
-      openCount++;
-      const looks = c.looks.map((l) => {
-        if (l.appear_ep > PUBLISHED_EPISODE) {
-          return '<div class="look is-locked"><span class="look-code">' + l.code + '</span><span class="look-soon">🔒 ' + ep3(l.appear_ep) + ' 공개 예정</span></div>';
-        }
-        const head = (l.code || l.title)
-          ? '<div class="look-head"><span class="look-code">' + (l.code || 'LOOK') + '</span><span class="look-title">' + (l.title || '') + '</span></div>'
-          : '';
-        const note = l.note ? '<p class="look-note">' + l.note + '</p>' : '';
-        const goods = l.goods.map((g) => {
-          const act = g.link
-            ? '<a class="goods-link" href="' + g.link + '" target="_blank" rel="noopener">보러 가기</a>'
-            : '<span class="goods-state" aria-disabled="true">준비 중</span>';
-          return '<li class="goods-item"><span class="goods-name">' + g.name + '</span>' + act + '</li>';
-        }).join('');
-        return '<div class="look">' + head + note
-          + '<div class="goods-label">비슷한 분위기 코디·소품</div><ul class="goods-list">' + goods + '</ul></div>';
-      }).join('');
-      return '<article class="char-card" data-char="' + c.id + '">'
-        + '<div class="char-top"><div class="char-photo"><img src="' + c.img + '"' + (c.imgFit === 'cover' ? ' class="fit-cover"' : '') + ' alt="' + c.name + ' 2.5D v5 마스터 일러스트"' + (c.imgPos ? ' style="object-position: ' + c.imgPos + ';"' : '') + ' loading="lazy"></div>'
-        + '<div class="char-head"><div class="char-code">' + c.id + '</div><h2 class="char-name">' + c.name + '</h2>'
-        + '<div class="char-role">' + c.role + '</div><span class="char-ep">' + ep3(c.appear_ep) + ' 첫 등장</span>'
-        + '<p class="char-intro">' + c.intro + '</p></div></div>'
-        + '<div class="char-body">' + looks + '</div></article>';
-    }).join('');
+    CHARACTERS.forEach((c) => { if (c.appear_ep <= PUBLISHED_EPISODE) openCount++; });
+    charGrid.innerHTML = CHARACTERS.map(charCardHTML).join('');
     charCountLabel.textContent = '공개 ' + openCount + ' / ' + CHARACTERS.length;
   }
+
+  function rerenderChar(id) {
+    const card = charGrid.querySelector('.char-card[data-char="' + id + '"]');
+    const c = CHARACTERS.find((x) => x.id === id);
+    if (card && c) card.outerHTML = charCardHTML(c);
+  }
+
+  /* 착장 전환 칩 · + 핀 · 핀 팝업 처리 */
+  charGrid.addEventListener('click', (e) => {
+    const chip = e.target.closest('.outfit-chip[data-outfit]');
+    if (chip) {
+      const card = chip.closest('.char-card');
+      activeOutfit[card.dataset.char] = parseInt(chip.dataset.outfit, 10);
+      rerenderChar(card.dataset.char);
+      const next = charGrid.querySelector('.char-card[data-char="' + card.dataset.char + '"]');
+      if (next) next.scrollIntoView({ block: 'nearest' });
+      return;
+    }
+    const pin = e.target.closest('.pin');
+    if (pin) {
+      const card = pin.closest('.char-card');
+      const c = CHARACTERS.find((x) => x.id === card.dataset.char);
+      const outfit = c.outfits[parseInt(card.dataset.outfitIndex, 10)];
+      const g = outfit.hotspots[parseInt(pin.dataset.hotspot, 10)];
+      const pop = card.querySelector('.pin-pop');
+      const wasOpen = pin.getAttribute('aria-expanded') === 'true' && !pop.hidden;
+      card.querySelectorAll('.pin').forEach((p) => p.setAttribute('aria-expanded', 'false'));
+      if (wasOpen) {
+        pop.hidden = true;
+        pop.innerHTML = '';
+      } else {
+        pin.setAttribute('aria-expanded', 'true');
+        pop.innerHTML = pinPopHTML(g);
+        pop.hidden = false;
+      }
+      return;
+    }
+    const closeBtn = e.target.closest('.pin-pop-close');
+    if (closeBtn) {
+      const card = closeBtn.closest('.char-card');
+      const pop = card.querySelector('.pin-pop');
+      pop.hidden = true;
+      pop.innerHTML = '';
+      card.querySelectorAll('.pin').forEach((p) => p.setAttribute('aria-expanded', 'false'));
+    }
+  });
 
   function applyItemSearch() {
     const q = input.value.trim().toLowerCase();
