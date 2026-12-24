@@ -1,25 +1,25 @@
-# assets/chars — 캐릭터 도감 웹용 경량 이미지
+# assets/chars — 캐릭터 도감 웹용 고화질 이미지
 
-`index.html` 캐릭터 도감 탭이 불러오는 웹용 경량 JPEG(q82 · progressive · optimize)입니다.
+`index.html` 캐릭터 도감 탭이 불러오는 웹용 이미지입니다. 2026-12-24 **원본 고화질 교체**: 보유 중인 공식 2.5D v5 마스터 PNG에서 **업스케일 없이 원본 해상도 그대로 WebP q95(method 6)** 으로 인코딩했습니다. (이전 JPEG q82 · 폭 700 다운사이즈본 제거)
 원본 `projects/이세계-쓸모상점/02_CHARACTER_BIBLE/` 의 공식 2.5D v5 마스터 PNG는 **무변경**입니다.
 
-| 파일 | 캐릭터 · 착장 | 원본 (02_CHARACTER_BIBLE 기준) | 가공 |
+| 파일 | 캐릭터 · 착장 | 원본 (02_CHARACTER_BIBLE 기준) | 해상도 · 가공 |
 |---|---|---|---|
-| `c001_hyunwoo_out001.jpg` | C001 강현우 · OUT-001 | `MASTER_C001_SHEET.png` (1672×941 턴어라운드 시트) | 정면 전신 크롭 (170,0)–(565,941) → 395×941 |
-| `c001_hyunwoo_out002.jpg` | C001 강현우 · OUT-002 | `out002_ep006/hyunwoo_out002_v5_master.png` (941×1672) | 폭 700 리사이즈 → 700×1244 |
-| `c002_seria_out001.jpg` | C002 세리아 · OUT-001 | `MASTER_C002_SHEET.png` (1671×941 턴어라운드 시트) | 정면 전신 크롭 (76,0)–(592,941) → 516×941 |
-| `c002_seria_out002.jpg` | C002 세리아 · OUT-002 | `out002_ep006/seria_out002_sheer_skin_v5.png` (941×1672) | 폭 700 리사이즈 → 700×1244 |
-| `c002_seria_out003.jpg` | C002 세리아 · OUT-003 | `out003_ep007/seria_out003_coffee_10d_v5.png` (941×1672) | 폭 700 리사이즈 → 700×1244 |
-| `c005_mochi.jpg` | C005 모찌 | `MASTER_C005_SHEET.png` (1672×941 표정 4종 시트) | 첫 번째 포즈 크롭 (8,230)–(422,745) → 414×515 |
-| `c008_hoback.jpg` | C008 호박이 | `pet_candidates/devil_cat_v5_anime_d1_cute.png` (1024×1024) | 폭 800 리사이즈 → 800×800 |
-| `c009_elina_out001.jpg` | C009 엘리나 · OUT-001 | `c009_elina/elina_out001_v5_master.png` (941×1672) | 폭 700 리사이즈 → 700×1244 |
-| `c010_yuria_out001.jpg` | C010 유리아 · OUT-001 | `c010_yuria/yuria_out001_v5_master.png` (941×1672) | 폭 700 리사이즈 → 700×1244 |
+| `c001_hyunwoo_out001.webp` | C001 강현우 · OUT-001 | `MASTER_C001_SHEET.png` (1672×941 턴어라운드 시트) | 정면 전신 크롭 (170,0)–(565,941) → 395×941 원폭 유지 |
+| `c001_hyunwoo_out002.webp` | C001 강현우 · OUT-002 | `out002_ep006/hyunwoo_out002_v5_master.png` (941×1672) | 원본 해상도 그대로 941×1672 |
+| `c002_seria_out001.webp` | C002 세리아 · OUT-001 | `MASTER_C002_SHEET.png` (1671×941 턴어라운드 시트) | 정면 전신 크롭 (76,0)–(592,941) → 516×941 원폭 유지 |
+| `c002_seria_out002.webp` | C002 세리아 · OUT-002 | `out002_ep006/seria_out002_sheer_skin_v5.png` (941×1672) | 원본 해상도 그대로 941×1672 |
+| `c002_seria_out003.webp` | C002 세리아 · OUT-003 | `out003_ep007/seria_out003_coffee_10d_v5.png` (941×1672) | 원본 해상도 그대로 941×1672 |
+| `c005_mochi.webp` | C005 모찌 | `MASTER_C005_SHEET.png` (1672×941 표정 4종 시트) | 첫 번째 포즈 크롭 (8,230)–(422,745) → 414×515 원폭 유지 |
+| `c008_hoback.webp` | C008 호박이 | `pet_candidates/devil_cat_v5_anime_d1_cute_chatgpt_raw.png` (1254×1254 원본) | 원본 해상도 그대로 1254×1254 (같은 아트의 1024 다운사이즈본 대신 원본 사용) |
+| `c009_elina_out001.webp` | C009 엘리나 · OUT-001 | `c009_elina/elina_out001_v5_master.png` (941×1672) | 원본 해상도 그대로 941×1672 |
+| `c010_yuria_out001.webp` | C010 유리아 · OUT-001 | `c010_yuria/yuria_out001_v5_master.png` (941×1672) | 원본 해상도 그대로 941×1672 |
 
-- C001·C002·C005는 공식 마스터가 턴어라운드/표정 시트뿐이어서, 원본 훼손 없이 정면 포즈만 크롭해 카드용으로 썼습니다(크롭 폭이 600px 미만이면 업스케일하지 않고 원폭 유지).
+- C001·C002·C005는 공식 마스터가 턴어라운드/표정 시트뿐이어서(표정 시트 `MASTER_C00X_EXPRESSIONS.png`는 얼굴 클로즈업이라 카드용 전신이 아님), 원본 훼손 없이 정면 포즈만 크롭해 카드용으로 썼습니다. 업스케일 없음.
 - 해금 규칙: `index.html` 의 `PUBLISHED_EPISODE` · `CHARACTERS[].appear_ep` · `outfits[].appear_ep` 로 자동 결정됩니다.
 - 착장 전환: 캐릭터 카드의 착장 칩(`OUT-001 기본` 등)을 누르면 `outfits[]` 의 이미지와 `hotspots[]` 핀이 함께 바뀝니다. 미공개 착장은 `🔒 EP00X 해금` 칩으로만 보입니다.
-- 코디·소품 제휴 링크는 `hotspots[].link: ""`(미발급 · 「준비 중」/「링크 준비 중」 비활성)이며, 발급 시 `link` 값만 채우면 핀 팝업과 목록 버튼이 함께 켜집니다.
-- `+` 핫스팟 핀 좌표(표시 이미지 기준 `x%`, `y%` — 2026-12-24 리사이즈 이미지 위에서 눈으로 대조):
+- 코디·소품 제휴 링크는 `hotspots[].link: \"\"`(미발급 · 「준비 중」/「링크 준비 중」 비활성)이며, 발급 시 `link` 값만 채우면 핀 팝업과 목록 버튼이 함께 켜집니다.
+- `+` 핫스팟 핀 좌표(표시 이미지 기준 `x%`, `y%`) — 2026-12-24 고화질 교체 후에도 **크롭 위치·가로세로 비율 동일**이라 그대로 유효:
 
 | 캐릭터 · 착장 | 핫스팟 (x%, y%) |
 |---|---|
