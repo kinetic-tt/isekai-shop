@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>390 preview (temp)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #05070d; overflow: hidden; }
+  iframe { display: block; width: 390px; border: 0; background: #0e1629; }
+</style>
+</head>
+<body>
+<iframe id="fr" title="preview"></iframe>
+<script>
+  var p = new URLSearchParams(location.search);
+  var h = parseInt(p.get('h') || '844', 10);
+  var y = parseInt(p.get('y') || '0', 10);
+  var fr = document.getElementById('fr');
+  fr.style.height = h + 'px';
+  fr.onload = function () {
+    setTimeout(function () {
+      try { fr.contentWindow.scrollTo(0, y); } catch (e) {}
+    }, 400);
+  };
+  fr.src = './?v=12#chars';
+</script>
+</body>
+</html>
