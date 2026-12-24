@@ -48,7 +48,7 @@
       }, 900);
     }
     f.addEventListener('load', boot);
-    f.src = 'index.html' + (tab === 'chars' ? '#chars' : '');
+    f.src = 'index.html?cb=' + Date.now() + (tab === 'chars' ? '#chars' : '');
     setTimeout(function () {
       try {
         if (f.contentDocument && f.contentDocument.readyState !== 'loading' && f.contentWindow.location.href.indexOf('index.html') >= 0) boot();
