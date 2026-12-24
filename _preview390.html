@@ -49,11 +49,18 @@
     }
     f.addEventListener('load', boot);
     f.src = 'index.html?cb=' + Date.now() + (tab === 'chars' ? '#chars' : '');
-    setTimeout(function () {
+    var tries = 0;
+    var poll = setInterval(function () {
+      tries++;
       try {
-        if (f.contentDocument && f.contentDocument.readyState !== 'loading' && f.contentWindow.location.href.indexOf('index.html') >= 0) boot();
+        var dd = f.contentDocument;
+        if (dd && dd.readyState !== 'loading' && dd.querySelector('#itemGrid .item-card')) {
+          clearInterval(poll);
+          boot();
+        }
       } catch (e) {}
-    }, 1500);
+      if (tries > 60) clearInterval(poll);
+    }, 300);
   })();
 </script>
 </body>
