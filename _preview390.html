@@ -15,9 +15,19 @@
   var p = new URLSearchParams(location.search);
   var h = parseInt(p.get('h') || '844', 10);
   var tab = p.get('tab') || 'chars';
+  var pub = p.get('pub');
   var fr = document.getElementById('fr');
   fr.style.height = h + 'px';
-  fr.src = './?v=11' + (tab === 'chars' ? '#chars' : '');
+  if (pub) {
+    fr.addEventListener('load', function () {
+      if (tab === 'chars') fr.contentWindow.selectTab('chars');
+    });
+    fetch('./index.html?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) {
+      fr.srcdoc = t.replace('const PUBLISHED_EPISODE = 1;', 'const PUBLISHED_EPISODE = ' + parseInt(pub, 10) + ';');
+    });
+  } else {
+    fr.src = './?v=11' + (tab === 'chars' ? '#chars' : '');
+  }
 </script>
 </body>
 </html>
