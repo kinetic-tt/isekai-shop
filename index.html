@@ -683,23 +683,34 @@
     background: rgba(15, 24, 45, 0.62);
   }
 
+  /* 모바일: 카드 가로 풀폭 세로형 일러스트 → 이미지 아래에 이름·역할·소개 */
   .char-top {
     display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 12px 12px 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
   }
-  .char-card.is-locked .char-top { padding-bottom: 12px; align-items: center; }
+  .char-card.is-locked .char-top {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+  }
 
+  /* 3:4 비율 고정(최대 450×600) — JS 내부 이미지 비율 계산과 같은 값 유지 */
   .char-photo {
     position: relative;
-    flex: 0 0 42%;
-    max-width: 160px;
-    aspect-ratio: 9 / 16;
-    border-radius: 10px;
+    flex: none;
+    width: 100%;
+    max-width: 450px;
+    aspect-ratio: 3 / 4;
+    margin: 0 auto;
+    border-radius: 0;
     overflow: hidden;
     background: #f1f1f3;
-    border: 1px solid rgba(232, 193, 90, 0.35);
+    border: 0;
+    border-bottom: 1px solid rgba(232, 193, 90, 0.3);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -720,8 +731,14 @@
   }
 
   .char-card.is-locked .char-photo {
+    flex: 0 0 42%;
+    width: auto;
+    max-width: 160px;
+    aspect-ratio: 9 / 16;
+    margin: 0;
+    border-radius: 10px;
     background: radial-gradient(circle at 50% 30%, #23355c 0%, #0c1426 72%);
-    border-color: rgba(182, 194, 220, 0.26);
+    border: 1px solid rgba(182, 194, 220, 0.26);
   }
   .char-card.is-locked .char-photo img {
     filter: blur(9px) grayscale(1) brightness(0.62) contrast(1.05);
@@ -748,7 +765,14 @@
     display: flex;
     flex-direction: column;
     gap: 3px;
-    padding-top: 2px;
+    padding: 12px 14px 0;
+  }
+  .char-card.is-locked .char-head { padding: 0; }
+  .char-head-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 8px;
   }
   .char-code {
     font-size: 11.5px;
@@ -775,7 +799,6 @@
     display: inline-flex;
     align-items: center;
     align-self: flex-start;
-    margin-top: 4px;
     padding: 2px 8px;
     border-radius: 999px;
     font-size: 11px;
@@ -785,7 +808,7 @@
     background: rgba(103, 216, 255, 0.85);
   }
   .char-intro {
-    margin: 6px 0 0;
+    margin: 4px 0 0;
     font-size: 12.5px;
     line-height: 1.55;
     color: var(--muted);
@@ -798,12 +821,13 @@
   }
 
   .char-body {
-    padding: 12px 14px 14px;
+    padding: 10px 14px 14px;
     display: flex;
     flex-direction: column;
     gap: 10px;
   }
 
+  /* 코디·소품 리스트 박스 (OUT 코드·설명 줄은 노출하지 않음) */
   .look {
     border: 1px solid rgba(232, 193, 90, 0.24);
     border-radius: 10px;
@@ -814,56 +838,9 @@
     gap: 6px;
     min-width: 0;
   }
-  .look-head {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .look-code {
-    display: inline-block;
-    padding: 2px 7px;
-    border-radius: 6px;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.3px;
-    color: #1c1400;
-    background: var(--gold);
-  }
-  .look-title {
-    font-size: 13px;
-    font-weight: 800;
-    color: var(--text);
-  }
-  .look-note {
-    margin: 0;
-    font-size: 12px;
-    line-height: 1.5;
-    color: var(--muted);
-    word-break: keep-all;
-  }
-  .look.is-locked {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    border-style: dashed;
-    border-color: rgba(182, 194, 220, 0.24);
-    background: rgba(9, 14, 28, 0.28);
-  }
-  .look.is-locked .look-code {
-    background: rgba(148, 163, 184, 0.35);
-    color: #e2e8f0;
-  }
-  .look-soon {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--muted);
-    white-space: nowrap;
-  }
 
   .goods-label {
-    margin-top: 2px;
+    margin-top: 0;
     font-size: 11.5px;
     font-weight: 800;
     letter-spacing: 0.2px;
@@ -1389,8 +1366,9 @@
         + '<span class="outfit-chip-id">' + o.id + '</span>' + o.chip + '</button>';
     }).join('');
 
-    /* + 핫스팟 핀 — 좌표(%)는 표시된 이미지 영역(inner) 기준 */
-    const boxAr = 9 / 16;
+    /* + 핫스팟 핀 — 좌표(%)는 표시된 이미지 영역(inner) 기준
+       boxAr 은 CSS .char-photo 의 aspect-ratio(3 / 4)와 같아야 합니다. */
+    const boxAr = 3 / 4;
     const r = outfit.imgW / outfit.imgH;
     const innerStyle = r >= boxAr
       ? 'width: 100%; height: ' + (boxAr / r * 100).toFixed(2) + '%;'
@@ -1414,15 +1392,15 @@
     return '<article class="char-card" data-char="' + c.id + '" data-outfit-index="' + idx + '">'
       + '<div class="char-top"><div class="char-photo"><div class="char-photo-inner" style="' + innerStyle + '">'
       + '<img src="' + outfit.image + '" alt="' + c.name + ' ' + outfit.id + ' 2.5D v5 마스터 일러스트" loading="lazy">' + pins + '</div></div>'
-      + '<div class="char-head"><div class="char-code">' + c.id + '</div><h2 class="char-name">' + c.name + '</h2>'
-      + '<div class="char-role">' + c.role + '</div><span class="char-ep">' + ep3(c.appear_ep) + ' 첫 등장</span>'
+      + '<div class="char-head"><div class="char-head-top"><span class="char-code">' + c.id + '</span>'
+      + '<span class="char-ep">' + ep3(c.appear_ep) + ' 첫 등장</span></div>'
+      + '<h2 class="char-name">' + c.name + '</h2>'
+      + '<div class="char-role">' + c.role + '</div>'
       + '<p class="char-intro">' + c.intro + '</p></div></div>'
       + '<div class="char-body">'
       + '<div class="outfit-chips" role="group" aria-label="' + c.name + ' 착장 선택">' + chips + '</div>'
       + '<div class="pin-pop" hidden aria-live="polite"></div>'
-      + '<div class="look"><div class="look-head"><span class="look-code">' + outfit.id + '</span><span class="look-title">' + outfit.label + '</span></div>'
-      + (outfit.note ? '<p class="look-note">' + outfit.note + '</p>' : '')
-      + goodsBlock + '</div>'
+      + (goodsBlock ? '<div class="look">' + goodsBlock + '</div>' : '')
       + '</div></article>';
   }
 
