@@ -1276,10 +1276,10 @@
      ─ 코디·소품 제휴 링크: 발급 전에는 link: '' → 버튼 「준비 중」(비활성).
        실제 링크가 발급되면 link 값만 채우면 즉시 버튼이 켜집니다.
      ══════════════════════════════════════════════════════════════════════ */
-  const PUBLISHED_EPISODE = 1;
+  const PUBLISHED_EPISODE = 2;
 
   /* 비공개 미리보기 (?preview=<숫자> | ?preview=all) — 예) ?preview=99 · ?preview=all → 99 / ?preview=3 → 3
-     일반 방문자(쿼리 없음)는 PREVIEW_EPISODE = null → EFFECTIVE_EPISODE = PUBLISHED_EPISODE(1) 그대로.
+     일반 방문자(쿼리 없음)는 PREVIEW_EPISODE = null → EFFECTIVE_EPISODE = PUBLISHED_EPISODE(2) 그대로.
      OG 메타태그·description 은 건드리지 않고(미공개 내용 없음), 미리보기일 때만 robots noindex 를 JS로 붙인다. */
   const PREVIEW_EPISODE = (function () {
     let raw = '';
