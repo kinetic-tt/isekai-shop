@@ -298,17 +298,21 @@
     max-width: 220px;
   }
 
-  /* Disclosure box */
+  /* Disclosure box — 쿠팡 파트너스 + 네이버 쇼핑 커넥트 공통 병기 (상단) */
   .notice {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
     background: var(--notice-bg);
     border: 1px solid var(--notice-border);
     border-radius: 10px;
-    padding: 8px 12px;
-    font-size: 12px;
+    padding: 7px 12px;
+    font-size: 11px;
     color: var(--muted);
     text-align: center;
-    line-height: 1.4;
+    line-height: 1.45;
   }
+  .notice-line { display: block; }
 
   /* Private preview banner — ?preview=<N|all> 로 열었을 때만 표시 (일반 방문자는 hidden → 영향 0) */
   .preview-banner {
@@ -636,6 +640,14 @@
     color: #8293b5;
     padding-top: 4px;
   }
+  footer p { margin: 0; }
+  /* 제휴 고지 (하단) — 쿠팡 파트너스 + 네이버 쇼핑 커넥트 공통 병기 */
+  .footer-disclosure {
+    font-size: 11px;
+    line-height: 1.5;
+    color: #8fa1c4;
+  }
+  .footer-note { margin-top: 6px !important; font-size: 11.5px; }
 
   /* ── Event Theme: 상단 시즌 리본 배지 (기본 테마에서는 hidden → 영향 0) ── */
   .season-ribbon {
@@ -1174,13 +1186,144 @@
     cursor: pointer;
   }
   .pin-pop-close:active { transform: scale(0.96); }
+
+  /* ══════════════════════════════════════════════════════════════════
+     캐릭터·펫 프로필 강화 — 기본 스펙 · 대표 명대사/울음 · 깨알 TMI
+     TMI 는 tmi.ep <= EFFECTIVE_EPISODE 일 때만 해금 (미공개 줄은 🔒 잠금 표시)
+     ══════════════════════════════════════════════════════════════════ */
+  .profile {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid rgba(232, 193, 90, 0.24);
+    border-radius: 10px;
+    background: rgba(9, 14, 28, 0.42);
+    min-width: 0;
+  }
+  .profile-kicker {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    color: var(--cyan);
+  }
+  .spec-list {
+    margin: 6px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .spec-row {
+    display: grid;
+    grid-template-columns: 70px minmax(0, 1fr);
+    gap: 8px;
+    align-items: baseline;
+    padding: 4px 0;
+    border-bottom: 1px dashed rgba(182, 194, 220, 0.14);
+  }
+  .spec-row:last-child { border-bottom: 0; }
+  .spec-row dt {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--muted);
+    word-break: keep-all;
+  }
+  .spec-row dd {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--text);
+    word-break: keep-all;
+    min-width: 0;
+  }
+  .spec-tbd {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #8796b5;
+  }
+
+  .profile-quote {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 8px 10px;
+    border-left: 2px solid rgba(232, 193, 90, 0.55);
+    border-radius: 0 8px 8px 0;
+    background: rgba(232, 193, 90, 0.06);
+  }
+  .quote-label {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    color: var(--gold);
+  }
+  .quote-text {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.45;
+    color: var(--text);
+    word-break: keep-all;
+  }
+  .quote-first {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--cyan);
+  }
+
+  .tmi-box {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .tmi-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .tmi-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--muted);
+    word-break: keep-all;
+  }
+  .tmi-ep {
+    flex: none;
+    margin-top: 1px;
+    padding: 1px 5px;
+    border-radius: 999px;
+    border: 1px solid rgba(103, 216, 255, 0.36);
+    background: rgba(103, 216, 255, 0.08);
+    color: var(--cyan);
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: 0.2px;
+  }
+  .tmi-text { min-width: 0; }
+  .tmi-item.is-locked .tmi-text {
+    color: #7f8cab;
+    font-weight: 700;
+  }
 </style>
 </head>
 <body>
   <div class="wrap">
-    <!-- Mandatory Affiliate Disclosure (compact, very top) -->
+    <!-- Mandatory Affiliate Disclosure (compact, very top) — 쿠팡 파트너스 + 네이버 쇼핑 커넥트 공통 병기 -->
     <div class="notice">
-      쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다.
+      <span class="notice-line">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
+      <span class="notice-line">이 페이지는(또는 이 포스팅은) 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</span>
     </div>
 
     <!-- 비공개 미리보기 안내 배너 — ?preview=<N|all> 로 열었을 때만 JS가 표시 (일반 방문자는 hidden) -->
@@ -1243,7 +1386,8 @@
     </section>
 
     <footer>
-      이세계 쓸모상점 · 차원 상점의 능력치·등급은 작품 속 허구 설정입니다.
+      <p class="footer-disclosure">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>이 페이지는(또는 이 포스팅은) 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
+      <p class="footer-note">이세계 쓸모상점 · 차원 상점의 능력치·등급은 작품 속 허구 설정입니다.</p>
     </footer>
   </div>
 
@@ -1272,6 +1416,8 @@
        공개된 에피소드 기준으로 자동 함께 해금됩니다.
      ─ 비공개 미리보기: ?preview=<숫자> 또는 ?preview=all 로 열었을 때만
        EFFECTIVE_EPISODE가 상향되어 미공개 캐릭터·착장·+핀·코디·설화/스탯을 미리 보입니다.
+     ─ 캐릭터·펫 프로필(기본 스펙·대표 명대사/울음·깨알 TMI): CHARACTERS[i].profile
+       TMI 줄은 tmi.ep <= EFFECTIVE_EPISODE 일 때만 해금(미공개 줄은 🔒 EP### 공개 후 열림).
        쿼리 없는 일반 방문자는 EFFECTIVE_EPISODE = PUBLISHED_EPISODE (기존과 100% 동일, 스포 0%).
      ─ 코디·소품 제휴 링크: 발급 전에는 link: '' → 버튼 「준비 중」(비활성).
        실제 링크가 발급되면 link 값만 채우면 즉시 버튼이 켜집니다.
@@ -1345,6 +1491,20 @@
       id: 'C001', name: '강현우', appear_ep: 1,
       role: '남주인공 · 29세',
       intro: '이세계에 소환된 29세 직장인.\n[쓸모없는 차원 상점]의 주인.',
+      profile: {
+        spec: [
+          { label: '키', value: '182cm' },
+          { label: '생일', value: '' },
+          { label: '소속 / 칭호', value: '쓸모없는 차원 상점 주인 · 왕궁에서 추방된 용사' },
+          { label: '좋아하는 것', value: '쇼핑' },
+          { label: '약점', value: '귀차니즘 · 동료를 외면하지 못함' }
+        ],
+        quote: '이게… 전설 등급이라고?!',
+        tmi: [
+          { ep: 1, text: '이세계에 떨어지기 10분 전에도 지하철에서 쇼핑 중이었다. “아… 스트레스에는 역시 쇼핑이지.”' },
+          { ep: 2, text: '고무 닭은 ‘첫 소환 무료’라 100 코인이 그대로였다. 두 번째 오리는 10 코인, 등급은 전설 → 초록(UNCOMMON).' }
+        ]
+      },
       outfits: [
         {
           id: 'OUT-001', chip: '기본', label: '기본 · 모험 여행복', appear_ep: 1,
@@ -1371,6 +1531,20 @@
       id: 'C002', name: '세리아', appear_ep: 1,
       role: '왕국 성기사 · 메인 여주인공',
       intro: '왕국의 성기사, 메인 여주인공.\n진지하지만 귀여운 것에 약한 허당.',
+      profile: {
+        spec: [
+          { label: '키', value: '169cm' },
+          { label: '생일', value: '' },
+          { label: '소속 / 칭호', value: '왕국 성기사 · 메인 여주인공' },
+          { label: '좋아하는 것', value: '귀여운 물건 (본인은 끝까지 부정)' },
+          { label: '약점', value: '귀여운 것 앞에선 허당 · 감정 숨기기가 서툴다' }
+        ],
+        quote: '쓸모없는 줄 알았더니… 제법이군.',
+        tmi: [
+          { ep: 1, text: '엔딩 쿠키에서 고무 닭을 몰래 한 번 더 눌러 봤다. “……딱 한 번만 더 눌러 볼까.”' },
+          { ep: 2, text: '모찌가 거대 마수를 알아보는 듯 멈칫하자 가장 먼저 눈치챘다. “모찌? 왜 그래… 저 마수를 아는 건가?”' }
+        ]
+      },
       outfits: [
         {
           id: 'OUT-001', chip: '기본', label: '기본 · 임무 (백은 경갑)', appear_ep: 1,
@@ -1402,12 +1576,26 @@
       ]
     },
     {
-      id: 'C005', name: '모찌', appear_ep: 1,
+      id: 'C005', name: '모찌', appear_ep: 2, pet: true,
       role: '희귀 슬라임 · 마스코트',
       intro: '차원 상점과 연결된 희귀 슬라임.\n먹보·장난꾸러기, 말 대신 효과음으로 말한다.',
+      profile: {
+        spec: [
+          { label: '종족', value: '희귀 슬라임' },
+          { label: '크기', value: '' },
+          { label: '좋아하는 간식', value: '' },
+          { label: '특기', value: '먼저 만져 보기 · 몸 전체로 감정 표현' },
+          { label: '버릇', value: '호기심이 앞서 사고 치기' }
+        ],
+        quote: '쀼! · 쀼쀼~',
+        tmi: [
+          { ep: 2, text: '이름은 현우가 “모찌처럼 생겼네.”라고 한 말에서 붙었다. 그 말에 “쀼쀼~” 하고 대답했다.' },
+          { ep: 2, text: '던진 오리 위에 올라 통통 튀며 오리를 울렸고, 안개 너머 거대 마수를 홀로 올려다보며 멈칫했다.' }
+        ]
+      },
       outfits: [
         {
-          id: 'BASE', chip: '기본', label: '기본 모습', appear_ep: 1,
+          id: 'BASE', chip: '기본', label: '기본 모습', appear_ep: 2,
           image: 'assets/chars/c005_mochi.webp', imgW: 1672, imgH: 941,
           note: '반투명 하늘색 · 둥글고 말랑한 몸 · 머리 위 작은 물방울 장식',
           hotspots: [
@@ -1418,9 +1606,23 @@
       ]
     },
     {
-      id: 'C008', name: '호박이', appear_ep: 3,
+      id: 'C008', name: '호박이', appear_ep: 3, pet: true,
       role: '공식 반려펫 · 마스코트',
       intro: '상자 뒤에서 나타난 검은 턱시도 아기 고양이형 마수.\n작은 박쥐 날개를 가진 공식 반려펫.',
+      profile: {
+        spec: [
+          { label: '종족', value: '뿔 없는 검은 턱시도 아기 고양이형 마수' },
+          { label: '크기', value: '약 25~30cm · 두 손으로 안을 수 있는 아기 고양이 크기' },
+          { label: '좋아하는 것', value: '따뜻한 장소 · 세리아의 망토 · 브러시 · 상자' },
+          { label: '특기', value: '짧은 활공 · 미세한 마력의 흐름 감지' },
+          { label: '버릇', value: '몰래 관찰하기 (애정 표현은 서툴다)' }
+        ],
+        quote: '야옹~ · 냐! · 갸르릉~',
+        tmi: [
+          { ep: 3, text: '장터 골목 쓰러진 나무 상자 더미 뒤에서 호박빛 눈 두 개와 스페이드 꼬리만 먼저 보였다. “냐?”' },
+          { ep: 4, text: '세리아의 푸른 망토 속으로 폴짝 숨었다가 그대로 세리아 무릎을 차지했다. 이름은 현우가 “……넌 호박이다.”라며 붙였다.' }
+        ]
+      },
       outfits: [
         {
           id: 'BASE', chip: '기본', label: '기본 모습', appear_ep: 3,
@@ -1436,6 +1638,20 @@
       id: 'C009', name: '엘리나', appear_ep: 3,
       role: '장터 잡화점 주인 · 상인 견습 감독',
       intro: '장터 잡화점 주인 겸 상인 감독.\n현우의 첫 상업적 협력자.',
+      profile: {
+        spec: [
+          { label: '키', value: '165cm' },
+          { label: '생일', value: '' },
+          { label: '소속 / 칭호', value: '장터 잡화점 주인 · 상인 견습 감독' },
+          { label: '좋아하는 것', value: '' },
+          { label: '약점', value: '' }
+        ],
+        quote: '이상한 물건이긴 한데요. 팔리겠는데요?',
+        tmi: [
+          { ep: 3, text: '고무 닭이 장터를 아수라장으로 만든 날, 장부를 든 채 “손님 모으는 재주는 확실하네요.”라고 웃었다.' },
+          { ep: 7, text: '장날 행사에서 좌판이 구석이라 손님이 없었는데, 덕분에 장부에 구매 희망자 명단을 적기 시작했다.' }
+        ]
+      },
       outfits: [
         {
           id: 'OUT-001', chip: '장터', label: '장터 · 잡화점', appear_ep: 3,
@@ -1451,6 +1667,20 @@
       id: 'C010', name: '유리아', appear_ep: 10,
       role: '왕국 정찰기사 부단장',
       intro: '왕국 정찰기사 부단장, 세리아의 선배.\n냉정한 관찰자이자 세리아를 지키는 인물.',
+      profile: {
+        spec: [
+          { label: '키', value: '172cm' },
+          { label: '생일', value: '' },
+          { label: '소속 / 칭호', value: '왕국 정찰기사 부단장' },
+          { label: '좋아하는 것', value: '' },
+          { label: '약점', value: '' }
+        ],
+        quote: '세리아. 네 서약을 되새겨라.',
+        tmi: [
+          { ep: 10, text: '흑청색 긴 포니테일은 은 클라습과 남색 리본으로 묶는다. 왼쪽 눈썹에는 작은 흉터가 있다.' },
+          { ep: 10, text: '세리아가 현우를 공개 지지하자, 마을 어귀에서 돌아보며 “세리아. 그 말 책임지겠나.”라고 물었다.' }
+        ]
+      },
       outfits: [
         {
           id: 'OUT-001', chip: '정찰', label: '기본 · 정찰', appear_ep: 10,
@@ -1542,6 +1772,39 @@
       + lore;
   }
 
+  /* 캐릭터·펫 프로필 — 기본 스펙 표 · 대표 명대사/울음 · 깨알 TMI(EP 해금형) */
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function profileHTML(c) {
+    const p = c.profile;
+    if (!p) return '';
+    const specRows = (p.spec || []).map((s) => {
+      const val = s.value ? esc(s.value) : '<span class="spec-tbd">공개 예정</span>';
+      return '<div class="spec-row"><dt>' + esc(s.label) + '</dt><dd>' + val + '</dd></div>';
+    }).join('');
+    const specBlock = specRows
+      ? '<div class="profile-spec"><span class="profile-kicker">✦ 기본 스펙</span><dl class="spec-list">' + specRows + '</dl></div>'
+      : '';
+    const quoteLabel = c.pet ? '대표 울음' : '대표 명대사';
+    const quoteBlock = p.quote
+      ? '<div class="profile-quote"><span class="quote-label">' + quoteLabel + '</span>'
+        + '<p class="quote-text">“' + esc(p.quote) + '”</p>'
+        + '<span class="quote-first">🎬 첫 등장 ' + ep3(c.appear_ep) + '</span></div>'
+      : '';
+    const tmiList = (p.tmi || []).map((t) => {
+      if (t.ep > EFFECTIVE_EPISODE) {
+        return '<li class="tmi-item is-locked"><span class="tmi-text">🔒 ' + ep3(t.ep) + ' 공개 후 열림</span></li>';
+      }
+      return '<li class="tmi-item"><span class="tmi-ep">' + ep3(t.ep) + '</span><span class="tmi-text">' + esc(t.text) + '</span></li>';
+    }).join('');
+    const tmiBlock = tmiList
+      ? '<div class="tmi-box"><span class="profile-kicker">🔍 깨알 TMI</span><ul class="tmi-list">' + tmiList + '</ul></div>'
+      : '';
+    return '<section class="profile" aria-label="' + esc(c.name) + ' 프로필">' + specBlock + quoteBlock + tmiBlock + '</section>';
+  }
+
   function charCardHTML(c) {
     const base = c.outfits[0];
     if (c.appear_ep > EFFECTIVE_EPISODE) {
@@ -1606,6 +1869,7 @@
       + '<div class="char-role">' + c.role + '</div>'
       + '<p class="char-intro">' + c.intro + '</p></div></div>'
       + '<div class="char-body">'
+      + profileHTML(c)
       + chipsBlock
       + '<div class="pin-pop" hidden aria-live="polite"></div>'
       + (goodsBlock ? '<div class="look">' + goodsBlock + '</div>' : '')
