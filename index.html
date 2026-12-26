@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="여기선 이게 전설급입니다. 에피소드별 소환 아이템과 캐릭터 도감">
 <meta name="theme-color" content="#0e1629">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta property="og:type" content="website">
 <meta property="og:title" content="이세계 쓸모상점">
 <meta property="og:description" content="여기선 이게 전설급입니다. 에피소드별 소환 아이템과 캐릭터 도감">
@@ -481,6 +484,28 @@
     border: 1px solid rgba(250, 204, 21, 0.85);
     box-shadow: 0 0 10px rgba(250, 204, 21, 0.25), inset 0 0 6px rgba(250, 204, 21, 0.18);
     text-shadow: 0 0 8px rgba(250, 204, 21, 0.45);
+  }
+  /* 등급별 이세계 별명 배지 색 변형 — 기본 .pill-holy = LEGENDARY 금색(하위 호환 유지) */
+  .pill-holy.holy-rare {
+    color: #c9f1ff;
+    background: radial-gradient(circle at 30% 20%, rgba(103, 216, 255, 0.30), rgba(9, 14, 28, 0.68) 72%);
+    border-color: rgba(103, 216, 255, 0.88);
+    box-shadow: 0 0 10px rgba(103, 216, 255, 0.28), inset 0 0 6px rgba(103, 216, 255, 0.20);
+    text-shadow: 0 0 8px rgba(103, 216, 255, 0.50);
+  }
+  .pill-holy.holy-uncommon {
+    color: #b8ffd6;
+    background: radial-gradient(circle at 30% 20%, rgba(52, 211, 153, 0.30), rgba(9, 14, 28, 0.68) 72%);
+    border-color: rgba(52, 211, 153, 0.88);
+    box-shadow: 0 0 10px rgba(52, 211, 153, 0.26), inset 0 0 6px rgba(52, 211, 153, 0.20);
+    text-shadow: 0 0 8px rgba(52, 211, 153, 0.45);
+  }
+  .pill-holy.holy-normal {
+    color: #e2e8f0;
+    background: radial-gradient(circle at 30% 20%, rgba(148, 163, 184, 0.30), rgba(9, 14, 28, 0.68) 72%);
+    border-color: rgba(203, 213, 225, 0.82);
+    box-shadow: 0 0 10px rgba(148, 163, 184, 0.24), inset 0 0 6px rgba(148, 163, 184, 0.18);
+    text-shadow: 0 0 8px rgba(203, 213, 225, 0.40);
   }
 
   .item-body {
@@ -1478,7 +1503,7 @@
     </div>
   </div>
 
-<script src="links.js"></script>
+<script src="links.js?v=202612261840"></script>
 <script>
   /* ══════════════════════════════════════════════════════════════════════
      이세계 쓸모상점 도감 — 에피소드 연동 자동 해금
@@ -1497,6 +1522,11 @@
        쿼리 없는 일반 방문자는 EFFECTIVE_EPISODE = PUBLISHED_EPISODE (기존과 100% 동일, 스포 0%).
      ─ 코디·소품 제휴 링크: link 값이 있는 아이템에만 버튼을 표시합니다(링크 없는 아이템은 이름·설화만).
      ══════════════════════════════════════════════════════════════════════ */
+  /* 자산 캐시 버전 — index.html·링크·썸네일·캐릭터 이미지가 바뀌면 이 값 하나만 올리면
+     links.js?v= · JS가 렌더하는 로컬 이미지 URL 끝에 ?v= 가 자동으로 붙는다(외부 http(s):// URL 제외).
+     관제실 link_sync.py push 도 이 값을 자동으로 올린다. */
+  const ASSET_VER = '202612261840';
+
   const PUBLISHED_EPISODE = 2;
 
   /* 비공개 미리보기 (?preview=<숫자> | ?preview=all) — 예) ?preview=99 · ?preview=all → 99 / ?preview=3 → 3
@@ -1534,6 +1564,7 @@
     {
       code: 'ITEM-0002', ep: 2, title: '삑삑이 오리 목욕 인형',
       grade: 'UNCOMMON', gradeClass: 'pill-uncommon',
+      holy: '✦ 안개 늪의 노란 경보',
       desc: '누르면 삑삑! 소리가 나는 노란 오리 목욕 인형. 안개 늪에서 시선을 돌린 그 물건.',
       img: 'ep002_thumb.jpg', link: '',
       cta: '삑삑이 오리 사러 가기',
@@ -1548,6 +1579,7 @@
     {
       code: 'ITEM-0003', ep: 3, title: '뿌웅 방귀 쿠션',
       grade: 'NORMAL', gradeClass: 'pill-normal',
+      holy: '✦ 장터를 울린 봉인 방석',
       desc: '앉으면 뿌웅! 장터를 공포에 빠뜨린 소리 나는 장난감 쿠션.',
       img: 'ep003_thumb.jpg', link: '',
       cta: '뿌웅 방귀 쿠션 사러 가기',
@@ -1562,6 +1594,7 @@
     {
       code: 'ITEM-0005', ep: 6, title: '말랑 스퀴시 인형',
       grade: 'UNCOMMON', gradeClass: 'pill-uncommon',
+      holy: '✦ 기사님의 손이 멈춘 하늘빛 슬라임',
       desc: '하늘색 슬라임 모양의 손바닥만 한 말랑 스퀴시. 꾹 누르면 천천히 돌아오고, 이상하게 또 누르고 싶어진다. 모찌를 닮아 세리아의 소장 욕구가 97까지 치솟았다.',
       img: 'ep006_thumb.jpg', link: '',
       cta: '말랑 스퀴시 인형 사러 가기',
@@ -1576,6 +1609,7 @@
     {
       code: 'ITEM-0006', ep: 7, title: '자동 비눗방울 완구',
       grade: 'RARE', gradeClass: 'pill-rare',
+      holy: '✦ 손안에 갇힌 물의 정령',
       desc: '방아쇠를 당기면 비눗방울이 연달아 쏟아지는 자동 버블건. 장터 아이들이 몰려오고, 어른들까지 발길을 돌린 그 물건.',
       img: 'ep007_thumb.jpg', link: '',
       cta: '자동 비눗방울 완구 사러 가기',
@@ -1590,6 +1624,7 @@
     {
       code: 'ITEM-0004', ep: 9, title: '미니 LED 캠핑 랜턴',
       grade: 'UNCOMMON', gradeClass: 'pill-uncommon',
+      holy: '✦ 손바닥에 갇힌 작은 태양',
       desc: '상인 야영지가 짙은 어둠에 잠기자 현우가 꺼낸 손바닥만 한 랜턴. 작은 불빛 하나에 어두울수록 인기가 많아진다.',
       img: 'ep009_lantern_thumb.jpg', link: '',
       cta: '미니 LED 캠핑 랜턴 사러 가기',
@@ -1604,6 +1639,7 @@
     {
       code: 'ITEM-0007', ep: 9, title: '대용량 보조배터리',
       grade: 'RARE', gradeClass: 'pill-rare',
+      holy: '✦ 초록 불씨를 지닌 봉인 성물',
       desc: '꺼져 가던 랜턴에 다시 불을 밝힌 검은 직사각형 보조배터리. 은빛 테두리에 초록 표시등이 켜지면 행상인은 “봉인된 성물”이라며 절을 한다.',
       img: 'ep009_powerbank_thumb.jpg', link: '',
       cta: '대용량 보조배터리 사러 가기',
@@ -1618,6 +1654,7 @@
     {
       code: 'ITEM-0008', ep: 11, title: '초강력 양면 폼테이프',
       grade: 'UNCOMMON', gradeClass: 'pill-uncommon',
+      holy: '✦ 바늘 없이 왕실을 꿰맨 봉합술',
       desc: '찢어진 왕실 현수막의 봉제선을 살리던 흰색 폼테이프 한 롤. 한 번 붙이면, 좀처럼 떨어지지 않는다.',
       img: 'ep011_thumb.jpg', link: '',
       cta: '초강력 양면 폼테이프 사러 가기',
@@ -1632,6 +1669,7 @@
     {
       code: 'ITEM-0009', ep: 12, title: '미니 전동 연사 물총',
       grade: 'RARE', gradeClass: 'pill-rare',
+      holy: '✦ 총잡이 영웅을 만든 물의 연사병기',
       desc: '방아쇠를 누르는 동안 물줄기가 끊임없이 쏟아지는 미니 전동 물총. 왕실 여름 축제의 과녁 5개를 한 번에 넘어뜨렸다.',
       img: 'ep012_thumb.jpg', link: '',
       cta: '미니 전동 연사 물총 사러 가기',
@@ -1646,6 +1684,7 @@
     {
       code: 'ITEM-0011', ep: 14, title: '투명 자동 우산',
       grade: 'UNCOMMON', gradeClass: 'pill-uncommon',
+      holy: '✦ 하늘을 막는 유리 방패',
       desc: '손잡이 버튼을 누르면 저절로 펼쳐지는 투명 우산. 빗방울이 그대로 보여, 비 오는 날 두 사람이 함께 걷게 만든 그 물건.',
       img: 'ep014_thumb.jpg', link: '',
       cta: '투명 자동 우산 사러 가기',
@@ -1955,6 +1994,23 @@
 
   function ep3(n) { return 'EP' + String(n).padStart(3, '0'); }
 
+  /* 로컬 자산 URL 끝에 ?v=ASSET_VER 자동 부착 — 외부 http(s):// · 프로토콜 상대(//) · data:/blob: URL 은 건드리지 않는다. */
+  function assetUrl(u) {
+    const s = String(u || '');
+    if (!s || /^(?:https?:)?\/\//i.test(s) || /^(?:data|blob):/i.test(s) || s.charAt(0) === '#') return s;
+    if (/(?:[?&])v=/.test(s)) return s;
+    return s + (s.indexOf('?') >= 0 ? '&' : '?') + 'v=' + ASSET_VER;
+  }
+
+  /* 등급별 이세계 별명 배지 클래스 — LEGENDARY 는 기존 금색 .pill-holy 그대로 */
+  function holyGradeClass(it) {
+    const g = String(it.grade || '').toUpperCase();
+    if (g === 'RARE') return ' holy-rare';
+    if (g === 'UNCOMMON') return ' holy-uncommon';
+    if (g === 'NORMAL') return ' holy-normal';
+    return '';
+  }
+
   /* 미리보기 모드일 때만: 상단 안내 배너 표시 + 검색엔진 noindex (일반 방문자 영향 0) */
   (function applyPreviewMode() {
     if (PREVIEW_EPISODE == null) return;
@@ -1983,7 +2039,7 @@
          PUBLISHED_EPISODE가 올라가면 자동으로 나타납니다. */
       if (!open) return '';
       const thumb = it.img
-        ? '<img src="' + it.img + '" alt="' + ep + ' ' + it.title + '">'
+        ? '<img src="' + assetUrl(it.img) + '" alt="' + ep + ' ' + it.title + '">'
         : '<div class="thumb-placeholder"><span style="font-size: 40px; color: #facc15; font-weight: 800;">✦</span><span>' + it.title + '</span></div>';
       const epUrl = function (u) { return String(u || '').replace(/"/g, '%22').replace(/'/g, '%27'); };
       const buyBtns = [];
@@ -2010,7 +2066,7 @@
         + '<div class="thumb-wrap">' + thumb
         + '<div class="badge-row"><span class="pill pill-ep">' + ep + '</span><span class="pill ' + it.gradeClass + '">' + it.grade + '</span></div></div>'
         + '<div class="item-body"><div class="item-code">' + it.code + '</div>'
-        + (it.holy ? '<span class="pill pill-holy">' + it.holy + '</span>' : '')
+        + (it.holy ? '<span class="pill pill-holy' + holyGradeClass(it) + '">' + it.holy + '</span>' : '')
         + '<h2 class="item-title">' + it.title + '</h2><p class="item-desc">' + it.desc + '</p>'
         + stats + action + '</div></article>';
     }).join('');
@@ -2079,7 +2135,7 @@
     const outfit = c.outfits[idx];
     const hasPhoto = !!(outfit && outfit.image && outfit.imgW > 0 && outfit.imgH > 0);
     const thumb = hasPhoto
-      ? '<img src="' + outfit.image + '" alt="' + esc(c.name) + ' ' + esc(outfit.chip) + ' 일러스트" loading="lazy">'
+      ? '<img src="' + assetUrl(outfit.image) + '" alt="' + esc(c.name) + ' ' + esc(outfit.chip) + ' 일러스트" loading="lazy">'
       : '<div class="char-noimg" role="img" aria-label="' + esc(c.name) + ' 마스터 이미지 준비 중"><b aria-hidden="true">✦</b><span>' + esc(c.name) + '</span></div>';
     return '<article class="char-card" role="button" tabindex="0" data-char="' + c.id + '" aria-label="' + esc(c.name) + ' 상세 보기">'
       + '<div class="char-thumb">' + thumb + '</div>'
@@ -2121,7 +2177,7 @@
     }).join('');
     const photoHTML = hasPhoto
       ? '<div class="char-photo-inner" style="' + innerStyle + '">'
-        + '<img src="' + outfit.image + '" alt="' + esc(c.name) + ' ' + outfit.id + ' 2.5D v5 마스터 일러스트" loading="lazy">' + pins + '</div>'
+        + '<img src="' + assetUrl(outfit.image) + '" alt="' + esc(c.name) + ' ' + outfit.id + ' 2.5D v5 마스터 일러스트" loading="lazy">' + pins + '</div>'
       : '<div class="char-noimg" role="img" aria-label="' + esc(c.name) + ' ' + esc(outfit.chip) + ' 마스터 이미지 준비 중">'
         + '<b aria-hidden="true">✦</b><span>' + esc(c.name) + ' · ' + esc(outfit.chip) + '</span><small>마스터 이미지 준비 중</small></div>';
 
