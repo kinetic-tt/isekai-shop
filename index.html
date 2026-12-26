@@ -768,16 +768,16 @@
   }
 
   /* ══════════════════════════════════════════════════════════════════
-     캐릭터 도감 — 2.5D v5 마스터 카드 · 코디 · 제휴 링크 슬롯
+     캐릭터 도감 — 초미니멀 격자(사진 + 이름 + 한 줄 역할) + 상세 시트 모달
      ══════════════════════════════════════════════════════════════════ */
   .char-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
-    gap: 14px;
+    gap: 10px;
   }
   @media (min-width: 600px) {
-    .char-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .char-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   }
 
   .char-card {
@@ -788,30 +788,141 @@
     display: flex;
     flex-direction: column;
     min-width: 0;
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.12s ease, border-color 0.15s ease;
   }
-  .char-card.is-locked {
-    border-style: dashed;
-    border-color: rgba(182, 194, 220, 0.3);
-    background: rgba(15, 24, 45, 0.62);
-  }
+  .char-card:active { transform: scale(0.98); }
+  .char-card:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
-  /* 모바일: 카드 가로 풀폭 세로형 일러스트 → 이미지 아래에 이름·역할·소개 */
-  .char-top {
+  /* 겉 카드 사진 — 핫스팟 핀 없이 깔끔한 4:5 썸네일 */
+  .char-thumb {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    background: #f1f1f3;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid rgba(232, 193, 90, 0.3);
+  }
+  .char-thumb > img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+  }
+  .char-thumb .char-noimg { font-size: 11px; padding: 10px; }
+  .char-thumb .char-noimg b { font-size: 20px; }
+
+  .char-card-info {
+    padding: 9px 11px 11px;
     display: flex;
     flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: 0;
+    gap: 2px;
+    min-width: 0;
   }
-  .char-card.is-locked .char-top {
-    flex-direction: row;
-    align-items: center;
-    gap: 12px;
-    padding: 12px;
+  .char-card-name {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.2px;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .char-card-role {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--gold-bright);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
-  /* 1:1 비율 고정(최대 450×450) — 모바일 390×844에서 핀 팝업+코디 링크까지 1화면에 들어오도록 축소.
-     JS 내부 이미지 비율 계산(boxAr)과 같은 값 유지 */
+  /* 상세 시트 — 큰 사진(핫스팟 핀) · 프로필 · 코디 칩 · TMI · 제휴 링크 */
+  .char-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .char-modal[hidden] { display: none; }
+  .char-modal-scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 9, 18, 0.78);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+  .char-sheet {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    max-height: 92vh;
+    max-height: 92dvh;
+    background: var(--panel);
+    border: 1.5px solid var(--gold);
+    border-bottom: 0;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: charSheetUp 0.22s ease-out;
+  }
+  @keyframes charSheetUp {
+    from { transform: translateY(26px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .char-sheet { animation: none; }
+  }
+  @media (min-width: 600px) {
+    .char-modal { align-items: center; padding: 20px; }
+    .char-sheet { border-bottom: 1.5px solid var(--gold); border-radius: 18px; max-height: 88vh; }
+  }
+  .char-sheet-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 5;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(232, 193, 90, 0.55);
+    background: rgba(9, 14, 28, 0.86);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .char-sheet-close:active { transform: scale(0.95); }
+  .char-sheet-close:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .char-sheet-body {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding: 14px 14px calc(22px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  body.modal-open { overflow: hidden; }
+
+  /* 시트 큰 사진 — 1:1 비율 고정(최대 450×450). JS 내부 이미지 비율 계산(boxAr)과 같은 값 유지 */
   .char-photo {
     position: relative;
     flex: none;
@@ -819,11 +930,10 @@
     max-width: 450px;
     aspect-ratio: 1 / 1;
     margin: 0 auto;
-    border-radius: 0;
+    border-radius: 12px;
     overflow: hidden;
     background: #f1f1f3;
-    border: 0;
-    border-bottom: 1px solid rgba(232, 193, 90, 0.3);
+    border: 1px solid rgba(232, 193, 90, 0.3);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -872,59 +982,16 @@
     color: #8fa1c4;
   }
 
-  .char-card.is-locked .char-photo {
-    flex: 0 0 42%;
-    width: auto;
-    max-width: 160px;
-    aspect-ratio: 9 / 16;
-    margin: 0;
-    border-radius: 10px;
-    background: radial-gradient(circle at 50% 30%, #23355c 0%, #0c1426 72%);
-    border: 1px solid rgba(182, 194, 220, 0.26);
-  }
-  .char-card.is-locked .char-photo img {
-    filter: blur(9px) grayscale(1) brightness(0.62) contrast(1.05);
-    opacity: 0.42;
-    transform: scale(1.18);
-  }
-  .char-lock-mark {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: "Black Han Sans", "Pretendard", "Noto Sans KR", sans-serif;
-    font-size: 40px;
-    line-height: 1;
-    color: rgba(247, 244, 234, 0.88);
-    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.75), 0 0 18px rgba(103, 216, 255, 0.3);
-    pointer-events: none;
-  }
-
-  .char-head {
-    flex: 1;
-    min-width: 0;
+  .char-sheet-head {
     display: flex;
     flex-direction: column;
     gap: 3px;
-    padding: 12px 14px 0;
+    padding: 0 2px;
+    min-width: 0;
   }
-  .char-card.is-locked .char-head { padding: 0; }
-  .char-head-top {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px 8px;
-  }
-  .char-code {
-    font-size: 11.5px;
-    font-weight: 700;
-    letter-spacing: 0.3px;
-    color: var(--cyan);
-  }
-  .char-name {
+  .char-sheet-name {
     margin: 0;
-    font-size: 23px;
+    font-size: 26px;
     font-weight: 800;
     line-height: 1.15;
     letter-spacing: -0.3px;
@@ -945,17 +1012,10 @@
     white-space: pre-line;
     word-break: keep-all;
   }
-  .char-card.is-locked .char-name {
-    color: rgba(247, 244, 234, 0.86);
-    letter-spacing: 2px;
-  }
+  .char-sheet-head .char-role { font-size: 13px; }
+  .char-sheet-head .char-intro { font-size: 13px; }
 
-  .char-body {
-    padding: 10px 14px 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
+  .char-sheet-body > .pin-pop { margin-top: -4px; }
 
   /* 코디·소품 리스트 박스 (OUT 코드·설명 줄은 노출하지 않음) */
   .look {
@@ -1037,21 +1097,6 @@
   }
   .goods-item.is-active .goods-name { color: var(--gold-bright); }
   .goods-item.is-active .goods-caret { transform: rotate(180deg); color: var(--gold-bright); opacity: 1; }
-  .goods-state {
-    flex: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 30px;
-    padding: 0 10px;
-    border-radius: 8px;
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--muted);
-    background: rgba(148, 163, 184, 0.12);
-    border: 1px dashed rgba(182, 194, 220, 0.35);
-    white-space: nowrap;
-  }
   .goods-link {
     flex: none;
     display: inline-flex;
@@ -1100,14 +1145,6 @@
     border-color: transparent;
     color: #1c1400;
     box-shadow: var(--buy-shadow);
-  }
-  .outfit-chip.is-locked {
-    border-style: dashed;
-    border-color: rgba(182, 194, 220, 0.3);
-    background: rgba(9, 14, 28, 0.28);
-    color: var(--muted);
-    cursor: default;
-    font-weight: 700;
   }
   .outfit-chip:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
@@ -1221,7 +1258,7 @@
 
   /* ══════════════════════════════════════════════════════════════════
      캐릭터·펫 프로필 강화 — 기본 스펙 · 대표 명대사/울음 · 깨알 TMI
-     TMI 는 tmi.ep <= EFFECTIVE_EPISODE 일 때만 해금 (미공개 줄은 🔒 잠금 표시)
+     TMI 는 tmi.ep <= EFFECTIVE_EPISODE 인 줄만 표시 (미공개 줄은 렌더하지 않음)
      ══════════════════════════════════════════════════════════════════ */
   .profile {
     display: flex;
@@ -1273,12 +1310,6 @@
     word-break: keep-all;
     min-width: 0;
   }
-  .spec-tbd {
-    font-size: 11.5px;
-    font-weight: 700;
-    color: #8796b5;
-  }
-
   .profile-quote {
     display: flex;
     flex-direction: column;
@@ -1344,10 +1375,6 @@
     letter-spacing: 0.2px;
   }
   .tmi-text { min-width: 0; }
-  .tmi-item.is-locked .tmi-text {
-    color: #7f8cab;
-    font-weight: 700;
-  }
 </style>
 </head>
 <body>
@@ -1409,11 +1436,11 @@
     <section class="frame dex-panel" id="panelChars" role="tabpanel" aria-labelledby="tabChars" hidden>
       <div class="section-title">
         <span>[에르디아] 캐릭터 도감</span>
-        <span class="section-count" id="charCountLabel">공개 0 / 0</span>
+        <span class="section-count" id="charCountLabel">총 0명</span>
       </div>
 
       <div class="char-grid" id="charGrid">
-        <!-- CHARACTERS 데이터에서 JS 렌더링 · appear_ep <= EFFECTIVE_EPISODE 만 공개 (일반 방문자 = PUBLISHED_EPISODE) -->
+        <!-- CHARACTERS 데이터에서 JS 렌더링 · appear_ep <= EFFECTIVE_EPISODE 인 캐릭터만 카드 렌더 (나머지는 렌더 안 함) -->
       </div>
     </section>
 
@@ -1440,6 +1467,15 @@
     </div>
   </div>
 
+  <!-- Character Detail Sheet — 카드 탭으로 열림 (× · 배경 탭 · Esc 닫기) -->
+  <div class="char-modal" id="charModal" hidden>
+    <div class="char-modal-scrim" data-modal-close></div>
+    <div class="char-sheet" role="dialog" aria-modal="true" aria-labelledby="charModalTitle">
+      <button class="char-sheet-close" id="charSheetClose" type="button" aria-label="캐릭터 상세 닫기">✕</button>
+      <div class="char-sheet-body" id="charSheetBody"></div>
+    </div>
+  </div>
+
 <script>
   /* ══════════════════════════════════════════════════════════════════════
      이세계 쓸모상점 도감 — 에피소드 연동 자동 해금
@@ -1448,11 +1484,13 @@
        공개된 에피소드 기준으로 자동 함께 해금됩니다.
      ─ 비공개 미리보기: ?preview=<숫자> 또는 ?preview=all 로 열었을 때만
        EFFECTIVE_EPISODE가 상향되어 미공개 캐릭터·착장·+핀·코디·설화/스탯을 미리 보입니다.
+     ─ 캐릭터 도감: 겉 카드 = 사진 + 이름 + 한 줄 역할 / 카드 탭 → 상세 시트 모달
+       (큰 사진·핫스팟 핀·코디 칩·프로필·명대사·해금 TMI·제휴 링크).
+       appear_ep > EFFECTIVE_EPISODE 인 캐릭터는 카드 자체를 렌더하지 않음(공개 예정·잠금 0건).
      ─ 캐릭터·펫 프로필(기본 스펙·대표 명대사/울음·깨알 TMI): CHARACTERS[i].profile
-       TMI 줄은 tmi.ep <= EFFECTIVE_EPISODE 일 때만 해금(미공개 줄은 🔒 EP### 공개 후 열림).
+       TMI 줄은 tmi.ep <= EFFECTIVE_EPISODE 인 줄만 표시합니다(미해금 줄은 렌더하지 않음).
        쿼리 없는 일반 방문자는 EFFECTIVE_EPISODE = PUBLISHED_EPISODE (기존과 100% 동일, 스포 0%).
-     ─ 코디·소품 제휴 링크: 발급 전에는 link: '' → 버튼 「준비 중」(비활성).
-       실제 링크가 발급되면 link 값만 채우면 즉시 버튼이 켜집니다.
+     ─ 코디·소품 제휴 링크: link 값이 있는 아이템에만 버튼을 표시합니다(링크 없는 아이템은 이름·설화만).
      ══════════════════════════════════════════════════════════════════════ */
   const PUBLISHED_EPISODE = 2;
 
@@ -1961,14 +1999,15 @@
   function pinPopHTML(g) {
     const act = g.link
       ? '<a class="goods-link" href="' + g.link + '" target="_blank" rel="noopener">바로 보기</a>'
-      : '<span class="goods-state" aria-disabled="true">링크 준비 중</span>';
+      : '';
     const lore = g.lore ? '<p class="pin-pop-lore">' + g.lore + '</p>' : '';
     return '<div class="pin-pop-head"><div class="pin-pop-text"><span class="pin-pop-kicker">이 아이템은?</span><strong class="pin-pop-name">' + g.name + '</strong></div>'
       + act + '<button class="pin-pop-close" type="button" aria-label="아이템 정보 닫기">✕</button></div>'
       + lore;
   }
 
-  /* 캐릭터·펫 프로필 — 기본 스펙 표 · 대표 명대사/울음 · 깨알 TMI(EP 해금형) */
+  /* 캐릭터·펫 프로필 — 기본 스펙 표 · 대표 명대사/울음 · 깨알 TMI(EP 해금형)
+     비어 있는 스펙 줄과 아직 해금되지 않은 TMI 줄은 렌더하지 않습니다. */
   function esc(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
@@ -1976,10 +2015,9 @@
   function profileHTML(c) {
     const p = c.profile;
     if (!p) return '';
-    const specRows = (p.spec || []).map((s) => {
-      const val = s.value ? esc(s.value) : '<span class="spec-tbd">공개 예정</span>';
-      return '<div class="spec-row"><dt>' + esc(s.label) + '</dt><dd>' + val + '</dd></div>';
-    }).join('');
+    const specRows = (p.spec || []).filter((s) => s.value).map((s) =>
+      '<div class="spec-row"><dt>' + esc(s.label) + '</dt><dd>' + esc(s.value) + '</dd></div>'
+    ).join('');
     const specBlock = specRows
       ? '<div class="profile-spec"><span class="profile-kicker">✦ 기본 스펙</span><dl class="spec-list">' + specRows + '</dl></div>'
       : '';
@@ -1989,36 +2027,46 @@
         + '<p class="quote-text">“' + esc(p.quote) + '”</p>'
         + '<span class="quote-first">🎬 첫 등장 ' + ep3(c.appear_ep) + '</span></div>'
       : '';
-    const tmiList = (p.tmi || []).map((t) => {
-      if (t.ep > EFFECTIVE_EPISODE) {
-        return '<li class="tmi-item is-locked"><span class="tmi-text">🔒 ' + ep3(t.ep) + ' 공개 후 열림</span></li>';
-      }
-      return '<li class="tmi-item"><span class="tmi-ep">' + ep3(t.ep) + '</span><span class="tmi-text">' + esc(t.text) + '</span></li>';
-    }).join('');
+    const tmiList = (p.tmi || []).filter((t) => t.ep <= EFFECTIVE_EPISODE).map((t) =>
+      '<li class="tmi-item"><span class="tmi-ep">' + ep3(t.ep) + '</span><span class="tmi-text">' + esc(t.text) + '</span></li>'
+    ).join('');
     const tmiBlock = tmiList
       ? '<div class="tmi-box"><span class="profile-kicker">🔍 깨알 TMI</span><ul class="tmi-list">' + tmiList + '</ul></div>'
       : '';
+    if (!specBlock && !quoteBlock && !tmiBlock) return '';
     return '<section class="profile" aria-label="' + esc(c.name) + ' 프로필">' + specBlock + quoteBlock + tmiBlock + '</section>';
   }
 
-  function charCardHTML(c) {
-    const base = c.outfits[0];
-    if (c.appear_ep > EFFECTIVE_EPISODE) {
-      const lockImg = (base && base.image)
-        ? '<img src="' + base.image + '" alt="" aria-hidden="true" loading="lazy">'
-        : '';
-      return '<article class="char-card is-locked" aria-label="아직 공개되지 않은 캐릭터">'
-        + '<div class="char-top"><div class="char-photo">' + lockImg
-        + '<span class="char-lock-mark" aria-hidden="true">?</span></div>'
-        + '<div class="char-head"><h2 class="char-name">???</h2></div></div></article>';
-    }
-
+  /* 캐릭터별 현재 선택된 착장 인덱스 (기본 = 첫 공개 착장) — 공개된 착장만 사용 */
+  function currentOutfitIndex(c) {
     let idx = activeOutfit[c.id];
     if (idx == null || !c.outfits[idx] || c.outfits[idx].appear_ep > EFFECTIVE_EPISODE) {
       idx = c.outfits.findIndex((o) => o.appear_ep <= EFFECTIVE_EPISODE);
     }
     if (idx < 0) idx = 0;
     activeOutfit[c.id] = idx;
+    return idx;
+  }
+
+  /* 겉 카드 — 사진(핫스팟 핀 없음) + 이름 + 한 줄 역할만. 탭하면 상세 시트가 열림.
+     appear_ep > EFFECTIVE_EPISODE 인 캐릭터는 아예 렌더하지 않습니다(공개 예정/잠금 카드 0건). */
+  function charCardHTML(c) {
+    if (c.appear_ep > EFFECTIVE_EPISODE) return '';
+    const idx = currentOutfitIndex(c);
+    const outfit = c.outfits[idx];
+    const hasPhoto = !!(outfit && outfit.image && outfit.imgW > 0 && outfit.imgH > 0);
+    const thumb = hasPhoto
+      ? '<img src="' + outfit.image + '" alt="' + esc(c.name) + ' ' + esc(outfit.chip) + ' 일러스트" loading="lazy">'
+      : '<div class="char-noimg" role="img" aria-label="' + esc(c.name) + ' 마스터 이미지 준비 중"><b aria-hidden="true">✦</b><span>' + esc(c.name) + '</span></div>';
+    return '<article class="char-card" role="button" tabindex="0" data-char="' + c.id + '" aria-label="' + esc(c.name) + ' 상세 보기">'
+      + '<div class="char-thumb">' + thumb + '</div>'
+      + '<div class="char-card-info"><h2 class="char-card-name">' + esc(c.name) + '</h2>'
+      + '<div class="char-card-role">' + esc(c.role) + '</div></div></article>';
+  }
+
+  /* 상세 시트 내용 — 큰 사진(핫스팟 핀) · 코디 칩(공개 2벌 이상) · 프로필 · 해금 TMI · 제휴 링크 */
+  function charSheetHTML(c) {
+    const idx = currentOutfitIndex(c);
     const outfit = c.outfits[idx];
 
     /* 착장 전환 칩 — 공개된(ep <= EFFECTIVE_EPISODE) 착장만 렌더.
@@ -2029,9 +2077,9 @@
       if (o.appear_ep > EFFECTIVE_EPISODE) return '';
       const active = i === idx;
       return '<button class="outfit-chip' + (active ? ' is-active' : '') + '" type="button" data-outfit="' + i + '" aria-pressed="' + (active ? 'true' : 'false') + '">'
-        + o.chip + '</button>';
+        + esc(o.chip) + '</button>';
     }).join('') : '';
-    const chipsBlock = chips ? '<div class="outfit-chips" role="group" aria-label="' + c.name + ' 착장 선택">' + chips + '</div>' : '';
+    const chipsBlock = chips ? '<div class="outfit-chips" role="group" aria-label="' + esc(c.name) + ' 착장 선택">' + chips + '</div>' : '';
 
     /* + 핫스팟 핀 — 좌표(%)는 표시된 이미지 영역(inner) 기준
        boxAr 은 CSS .char-photo 의 aspect-ratio(1 / 1)와 같아야 합니다.
@@ -2046,21 +2094,22 @@
 
     const pins = !hasPhoto ? '' : outfit.hotspots.map((g, i) => {
       if (typeof g.x !== 'number' || typeof g.y !== 'number') return '';
-      return '<button class="pin" type="button" data-hotspot="' + i + '" style="left: ' + g.x + '%; top: ' + g.y + '%;" aria-label="' + g.name + ' 위치 보기" aria-expanded="false"><span class="pin-plus" aria-hidden="true">+</span></button>';
+      return '<button class="pin" type="button" data-hotspot="' + i + '" style="left: ' + g.x + '%; top: ' + g.y + '%;" aria-label="' + esc(g.name) + ' 위치 보기" aria-expanded="false"><span class="pin-plus" aria-hidden="true">+</span></button>';
     }).join('');
     const photoHTML = hasPhoto
       ? '<div class="char-photo-inner" style="' + innerStyle + '">'
-        + '<img src="' + outfit.image + '" alt="' + c.name + ' ' + outfit.id + ' 2.5D v5 마스터 일러스트" loading="lazy">' + pins + '</div>'
-      : '<div class="char-noimg" role="img" aria-label="' + c.name + ' ' + outfit.chip + ' 마스터 이미지 준비 중">'
-        + '<b aria-hidden="true">✦</b><span>' + c.name + ' · ' + outfit.chip + '</span><small>마스터 이미지 준비 중</small></div>';
+        + '<img src="' + outfit.image + '" alt="' + esc(c.name) + ' ' + outfit.id + ' 2.5D v5 마스터 일러스트" loading="lazy">' + pins + '</div>'
+      : '<div class="char-noimg" role="img" aria-label="' + esc(c.name) + ' ' + esc(outfit.chip) + ' 마스터 이미지 준비 중">'
+        + '<b aria-hidden="true">✦</b><span>' + esc(c.name) + ' · ' + esc(outfit.chip) + '</span><small>마스터 이미지 준비 중</small></div>';
 
+    /* 코디·소품 — 제휴 링크가 있는 아이템에만 '보러 가기' 버튼을 붙입니다. */
     const goods = outfit.hotspots.map((g, i) => {
       const act = g.link
         ? '<a class="goods-link" href="' + g.link + '" target="_blank" rel="noopener">보러 가기</a>'
-        : '<span class="goods-state" aria-disabled="true">준비 중</span>';
+        : '';
       return '<li class="goods-item" data-hotspot="' + i + '">'
         + '<button class="goods-pick" type="button" data-hotspot="' + i + '" aria-expanded="false">'
-        + '<span class="goods-name">' + g.name + '</span>'
+        + '<span class="goods-name">' + esc(g.name) + '</span>'
         + '<span class="goods-caret" aria-hidden="true">▾</span></button>'
         + act + '</li>';
     }).join('');
@@ -2068,47 +2117,90 @@
       ? '<div class="goods-label">비슷한 분위기 코디·소품</div><ul class="goods-list">' + goods + '</ul>'
       : '';
 
-    return '<article class="char-card" data-char="' + c.id + '" data-outfit-index="' + idx + '">'
-      + '<div class="char-top"><div class="char-photo">' + photoHTML + '</div>'
-      + '<div class="char-head"><div class="char-head-top"><span class="char-code">' + c.id + '</span></div>'
-      + '<h2 class="char-name">' + c.name + '</h2>'
-      + '<div class="char-role">' + c.role + '</div>'
-      + '<p class="char-intro">' + c.intro + '</p></div></div>'
-      + '<div class="char-body">'
-      + profileHTML(c)
-      + chipsBlock
+    return '<div class="char-photo">' + photoHTML + '</div>'
       + '<div class="pin-pop" hidden aria-live="polite"></div>'
-      + (goodsBlock ? '<div class="look">' + goodsBlock + '</div>' : '')
-      + '</div></article>';
+      + chipsBlock
+      + '<div class="char-sheet-head">'
+      + '<h2 class="char-sheet-name" id="charModalTitle">' + esc(c.name) + '</h2>'
+      + '<div class="char-role">' + esc(c.role) + '</div>'
+      + '<p class="char-intro">' + esc(c.intro) + '</p>'
+      + '</div>'
+      + profileHTML(c)
+      + (goodsBlock ? '<div class="look">' + goodsBlock + '</div>' : '');
   }
 
   function renderChars() {
-    let openCount = 0;
-    CHARACTERS.forEach((c) => { if (c.appear_ep <= EFFECTIVE_EPISODE) openCount++; });
-    charGrid.innerHTML = CHARACTERS.map(charCardHTML).join('');
-    charCountLabel.textContent = '공개 ' + openCount + ' / ' + CHARACTERS.length;
+    const published = CHARACTERS.filter((c) => c.appear_ep <= EFFECTIVE_EPISODE);
+    charGrid.innerHTML = published.map(charCardHTML).join('');
+    charCountLabel.textContent = '총 ' + published.length + '명';
   }
 
-  function rerenderChar(id) {
-    const card = charGrid.querySelector('.char-card[data-char="' + id + '"]');
+  /* 상세 시트 모달 열기/닫기 */
+  const charModal = document.getElementById('charModal');
+  const charSheetBody = document.getElementById('charSheetBody');
+  const charSheetClose = document.getElementById('charSheetClose');
+  let lastCharId = null;
+
+  function paintCharSheet(id) {
     const c = CHARACTERS.find((x) => x.id === id);
-    if (card && c) card.outerHTML = charCardHTML(c);
+    if (!c) return;
+    charSheetBody.innerHTML = charSheetHTML(c);
+    charSheetBody.dataset.char = id;
+    charSheetBody.dataset.outfitIndex = String(activeOutfit[id]);
+    charSheetBody.scrollTop = 0;
   }
+
+  function openCharModal(id) {
+    const c = CHARACTERS.find((x) => x.id === id);
+    if (!c || c.appear_ep > EFFECTIVE_EPISODE) return;
+    lastCharId = id;
+    paintCharSheet(id);
+    charModal.hidden = false;
+    document.body.classList.add('modal-open');
+    charSheetClose.focus();
+  }
+
+  function closeCharModal() {
+    if (charModal.hidden) return;
+    charModal.hidden = true;
+    document.body.classList.remove('modal-open');
+    charSheetBody.innerHTML = '';
+    const id = lastCharId;
+    lastCharId = null;
+    renderChars();
+    if (id) {
+      const card = charGrid.querySelector('.char-card[data-char="' + id + '"]');
+      if (card) card.focus();
+    }
+  }
+
+  /* 겉 카드 — 탭/Enter/Space 로 상세 시트 열기 */
+  charGrid.addEventListener('click', (e) => {
+    const card = e.target.closest('.char-card[data-char]');
+    if (card) openCharModal(card.dataset.char);
+  });
+  charGrid.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const card = e.target.closest('.char-card[data-char]');
+    if (!card) return;
+    e.preventDefault();
+    openCharModal(card.dataset.char);
+  });
 
   /* 코디 아이템(핫스팟) 선택 — + 핀·코디 행 어느 쪽을 눌러도 같은 상세 팝업(설화 포함)이 열림 */
-  function selectHotspot(card, idx) {
-    const c = CHARACTERS.find((x) => x.id === card.dataset.char);
+  function selectHotspot(root, idx) {
+    const c = CHARACTERS.find((x) => x.id === root.dataset.char);
     if (!c) return;
-    const outfit = c.outfits[parseInt(card.dataset.outfitIndex, 10)];
+    const outfit = c.outfits[parseInt(root.dataset.outfitIndex, 10)];
     const g = outfit && outfit.hotspots[idx];
     if (!g) return;
-    const pop = card.querySelector('.pin-pop');
+    const pop = root.querySelector('.pin-pop');
     const key = String(idx);
     const wasOpen = !pop.hidden && pop.dataset.hotspot === key;
     const active = wasOpen ? null : key;
-    card.querySelectorAll('.pin').forEach((p) => p.setAttribute('aria-expanded', String(p.dataset.hotspot === active)));
-    card.querySelectorAll('.goods-pick').forEach((b) => b.setAttribute('aria-expanded', String(b.dataset.hotspot === active)));
-    card.querySelectorAll('.goods-item').forEach((li) => li.classList.toggle('is-active', li.dataset.hotspot === active));
+    root.querySelectorAll('.pin').forEach((p) => p.setAttribute('aria-expanded', String(p.dataset.hotspot === active)));
+    root.querySelectorAll('.goods-pick').forEach((b) => b.setAttribute('aria-expanded', String(b.dataset.hotspot === active)));
+    root.querySelectorAll('.goods-item').forEach((li) => li.classList.toggle('is-active', li.dataset.hotspot === active));
     if (wasOpen) {
       pop.hidden = true;
       pop.innerHTML = '';
@@ -2119,38 +2211,44 @@
     pop.dataset.hotspot = key;
     pop.hidden = false;
     const rect = pop.getBoundingClientRect();
-    if (rect.top < 8 || rect.bottom > window.innerHeight - 8) {
+    const box = root.getBoundingClientRect();
+    if (rect.top < box.top || rect.bottom > box.bottom) {
       pop.scrollIntoView({ block: 'nearest' });
     }
   }
 
-  /* 착장 전환 칩 · + 핀 · 코디 행 · 핀 팝업 처리 */
-  charGrid.addEventListener('click', (e) => {
+  /* 상세 시트 — 착장 칩 · + 핀 · 코디 행 · 핀 팝업 처리 */
+  charSheetBody.addEventListener('click', (e) => {
     const chip = e.target.closest('.outfit-chip[data-outfit]');
     if (chip) {
-      const card = chip.closest('.char-card');
-      activeOutfit[card.dataset.char] = parseInt(chip.dataset.outfit, 10);
-      rerenderChar(card.dataset.char);
-      const next = charGrid.querySelector('.char-card[data-char="' + card.dataset.char + '"]');
-      if (next) next.scrollIntoView({ block: 'nearest' });
+      const id = charSheetBody.dataset.char;
+      activeOutfit[id] = parseInt(chip.dataset.outfit, 10);
+      paintCharSheet(id);
       return;
     }
     const pin = e.target.closest('.pin');
     if (pin) {
-      selectHotspot(pin.closest('.char-card'), parseInt(pin.dataset.hotspot, 10));
+      selectHotspot(charSheetBody, parseInt(pin.dataset.hotspot, 10));
       return;
     }
     const pick = e.target.closest('.goods-pick');
     if (pick) {
-      selectHotspot(pick.closest('.char-card'), parseInt(pick.dataset.hotspot, 10));
+      selectHotspot(charSheetBody, parseInt(pick.dataset.hotspot, 10));
       return;
     }
     const closeBtn = e.target.closest('.pin-pop-close');
     if (closeBtn) {
-      const card = closeBtn.closest('.char-card');
-      const pop = card.querySelector('.pin-pop');
-      if (pop && pop.dataset.hotspot != null) selectHotspot(card, parseInt(pop.dataset.hotspot, 10));
+      const pop = charSheetBody.querySelector('.pin-pop');
+      if (pop && pop.dataset.hotspot != null) selectHotspot(charSheetBody, parseInt(pop.dataset.hotspot, 10));
     }
+  });
+
+  charSheetClose.addEventListener('click', closeCharModal);
+  charModal.addEventListener('click', (e) => {
+    if (e.target === charModal || e.target.hasAttribute('data-modal-close')) closeCharModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !charModal.hidden) closeCharModal();
   });
 
   function applyItemSearch() {
