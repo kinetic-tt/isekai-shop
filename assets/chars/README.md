@@ -9,7 +9,7 @@
 | 파일 | 캐릭터 · 착장 | 원본 (02_CHARACTER_BIBLE 기준) | 해상도 · 가공 |
 |---|---|---|---|
 | `c001_hyunwoo_out001.webp` | C001 강현우 · OUT-001 | `MASTER_C001_SHEET.png` (1672×941 턴어라운드 시트) 정면 크롭 `(170,0)-(565,941)` | 크롭 395×941 · WebP q95(method 6) · 업스케일 없음 (2026-12-24 정면 1장 교체) |
-| `c001_hyunwoo_out002.webp` | C001 강현우 · OUT-002 | `out002_ep006/hyunwoo_out002_v5_master.png` (941×1672) | 원본 해상도 그대로 941×1672 |
+| `c001_hyunwoo_out002.webp` | C001 강현우 · OUT-002 | `out002_ep006/hyunwoo_out002_v5_master.png` (941×1672) | 원본 해상도 그대로 941×1672 · 2026-12-26 **고무 닭·빨간 나비넥타이 제거(빈 오른손) 교체본**을 WebP q95(method 6)로 인코딩 (구 마스터는 `out002_ep006/_backup_with_chicken.png` 보존) |
 | `c002_seria_out001.webp` | C002 세리아 · OUT-001 | `EP001_SERIA_TEST/seria_ep001_cookie_v5_model.png` (941×1672 노을 발코니 단독 풀샷 · 사용자 지정) | 원본 해상도 그대로 941×1672 (크롭·리사이즈 0 · 이전 `MASTER_C002_SHEET.png` 1671×941에서 교체) |
 | `c002_seria_out002.webp` | C002 세리아 · OUT-002 | `out002_ep006/seria_out002_sheer_skin_v5.png` (941×1672) | 원본 해상도 그대로 941×1672 |
 | `c002_seria_out003.webp` | C002 세리아 · OUT-003 | `out003_ep007/seria_out003_coffee_10d_v5.png` (941×1672) | 원본 해상도 그대로 941×1672 |
