@@ -1490,6 +1490,8 @@
      ─ 캐릭터 도감: 겉 카드 = 사진 + 이름 + 한 줄 역할 / 카드 탭 → 상세 시트 모달
        (큰 사진·핫스팟 핀·코디 칩·프로필·명대사·해금 TMI·제휴 링크).
        appear_ep > EFFECTIVE_EPISODE 인 캐릭터는 카드 자체를 렌더하지 않음(공개 예정·잠금 0건).
+     ─ 아이템 도감: ep > EFFECTIVE_EPISODE 인 아이템은 카드 자체를 렌더하지 않음(???·공개 예정·소환 대기 0건).
+       미리보기(?preview=)에서는 EFFECTIVE_EPISODE가 올라가 미공개 아이템도 그대로 보입니다.
      ─ 캐릭터·펫 프로필(기본 스펙·대표 명대사/울음·깨알 TMI): CHARACTERS[i].profile
        TMI 줄은 tmi.ep <= EFFECTIVE_EPISODE 인 줄만 표시합니다(미해금 줄은 렌더하지 않음).
        쿼리 없는 일반 방문자는 EFFECTIVE_EPISODE = PUBLISHED_EPISODE (기존과 100% 동일, 스포 0%).
@@ -1977,14 +1979,9 @@
     itemGrid.innerHTML = ITEMS.map((it) => {
       const open = it.ep <= EFFECTIVE_EPISODE;
       const ep = ep3(it.ep);
-      if (!open) {
-        return '<article class="item-card" data-keywords="' + ep.toLowerCase() + ' 공개 예정 미공개">'
-          + '<div class="thumb-wrap"><div class="thumb-placeholder"><span style="font-size: 40px; color: #facc15; font-weight: 800;">?</span><span>' + ep + ' 공개 예정</span></div>'
-          + '<div class="badge-row"><span class="pill pill-ep">' + ep + '</span><span class="pill pill-soon">소환 대기</span></div></div>'
-          + '<div class="item-body"><div class="item-code">' + it.code + ' · 소환 대기 중</div><h2 class="item-title">???</h2>'
-          + '<p class="item-desc">다음 화에 소환될 의문의 아이템. 에피소드가 공개되면 정체와 링크가 열립니다.</p>'
-          + '<div class="btn-disabled">공개 후 오픈</div></div></article>';
-      }
+      /* 미공개 아이템(ep > EFFECTIVE_EPISODE)은 카드 자체를 렌더하지 않음(캐릭터 도감과 동일).
+         PUBLISHED_EPISODE가 올라가면 자동으로 나타납니다. */
+      if (!open) return '';
       const thumb = it.img
         ? '<img src="' + it.img + '" alt="' + ep + ' ' + it.title + '">'
         : '<div class="thumb-placeholder"><span style="font-size: 40px; color: #facc15; font-weight: 800;">✦</span><span>' + it.title + '</span></div>';
