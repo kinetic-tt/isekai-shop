@@ -419,6 +419,10 @@
     border-color: rgba(103, 216, 255, 0.90);
     box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.22), 0 0 22px rgba(103, 216, 255, 0.30), 0 6px 20px rgba(37, 99, 235, 0.22);
   }
+  .item-card.grade-epic {
+    border-color: rgba(168, 85, 247, 0.92);
+    box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.22), 0 0 22px rgba(168, 85, 247, 0.34), 0 6px 20px rgba(126, 34, 206, 0.26);
+  }
 
   .thumb-wrap {
     position: relative;
@@ -519,6 +523,13 @@
     border-color: rgba(203, 213, 225, 0.82);
     box-shadow: 0 0 10px rgba(148, 163, 184, 0.24), inset 0 0 6px rgba(148, 163, 184, 0.18);
     text-shadow: 0 0 8px rgba(203, 213, 225, 0.40);
+  }
+  .pill-holy.holy-epic {
+    color: #e9d5ff;
+    background: radial-gradient(circle at 30% 20%, rgba(168, 85, 247, 0.34), rgba(9, 14, 28, 0.68) 72%);
+    border-color: rgba(192, 132, 252, 0.90);
+    box-shadow: 0 0 10px rgba(168, 85, 247, 0.30), inset 0 0 6px rgba(168, 85, 247, 0.22);
+    text-shadow: 0 0 8px rgba(192, 132, 252, 0.50);
   }
 
   .item-body {
@@ -805,6 +816,10 @@
   .pill-rare {
     background: linear-gradient(135deg, #60a5fa, #2563eb);
     color: #06152e;
+  }
+  .pill-epic {
+    background: linear-gradient(135deg, #c084fc, #a855f7 45%, #7e22ce);
+    color: #1e063a;
   }
 
   /* ══════════════════════════════════════════════════════════════════
@@ -1516,7 +1531,7 @@
     </div>
   </div>
 
-<script src="links.js?v=202612270957"></script>
+<script src="links.js?v=202612271035"></script>
 <script>
   /* ══════════════════════════════════════════════════════════════════════
      이세계 쓸모상점 도감 — 에피소드 연동 자동 해금
@@ -1538,7 +1553,7 @@
   /* 자산 캐시 버전 — index.html·링크·썸네일·캐릭터 이미지가 바뀌면 이 값 하나만 올리면
      links.js?v= · JS가 렌더하는 로컬 이미지 URL 끝에 ?v= 가 자동으로 붙는다(외부 http(s):// URL 제외).
      관제실 link_sync.py push 도 이 값을 자동으로 올린다. */
-  const ASSET_VER = '202612270957';
+  const ASSET_VER = '202612271035';
 
   const PUBLISHED_EPISODE = 3;
 
@@ -1708,6 +1723,51 @@
         { label: '소장 욕구', v: 74 }
       ],
       keywords: 'ep014 14화 투명 자동 우산 우산 uncommon'
+    },
+    {
+      code: 'ITEM-0012', ep: 15, title: '닭 머리 파티 가면',
+      grade: 'NORMAL', gradeClass: 'pill-normal',
+      holy: '✦ 얼굴을 숨긴 수상한 닭 행상인',
+      desc: '머리 전체를 덮는 빨간 볏·노란 부리·흰 깃털 가면. 얼굴은 가려졌는데 왜인지 사람들이 더 몰려든다 — 얼굴은 숨긴다. 닭인 건 못 숨긴다.',
+      img: 'assets/items/item0012_chicken_mask.webp', link: '',
+      cta: '닭 머리 파티 가면 사러 가기',
+      stats: [
+        { label: '얼굴 은폐', v: 99 },
+        { label: '닭인 티', v: 100 },
+        { label: '쓸데없음', v: 96 },
+        { label: '소장 욕구', v: 42 }
+      ],
+      keywords: 'ep015 15화 닭 머리 파티 가면 닭 가면 파티 가면 normal 수상한 행상인'
+    },
+    {
+      code: 'ITEM-0013', ep: 18, title: 'LED 별자리 무드등',
+      grade: 'EPIC', gradeClass: 'pill-epic',
+      holy: '✦ 유적에 별을 쏟은 남색 돔',
+      desc: '손바닥만 한 짙은 남색 원통과 반투명 돔 캡. 켜면 별빛 점 수백 개가 벽면을 타고 흐르며, 어둠 속에 감춰진 벽화의 윤곽을 하나씩 드러낸다.',
+      img: 'assets/items/item0013_star_moodlight.webp', link: '',
+      cta: 'LED 별자리 무드등 사러 가기',
+      stats: [
+        { label: '별빛 투사', v: 96 },
+        { label: '벽화 발견', v: 92 },
+        { label: '쓸데없음', v: 54 },
+        { label: '소장 욕구', v: 94 }
+      ],
+      keywords: 'ep018 18화 LED 별자리 무드등 별자리 무드등 갤럭시 프로젝터 epic 별빛'
+    },
+    {
+      code: 'ITEM-0014', ep: 20, title: '포켓 빔프로젝터',
+      grade: 'EPIC', gradeClass: 'pill-epic',
+      holy: '✦ 감춘 선을 잇는 하늘빛 격자',
+      desc: '짙은 청회색 사각 본체에 원형 렌즈 하나. 손바닥만 한 이 물건이 벽면에 연한 하늘빛 격자를 띄워, 끊겨 있던 고대 벽화의 선을 이어 준다.',
+      img: 'assets/items/item0014_pocket_projector.webp', link: '',
+      cta: '포켓 빔프로젝터 사러 가기',
+      stats: [
+        { label: '격자 투사', v: 95 },
+        { label: '문틀 발견', v: 93 },
+        { label: '쓸데없음', v: 38 },
+        { label: '소장 욕구', v: 82 }
+      ],
+      keywords: 'ep020 20화 포켓 빔프로젝터 빔프로젝터 미니 프로젝터 epic 격자'
     }
   ];
 
@@ -1868,7 +1928,11 @@
           id: 'BASE', chip: '기본 모습', label: '기본 모습', appear_ep: 2,
           image: 'assets/chars/c005_mochi.webp', imgW: 1672, imgH: 941,
           note: '반투명 하늘색 · 둥글고 말랑한 몸 · 머리 위 작은 물방울 장식',
-          hotspots: []
+          /* 핀 좌표 없음 — 이미지 위 + 핀 대신 하단 굿즈 행으로만 노출 (links.js coords c005_base_1·c005_base_2 이름 일치) */
+          hotspots: [
+            { name: '말랑 슬라임 무드등', link: '', lore: '모찌처럼 말랑한 슬라임 모양 무드등. 불을 끄면 은은한 빛이 방을 슬라임 색으로 물들인다.' },
+            { name: '하늘색 슬라임 스퀴시', link: '', lore: '하늘색 슬라임 모양의 말랑 스퀴시. 모찌가 옆에 있으면 자꾸만 손이 간다.' }
+          ]
         }
       ]
     },
@@ -1922,7 +1986,10 @@
           id: 'BASE', chip: '기본 모습', label: '기본 모습', appear_ep: 3,
           image: 'assets/chars/c008_hoback.webp', imgW: 1254, imgH: 1254,
           note: '뿔 없는 검은 턱시도 아기 고양이 · 흰 가슴 패치 · 작은 박쥐 날개 1쌍 · 스페이드 꼬리',
-          hotspots: []
+          /* 핀 좌표 없음 — 이미지 위 + 핀 대신 하단 굿즈 행으로만 노출 (links.js coords c008_base_1 이름 일치) */
+          hotspots: [
+            { name: '검은 고양이 키링', link: '', lore: '호박이를 닮은 검은 턱시도 고양이 키링. 가방에 달면 어디를 가든 호박이가 함께한다.' }
+          ]
         }
       ]
     },
@@ -2051,6 +2118,7 @@
   /* 등급별 이세계 별명 배지 클래스 — LEGENDARY 는 기존 금색 .pill-holy 그대로 */
   function holyGradeClass(it) {
     const g = String(it.grade || '').toUpperCase();
+    if (g === 'EPIC') return ' holy-epic';
     if (g === 'RARE') return ' holy-rare';
     if (g === 'UNCOMMON') return ' holy-uncommon';
     if (g === 'NORMAL') return ' holy-normal';
@@ -2060,6 +2128,7 @@
   /* 등급별 카드 테두리·글로우 클래스 — LEGENDARY 는 기존 featured(금색 테두리+빛 오라) 그대로 */
   function gradeCardClass(it) {
     const g = String(it.grade || '').toUpperCase();
+    if (g === 'EPIC') return ' grade-epic';
     if (g === 'RARE') return ' grade-rare';
     if (g === 'UNCOMMON') return ' grade-uncommon';
     if (g === 'NORMAL') return ' grade-normal';
