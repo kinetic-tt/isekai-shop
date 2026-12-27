@@ -74,6 +74,16 @@ window.SHOP_LINKS = {
       "name": "데이지 헤어핀",
       "platform": "coupang",
       "url": "https://link.coupang.com/a/jLl66u8mWq"
+    },
+    "c010_out001_1": {
+      "name": "포니테일 리본",
+      "platform": "naver",
+      "url": "https://naver.me/xqbtyo2u"
+    },
+    "c010_out001_2": {
+      "name": "딥 네이비 타이츠",
+      "platform": "naver",
+      "url": "https://naver.me/xfbvhRvn"
     }
   },
   "items": {
