@@ -43,7 +43,7 @@ window.SHOP_LINKS = {
     "c002_out002_2": {
       "name": "아이보리 블라우스",
       "platform": "naver",
-      "url": "https://naver.me/IgMsoNBf"
+      "url": "https://naver.me/5HylNU2t"
     },
     "c002_out003_1": {
       "name": "크림 후드 케이프",
