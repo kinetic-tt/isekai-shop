@@ -109,6 +109,7 @@
     <button class="tab" data-ep="EP018">EP018</button>
     <button class="tab" data-ep="EP019">EP019</button>
     <button class="tab" data-ep="EP020">EP020</button>
+    <button class="tab" data-ep="EP021">EP021</button>
   </div>
 
   <div class="carousel-shell">
@@ -256,6 +257,13 @@ const DATA = {
     threadsReply: '풀영상은 프로필 링크 유튜브 @이세계쓸모상점!\n👉 유적을 비춘 포켓 빔프로젝터 보기 (차원 상점 도감 ITEM-0014)\n※ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
     tiktokCap: '포켓 프로젝터로 고대 벽화에 숨은 문틀을 찾았다 ✨ #이세계쓸모상점 #판타지 #웹툰 #AI쇼츠 #포켓빔프로젝터',
     tiktokReply: '풀영상은 유튜브 이세계쓸모상점 검색! 👉 유적을 비춘 포켓 빔프로젝터 보기 (도감 ITEM-0014 · 쿠팡 파트너스 활동 고지 포함)'
+  },
+  EP021: {
+    note: 'v1 (REQ-20261228-104/106 후속 · EP021 V5.3 CONFIRMED-20261228-22) — 순수 스토리 회차(제휴 문구 0) · 1번 표지 = hook-36-v2 E-002-3(엘리나 C009-OUT-002 시장 외출복+커피 10D · 단풍길 뒤돌아보기) · EP021 세리아·엘리나 동시 등장 → 세리아 제외 · 실제 착장 정확 일치 · 4:5 블러 확장 + 훅 카피 / 2~5번 시간순 = C02(그날 낮, 마을 입구) → C06(그럼 봄에 열어도 될까요?) → C08(뭘 팔지부터 정하죠 · V5.3 재작화본) → C10(봄까지는 시간이 있다 + 도감 유도) · EP021 V5.3 확정 컷',
+    threadsBody: '살얼음이 낀 늪길… "겨울이 왔다. 봄까지는 못 간다." 그런데 영주가 빈 점포를 맡기겠다고 했다 🏚️ (넘겨 보세요 →)',
+    threadsReply: '풀영상은 프로필 링크 유튜브 @이세계쓸모상점!\n도감에서 현우·세리아·엘리나·영주를 확인해 보세요.',
+    tiktokCap: '은화 한 닢 없이 빈 점포를 맡으라는 영주… 조건은 봄 첫 장사 🏚️ #이세계쓸모상점 #판타지 #웹툰 #AI쇼츠 #빈점포',
+    tiktokReply: '풀영상은 유튜브 이세계쓸모상점 검색! 차원 상점 도감에서 캐릭터들도 볼 수 있어요'
   }
 };
 
@@ -275,7 +283,7 @@ function loadEp(ep) {
   curEp = ep;
   curIdx = 0;
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.ep === ep));
-  track.innerHTML = [1,2,3,4,5].map(n => `<div class="slide"><img src="./${ep}/${n}.jpg?v=202612281920" alt="${ep} 카드 ${n}/5" loading="eager" /></div>`).join('');
+  track.innerHTML = [1,2,3,4,5].map(n => `<div class="slide"><img src="./${ep}/${n}.jpg?v=202612282000" alt="${ep} 카드 ${n}/5" loading="eager" /></div>`).join('');
   dots.innerHTML = [1,2,3,4,5].map(() => `<span class="dot"></span>`).join('');
   track.scrollLeft = 0;
   updateUI();
