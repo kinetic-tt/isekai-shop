@@ -823,81 +823,72 @@
   }
 
   /* ══════════════════════════════════════════════════════════════════
-     캐릭터 도감 — 초미니멀 격자(사진 + 이름 + 한 줄 역할) + 상세 시트 모달
+     캐릭터 도감 (2026-12-28 REQ-73) — 캐릭터별 섹션 + 착장 카드 그리드 '한눈에'
+     · 캐릭터 칩으로 한 명만 고르거나 전체를 세로로 훑어본다.
+     · 캐릭터 섹션 아래 코디(착장) 카드 그리드 — 카드를 탭하면 상세 시트 모달.
      ══════════════════════════════════════════════════════════════════ */
-  .char-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-    gap: 10px;
+  .dex-char-tabs {
+    display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    margin: 0 -2px 12px; padding: 2px 2px 4px; scrollbar-width: none;
   }
-  @media (min-width: 600px) {
-    .char-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .dex-char-tabs::-webkit-scrollbar { display: none; }
+  .dex-char-tab {
+    flex: none; min-height: 40px; padding: 0 14px; border-radius: 999px;
+    border: 1px solid rgba(232, 193, 90, 0.42); background: rgba(9, 14, 28, 0.5);
+    color: var(--muted); font-family: inherit; font-size: 13px; font-weight: 800;
+    white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
   }
+  .dex-char-tab:active { transform: scale(0.97); }
+  .dex-char-tab[aria-selected="true"] {
+    background: var(--buy-bg); border-color: transparent; color: #1c1400; box-shadow: var(--buy-shadow);
+  }
+  .dex-char-tab:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
-  .char-card {
-    background: var(--panel-soft);
-    border: 1px solid var(--gold-dim);
-    border-radius: 14px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    cursor: pointer;
-    text-align: left;
+  .dex-char-sec { margin-bottom: 18px; }
+  .dex-char-sec[hidden] { display: none; }
+  .dex-char-head { display: flex; align-items: center; gap: 10px; margin: 0 2px 8px; min-width: 0; }
+  .dex-char-avatar {
+    flex: none; width: 46px; height: 46px; border-radius: 50%; overflow: hidden;
+    background: #f1f1f3; border: 1.5px solid rgba(232, 193, 90, 0.45);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .dex-char-avatar img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top center; }
+  .dex-char-titles { flex: 1; min-width: 0; }
+  .dex-char-name {
+    margin: 0; display: flex; align-items: baseline; gap: 6px;
+    font-size: 19px; font-weight: 800; line-height: 1.2; letter-spacing: -0.2px; color: var(--text);
+  }
+  .dex-char-count { font-size: 11.5px; font-weight: 700; color: var(--gold-bright); white-space: nowrap; }
+  .dex-char-role {
+    margin-top: 1px; font-size: 11.5px; font-weight: 700; line-height: 1.35; color: var(--gold-bright);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .dex-outfit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  @media (min-width: 600px) { .dex-outfit-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; } }
+  .dex-outfit-card {
+    display: flex; flex-direction: column; min-width: 0; padding: 0; overflow: hidden;
+    background: var(--panel-soft); border: 1px solid var(--gold-dim); border-radius: 14px;
+    color: var(--text); font-family: inherit; text-align: left; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
     transition: transform 0.12s ease, border-color 0.15s ease;
   }
-  .char-card:active { transform: scale(0.98); }
-  .char-card:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
-
-  /* 겉 카드 사진 — 핫스팟 핀 없이 깔끔한 4:5 썸네일 */
-  .char-thumb {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    background: #f1f1f3;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  .dex-outfit-card:active { transform: scale(0.98); }
+  .dex-outfit-card:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .dex-outfit-thumb {
+    position: relative; width: 100%; aspect-ratio: 9 / 16; background: #f1f1f3; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
     border-bottom: 1px solid rgba(232, 193, 90, 0.3);
   }
-  .char-thumb > img {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: contain;
+  .dex-outfit-thumb > img { width: 100%; height: 100%; display: block; object-fit: contain; }
+  .dex-outfit-thumb .char-noimg { font-size: 10.5px; padding: 8px; }
+  .dex-outfit-thumb .char-noimg b { font-size: 18px; }
+  .dex-outfit-cap { padding: 7px 8px 8px; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .dex-outfit-name {
+    font-size: 12.5px; font-weight: 800; line-height: 1.3; color: var(--text); word-break: keep-all;
+    overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
   }
-  .char-thumb .char-noimg { font-size: 11px; padding: 10px; }
-  .char-thumb .char-noimg b { font-size: 20px; }
-
-  .char-card-info {
-    padding: 9px 11px 11px;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
-  }
-  .char-card-name {
-    margin: 0;
-    font-size: 17px;
-    font-weight: 800;
-    line-height: 1.2;
-    letter-spacing: -0.2px;
-    color: var(--text);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .char-card-role {
-    font-size: 11px;
-    font-weight: 700;
-    line-height: 1.4;
-    color: var(--gold-bright);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+  .dex-outfit-sub { font-size: 10.5px; font-weight: 700; color: var(--muted); line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   /* 상세 시트 — 큰 사진(핫스팟 핀) · 프로필 · 코디 칩 · TMI · 제휴 링크 */
   .char-modal {
@@ -1494,8 +1485,10 @@
         <span class="section-count" id="charCountLabel">총 0명</span>
       </div>
 
-      <div class="char-grid" id="charGrid">
-        <!-- CHARACTERS 데이터에서 JS 렌더링 · appear_ep <= EFFECTIVE_EPISODE 인 캐릭터만 카드 렌더 (나머지는 렌더 안 함) -->
+      <div class="dex-char-tabs" id="charTabs" role="tablist" aria-label="캐릭터 선택"></div>
+
+      <div class="dex-char-sections" id="charGrid">
+        <!-- CHARACTERS 데이터에서 JS 렌더링 · appear_ep <= EFFECTIVE_EPISODE 인 캐릭터만 섹션 렌더 (나머지는 렌더 안 함) -->
       </div>
     </section>
 
@@ -1531,7 +1524,7 @@
     </div>
   </div>
 
-<script src="links.js?v=202612271936"></script>
+<script src="links.js?v=202612281455"></script>
 <script>
   /* ══════════════════════════════════════════════════════════════════════
      이세계 쓸모상점 도감 — 에피소드 연동 자동 해금
@@ -1553,7 +1546,7 @@
   /* 자산 캐시 버전 — index.html·링크·썸네일·캐릭터 이미지가 바뀌면 이 값 하나만 올리면
      links.js?v= · JS가 렌더하는 로컬 이미지 URL 끝에 ?v= 가 자동으로 붙는다(외부 http(s):// URL 제외).
      관제실 link_sync.py push 도 이 값을 자동으로 올린다. */
-  const ASSET_VER = '202612271936';
+  const ASSET_VER = '202612281455';
 
   const PUBLISHED_EPISODE = 4;
 
@@ -2262,20 +2255,78 @@
     return idx;
   }
 
-  /* 겉 카드 — 사진(핫스팟 핀 없음) + 이름 + 한 줄 역할만. 탭하면 상세 시트가 열림.
+  /* 스타킹 이름·코드 판별 (2026-12-28 REQ-73) — 화면에는 스타킹 이름을 표시하지 않는다.
+     CHARACTERS 데이터는 그대로 두고, 핫스팟 핀·코디 소품 목록에서 스타킹 항목만 숨긴다.
+     (핫스팟 인덱스 기반 제휴 링크 매칭 applyShopLinks 는 원본 배열 순서를 그대로 쓴다.) */
+  const STOCKING_TEXT_RE = /(HOS(?:[-\s]?\d{1,3})?|스타킹|타이츠|니삭스|검스|시어|시스루|오버니|레깅스|양말|데니어|가터|브리징|(^|[^A-Za-z0-9])\d{1,2}\s*~\s*\d{1,2}\s*[dD](?![A-Za-z])|(^|[^A-Za-z0-9])\d{1,2}\s*[dD](?![A-Za-z]))/i;
+  function isStockingText(s) { return STOCKING_TEXT_RE.test(String(s || '')); }
+  function isStockingHotspot(g) { return !!(g && (isStockingText(g.name) || isStockingText(g.lore))); }
+
+  let activeCharFilter = '';
+  function publishedOutfits(c) {
+    const out = [];
+    (c.outfits || []).forEach(function (o, i) { if (o.appear_ep <= EFFECTIVE_EPISODE) out.push({ o: o, i: i }); });
+    return out;
+  }
+
+  /* 캐릭터 섹션 — 머리(이름·역할) + 코디 카드 그리드. 카드를 탭하면 그 코디로 상세 시트가 열림.
      appear_ep > EFFECTIVE_EPISODE 인 캐릭터는 아예 렌더하지 않습니다(공개 예정/잠금 카드 0건). */
-  function charCardHTML(c) {
+  function charSectionHTML(c) {
     if (c.appear_ep > EFFECTIVE_EPISODE) return '';
-    const idx = currentOutfitIndex(c);
-    const outfit = c.outfits[idx];
-    const hasPhoto = !!(outfit && outfit.image && outfit.imgW > 0 && outfit.imgH > 0);
-    const thumb = hasPhoto
-      ? '<img src="' + assetUrl(outfit.image) + '" alt="' + esc(c.name) + ' ' + esc(outfit.chip) + ' 일러스트" loading="lazy">'
-      : '<div class="char-noimg" role="img" aria-label="' + esc(c.name) + ' 마스터 이미지 준비 중"><b aria-hidden="true">✦</b><span>' + esc(c.name) + '</span></div>';
-    return '<article class="char-card" role="button" tabindex="0" data-char="' + c.id + '" aria-label="' + esc(c.name) + ' 상세 보기">'
-      + '<div class="char-thumb">' + thumb + '</div>'
-      + '<div class="char-card-info"><h2 class="char-card-name">' + esc(c.name) + '</h2>'
-      + '<div class="char-card-role">' + esc(c.role) + '</div></div></article>';
+    const list = publishedOutfits(c);
+    if (!list.length) return '';
+    const first = list[0].o;
+    const avatar = (first.image && first.imgW > 0 && first.imgH > 0)
+      ? '<img src="' + assetUrl(first.image) + '" alt="" aria-hidden="true" loading="lazy">'
+      : '<b aria-hidden="true">✦</b>';
+    const cards = list.map(function (x) {
+      const o = x.o;
+      const hasPhoto = !!(o.image && o.imgW > 0 && o.imgH > 0);
+      const parts = String(o.label || '').split('·');
+      const sub = parts.length > 1 ? parts[0].trim() : '';
+      const thumb = hasPhoto
+        ? '<img src="' + assetUrl(o.image) + '" alt="' + esc(c.name) + ' ' + esc(o.chip) + ' 일러스트" loading="lazy">'
+        : '<div class="char-noimg" role="img" aria-label="' + esc(c.name) + ' ' + esc(o.chip) + ' 마스터 이미지 준비 중"><b aria-hidden="true">✦</b><span>' + esc(o.chip) + '</span><small>준비 중</small></div>';
+      return '<button class="dex-outfit-card" type="button" data-char="' + c.id + '" data-outfit="' + x.i + '" aria-label="' + esc(c.name) + ' ' + esc(o.chip) + ' 상세 보기">'
+        + '<div class="dex-outfit-thumb">' + thumb + '</div>'
+        + '<div class="dex-outfit-cap"><span class="dex-outfit-name">' + esc(o.chip) + '</span>'
+        + (sub ? '<span class="dex-outfit-sub">' + esc(sub) + '</span>' : '')
+        + '</div></button>';
+    }).join('');
+    return '<section class="dex-char-sec" data-char="' + c.id + '" aria-label="' + esc(c.name) + ' 코디 모음">'
+      + '<div class="dex-char-head"><span class="dex-char-avatar" aria-hidden="true">' + avatar + '</span>'
+      + '<div class="dex-char-titles"><h2 class="dex-char-name">' + esc(c.name) + '<span class="dex-char-count">코디 ' + list.length + '</span></h2>'
+      + '<div class="dex-char-role">' + esc(c.role) + '</div></div></div>'
+      + '<div class="dex-outfit-grid">' + cards + '</div></section>';
+  }
+
+  function renderCharTabs(published) {
+    const tabs = document.getElementById('charTabs');
+    if (!tabs) return;
+    if (activeCharFilter && !published.some(function (c) { return c.id === activeCharFilter; })) activeCharFilter = '';
+    tabs.innerHTML = '<button class="dex-char-tab" type="button" role="tab" data-char-tab="" aria-selected="' + (activeCharFilter === '' ? 'true' : 'false') + '">전체</button>'
+      + published.map(function (c) {
+          return '<button class="dex-char-tab" type="button" role="tab" data-char-tab="' + c.id + '" aria-selected="' + (activeCharFilter === c.id ? 'true' : 'false') + '">' + esc(c.name) + '</button>';
+        }).join('');
+  }
+
+  function applyCharFilter() {
+    charGrid.querySelectorAll('.dex-char-sec').forEach(function (sec) {
+      sec.hidden = !!(activeCharFilter && sec.dataset.char !== activeCharFilter);
+    });
+  }
+
+  const charTabsEl = document.getElementById('charTabs');
+  if (charTabsEl) {
+    charTabsEl.addEventListener('click', function (e) {
+      const btn = e.target.closest('.dex-char-tab[data-char-tab]');
+      if (!btn) return;
+      activeCharFilter = btn.dataset.charTab || '';
+      charTabsEl.querySelectorAll('.dex-char-tab').forEach(function (b) {
+        b.setAttribute('aria-selected', String((b.dataset.charTab || '') === activeCharFilter));
+      });
+      applyCharFilter();
+    });
   }
 
   /* 상세 시트 내용 — 큰 사진(핫스팟 핀) · 코디 칩(공개 2벌 이상) · 프로필 · 해금 TMI · 제휴 링크 */
@@ -2307,6 +2358,7 @@
       : 'height: 100%; width: ' + (r / boxAr * 100).toFixed(2) + '%;';
 
     const pins = !hasPhoto ? '' : outfit.hotspots.map((g, i) => {
+      if (isStockingHotspot(g)) return '';
       if (typeof g.x !== 'number' || typeof g.y !== 'number') return '';
       return '<button class="pin" type="button" data-hotspot="' + i + '" style="left: ' + g.x + '%; top: ' + g.y + '%;" aria-label="' + esc(g.name) + ' 위치 보기" aria-expanded="false"><span class="pin-plus" aria-hidden="true">+</span></button>';
     }).join('');
@@ -2318,6 +2370,7 @@
 
     /* 코디·소품 — 제휴 링크가 있는 아이템에만 '보러 가기' 버튼을 붙입니다. */
     const goods = outfit.hotspots.map((g, i) => {
+      if (isStockingHotspot(g)) return '';
       const act = g.link
         ? '<a class="goods-link" href="' + g.link + '" target="_blank" rel="noopener">보러 가기</a>'
         : '';
@@ -2327,7 +2380,7 @@
         + '<span class="goods-caret" aria-hidden="true">▾</span></button>'
         + act + '</li>';
     }).join('');
-    const goodsBlock = outfit.hotspots.length
+    const goodsBlock = goods
       ? '<div class="goods-label">비슷한 분위기 코디·소품</div><ul class="goods-list">' + goods + '</ul>'
       : '';
 
@@ -2345,8 +2398,11 @@
 
   function renderChars() {
     const published = CHARACTERS.filter((c) => c.appear_ep <= EFFECTIVE_EPISODE);
-    charGrid.innerHTML = published.map(charCardHTML).join('');
-    charCountLabel.textContent = '총 ' + published.length + '명';
+    charGrid.innerHTML = published.map(charSectionHTML).join('');
+    const outfitCount = published.reduce(function (a, c) { return a + publishedOutfits(c).length; }, 0);
+    charCountLabel.textContent = '총 ' + published.length + '명 · 코디 ' + outfitCount + '개';
+    renderCharTabs(published);
+    applyCharFilter();
   }
 
   /* 상세 시트 모달 열기/닫기 */
@@ -2364,9 +2420,12 @@
     charSheetBody.scrollTop = 0;
   }
 
-  function openCharModal(id) {
+  function openCharModal(id, outfitIdx) {
     const c = CHARACTERS.find((x) => x.id === id);
     if (!c || c.appear_ep > EFFECTIVE_EPISODE) return;
+    if (outfitIdx != null && c.outfits[outfitIdx] && c.outfits[outfitIdx].appear_ep <= EFFECTIVE_EPISODE) {
+      activeOutfit[id] = outfitIdx;
+    }
     lastCharId = id;
     paintCharSheet(id);
     charModal.hidden = false;
@@ -2383,22 +2442,17 @@
     lastCharId = null;
     renderChars();
     if (id) {
-      const card = charGrid.querySelector('.char-card[data-char="' + id + '"]');
+      const idx = activeOutfit[id] != null ? activeOutfit[id] : 0;
+      const card = charGrid.querySelector('.dex-outfit-card[data-char="' + id + '"][data-outfit="' + idx + '"]')
+        || charGrid.querySelector('.dex-outfit-card[data-char="' + id + '"]');
       if (card) card.focus();
     }
   }
 
-  /* 겉 카드 — 탭/Enter/Space 로 상세 시트 열기 */
+  /* 코디 카드 — 탭/Enter/Space 로 그 코디의 상세 시트 열기 (실제 <button> 이라 키보드 기본 동작 포함) */
   charGrid.addEventListener('click', (e) => {
-    const card = e.target.closest('.char-card[data-char]');
-    if (card) openCharModal(card.dataset.char);
-  });
-  charGrid.addEventListener('keydown', (e) => {
-    if (e.key !== 'Enter' && e.key !== ' ') return;
-    const card = e.target.closest('.char-card[data-char]');
-    if (!card) return;
-    e.preventDefault();
-    openCharModal(card.dataset.char);
+    const card = e.target.closest('.dex-outfit-card[data-char]');
+    if (card) openCharModal(card.dataset.char, parseInt(card.dataset.outfit, 10));
   });
 
   /* 코디 아이템(핫스팟) 선택 — + 핀·코디 행 어느 쪽을 눌러도 같은 상세 팝업(설화 포함)이 열림 */
