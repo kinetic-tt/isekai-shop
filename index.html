@@ -879,6 +879,7 @@
 
   /* 착장 버튼 바 — 선택된 캐릭터의 공개 착장만 가로로 */
   .dex-outfit-bar {
+    position: relative;
     display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch;
     margin: 0 -2px 8px; padding: 1px 2px 2px; scrollbar-width: none;
   }
@@ -2414,6 +2415,15 @@
     charTabsEl.scrollLeft = Math.max(0, target);
   }
 
+  function scrollActiveOutfitBtn() {
+    if (!charView) return;
+    const bar = charView.querySelector('.dex-outfit-bar');
+    const on = bar ? bar.querySelector('.dex-outfit-btn[aria-checked="true"]') : null;
+    if (!bar || !on) return;
+    const target = on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2;
+    bar.scrollLeft = Math.max(0, target);
+  }
+
   /* 2)+3) 선택 캐릭터 — 착장 버튼 바 + 기본(마스터) 사진 1장 + 설명 (한 화면) */
   function renderCharView(published) {
     if (!charView) return;
@@ -2456,6 +2466,7 @@
       + '<span class="dex-view-zoom" aria-hidden="true">⤢ 크게 보기</span>'
       + '</button>'
       + info;
+    scrollActiveOutfitBtn();
   }
 
   /* 캐릭터 전환 — 라디오 선택(한 명만). 전환 시 그 캐릭터의 첫 공개 착장 자동 선택 */
