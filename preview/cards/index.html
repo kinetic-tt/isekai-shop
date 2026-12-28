@@ -110,21 +110,21 @@
 <script>
 const DATA = {
   EP002: {
-    note: '5번 카드 = 실제 Veo 58초 프레임 교체본 (과거 실패 이미지 0건)',
+    note: 'v2 (REQ-20261228-41) — 정면 전신 P1 제거 · 1번 표지 = 세리아 OUT-003 P4 각도(창가 옆시선·상반신, CONFIRMED-20261227-16) + 훅 카피 / 2~5번 시간순 = C02(늪 가장자리) → C05(삑삑이 오리 소환) → C07(배 누름·삑! 삑삑!) → C10(세리아 인정 + 도감 유도) · EP002 V5.5 확정 컷만 사용 (구 COOKIE V431~436·V5·V5_2 0건)',
     threadsBody: '이세계 늪에서 몬스터 시선 돌린 게 고작 삑삑이 오리라고…? 🦆 (넘겨 보세요 →)',
     threadsReply: '풀영상은 프로필 링크의 유튜브 @이세계쓸모상점, 그 오리 정보는 차원 상점 도감 ITEM-0002에서 볼 수 있어요!\n※ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
     tiktokCap: '이세계에서 삑삑이 오리 던졌더니 벌어진 일 🦆✨ #이세계쓸모상점 #판타지 #웹툰 #AI쇼츠 #삑삑이오리',
     tiktokReply: '풀영상은 유튜브 이세계쓸모상점 검색! 차원 상점 도감에서 ITEM-0002도 확인해 보세요 (쿠팡 파트너스 활동 고지 포함)'
   },
   EP003: {
-    note: 'V5.6 확정 정본 컷 기반 5장 세트',
+    note: 'v2 (REQ-20261228-41) — 정면 전신 P1 제거 · 1번 표지 = 엘리나 OUT-004 P4 bust (CONFIRMED-20261228-08) + 훅 카피 / 2~5번 시간순 = C02(아침 장터 도착·v002 NOCHICKEN) → C06(뿌웅 방귀 쿠션 소환) → C08(감독관 착석·뿌우우우웅) → C11(해 질 녘 엘리나의 가게 + 도감 유도) · EP003 V5.6 확정 컷',
     threadsBody: '장터를 한 방에 뒤집어 놓은 전설의 쿠션… 💨 (넘겨 보세요 →)',
     threadsReply: '풀영상은 프로필 링크의 유튜브 @이세계쓸모상점, 도감 ITEM-0003에서 볼 수 있어요!\n※ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
     tiktokCap: '이세계 장터에 방귀 쿠션 들고 갔더니… #이세계쓸모상점 #판타지 #웹툰 #AI쇼츠 #방귀쿠션',
     tiktokReply: '풀영상은 유튜브 이세계쓸모상점 검색! 차원 상점 도감 ITEM-0003 확인 (쿠팡 파트너스 활동 고지 포함)'
   },
   EP004: {
-    note: 'V5.4 확정 정본 컷 기반 5장 세트',
+    note: 'v2 (REQ-20261228-41) — 정면 전신 P1 제거 · 1번 표지 = 유리아 OUT-004 P4 bust (CONFIRMED-20261228-11 세트) + 훅 카피 / 2~5번 시간순 = C02(호박이 상자 위 등장) → C04(세리아 보호 선언) → C08(호박이 가방으로 폴짝) → C10(등불 골목 뒷모습 + 도감 유도) · EP004 V5.4 확정 컷',
     threadsBody: '살벌한 분위기에서 꺼낸 게 말랑 스퀴시…? (넘겨 보세요 →)',
     threadsReply: '풀영상은 프로필 링크의 유튜브 @이세계쓸모상점, 도감 ITEM-0004에서 볼 수 있어요!\n※ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
     tiktokCap: '이세계 기사단 앞에서 스퀴시 눌렀더니… #이세계쓸모상점 #판타지 #웹툰 #AI쇼츠 #스퀴시',
@@ -155,7 +155,7 @@ function loadEp(ep) {
   curEp = ep;
   curIdx = 0;
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.ep === ep));
-  track.innerHTML = [1,2,3,4,5].map(n => `<div class="slide"><img src="./${ep}/${n}.jpg?v=20261228-v3" alt="${ep} 카드 ${n}/5" loading="eager" /></div>`).join('');
+  track.innerHTML = [1,2,3,4,5].map(n => `<div class="slide"><img src="./${ep}/${n}.jpg?v=20261228-v4" alt="${ep} 카드 ${n}/5" loading="eager" /></div>`).join('');
   dots.innerHTML = [1,2,3,4,5].map(() => `<span class="dot"></span>`).join('');
   track.scrollLeft = 0;
   updateUI();
