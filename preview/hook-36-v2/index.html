@@ -41,14 +41,14 @@
 </head>
 <body>
 <div class="wrap">
-  <p class="kicker">비공개 미리보기 · REQ-20261228-91/92/93/94/99</p>
+  <p class="kicker">비공개 미리보기 · REQ-20261228-91/92/93/94/99/102</p>
   <h1>기존 정본 코디 3종 × 4포즈 · 스타킹 훅 36종 v2</h1>
-  <p class="sub">세리아·엘리나·유리아 × 기존 확정 코디(OUT-001 제외: 연회복·시장 외출복·겨울복·야간 임무복) × 스타킹 변주 · 캐릭터마다 ① 발바닥 소품 감싸기(REQ-93) ② 모찌 깜짝(REQ-94) 각 1장 포함 · 양상추 <code>images</code> CLI · <b>REQ-99 반영</b>: 실외·기립/보행 14장 정본 신발 착용 · Y-003-3 다리 폭 교정 · REQ-93 3장 5D 스타킹 질감 강화 · 나머지 19장 확정</p>
+  <p class="sub">세리아·엘리나·유리아 × 기존 확정 코디(OUT-001 제외: 연회복·시장 외출복·겨울복·야간 임무복) × 스타킹 변주 · 캐릭터마다 ① 발바닥 소품 감싸기(REQ-93) ② 모찌 깜짝(REQ-94) 각 1장 포함 · 양상추 <code>images</code> CLI · <b>REQ-99 반영</b>: 실외·기립/보행 14장 정본 신발 착용 · Y-003-3 다리 폭 교정 · REQ-93 3장 5D 스타킹 질감 강화 · 나머지 19장 확정 · <b>REQ-102 반영</b>: S-003-1·S-003-3 스타킹을 S-003-2 밝은 커피 10D 색감·다리 비율로 교정 · E-003-1 종아리 라인 슬림 교정 · S-005-1·Y-004-1 치마 천으로 다리 사이 가림</p>
   <div class="tabs" id="charTabs"></div>
   <div class="subtabs" id="outTabs"></div>
   <div class="meta"><div class="spec" id="mSpec"></div><div class="desc" id="mDesc"></div></div>
   <div class="grid" id="grid"></div>
-  <p class="foot">※ 검색엔진 노출 차단(<code>noindex,nofollow</code>) 비공개 미리보기 페이지입니다. 이미지를 누르면 원본 크기로 볼 수 있습니다. 전 36장 9:16(756×1344) · REQ-99 수정 17장 반영(<code>?v=202612281800</code>).</p>
+  <p class="foot">※ 검색엔진 노출 차단(<code>noindex,nofollow</code>) 비공개 미리보기 페이지입니다. 이미지를 누르면 원본 크기로 볼 수 있습니다. 전 36장 9:16(756×1344) · REQ-102 수정 5장 반영(<code>?v=202612281830</code>).</p>
 </div>
 <div class="lb" id="lb"><button class="x" id="lbx" aria-label="close">×</button><img id="lbimg" alt="" /><div class="lbl" id="lblbl"></div></div>
 <script>
@@ -76,7 +76,7 @@ function render() {
     el("lbimg").src = d.dataset.src; el("lblbl").textContent = d.dataset.cap; el("lb").classList.add("on");
   });
 }
-const VER = "202612281800";
+const VER = "202612281830";
 el("lb").onclick = () => el("lb").classList.remove("on");
 document.addEventListener("keydown", e => { if (e.key === "Escape") el("lb").classList.remove("on"); });
 render();
