@@ -110,7 +110,7 @@ const dots = document.getElementById('dots');
 let curIdx = 0;
 
 track.innerHTML = [1,2,3,4,5].map(n =>
-  `<div class="slide"><img src="./${n}.jpg" alt="오늘의 세계 뉴스 카드 ${n}/5" loading="eager" /></div>`
+  `<div class="slide"><img src="./${n}.jpg?v=20261228-v2" alt="오늘의 세계 뉴스 카드 ${n}/5" loading="eager" /></div>`
 ).join('');
 dots.innerHTML = [1,2,3,4,5].map(n => `<span class="dot" data-i="${n-1}"></span>`).join('');
 
