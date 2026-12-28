@@ -700,6 +700,14 @@
   }
   .footer-line { display: block; word-break: keep-all; text-wrap: balance; }
   .footer-note { margin-top: 6px !important; font-size: 11.5px; }
+  /* 방문자 집계 (REQ-20261228-76) — 푸터 맨 아래 작은 숫자 한 줄 */
+  .footer-visits {
+    margin-top: 5px !important;
+    font-size: 10.5px;
+    letter-spacing: 0.02em;
+    color: #7c8db0;
+    font-variant-numeric: tabular-nums;
+  }
 
   /* ── Event Theme: 상단 시즌 리본 배지 (기본 테마에서는 hidden → 영향 0) ── */
   .season-ribbon {
@@ -1495,6 +1503,7 @@
     <footer>
       <p class="footer-disclosure"><span class="footer-line">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span><span class="footer-line">이 페이지는 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</span></p>
       <p class="footer-note">이세계 쓸모상점 · 차원 상점의 능력치·등급은 작품 속 허구 설정입니다.</p>
+      <p class="footer-visits" id="visitCounter" hidden></p>
     </footer>
   </div>
 
@@ -2917,6 +2926,63 @@
 
       start();
     }
+  })();
+</script>
+<script>
+  /* ══════════════════════════════════════════════════════════════════════
+     방문자 집계 (REQ-20261228-76) — Abacus 무료 카운터 API (abacus.jasoncameron.dev)
+     · 로그인·결제·개인정보 수집 없음. 방문자 브라우저가 카운터만 +1 하고 숫자만 표시.
+     · 제외: ?preview=... (미리보기·내부 테스트), 공개 도메인 외(로컬·file), 봇 UA,
+       같은 세션에서 이미 집계된 재방문(sessionStorage).
+     · 카운터: isekai-shop-biz / home-total(누적) · home-d-YYYYMMDD(KST 일별)
+     · 조회법: 00_PROJECT_MASTER/VISITOR_COUNTER_INFO.md
+     ══════════════════════════════════════════════════════════════════════ */
+  (function () {
+    var el = document.getElementById('visitCounter');
+    if (!el || !window.fetch) return;
+    var API = 'https://abacus.jasoncameron.dev';
+    var NS = 'isekai-shop-biz';
+
+    /* 미리보기·내부 테스트(?preview=...)는 집계·표시 모두 안 함 */
+    try { if (new URLSearchParams(location.search).has('preview')) return; } catch (e) {}
+
+    /* 실제 공개 홈에서만 집계 (로컬 파일·로컬 서버 테스트 제외) */
+    if (location.protocol !== 'https:' || location.hostname !== 'kinetic-tt.github.io' || location.pathname.indexOf('/isekai-shop') !== 0) return;
+
+    /* 검색봇·자동화 브라우저 제외 */
+    if (/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|headless|phantomjs|lighthouse/i.test(navigator.userAgent || '')) return;
+
+    /* KST(UTC+9) 기준 오늘 날짜 키 */
+    var kst = new Date(Date.now() + 9 * 3600 * 1000);
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var dayKey = 'home-d-' + kst.getUTCFullYear() + pad(kst.getUTCMonth() + 1) + pad(kst.getUTCDate());
+
+    /* 같은 세션에서 새로고침해도 1회만 +1 */
+    var counted = false;
+    try { counted = sessionStorage.getItem('isekai-visit-' + dayKey) === '1'; } catch (e) {}
+
+    function call(path) {
+      return fetch(API + path, { cache: 'no-store', credentials: 'omit' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { return j && typeof j.value === 'number' ? j.value : null; })
+        .catch(function () { return null; });
+    }
+
+    var totalReq = call((counted ? '/get/' : '/hit/') + NS + '/home-total');
+    var dayReq = call((counted ? '/get/' : '/hit/') + NS + '/' + dayKey);
+    if (!counted) {
+      try { sessionStorage.setItem('isekai-visit-' + dayKey, '1'); } catch (e) {}
+    }
+
+    Promise.all([totalReq, dayReq]).then(function (v) {
+      var total = v[0], today = v[1];
+      if (total == null && today == null) return;
+      var parts = [];
+      if (total != null) parts.push('누적 방문 ' + total.toLocaleString('ko-KR'));
+      if (today != null) parts.push('오늘 ' + today.toLocaleString('ko-KR'));
+      el.textContent = parts.join(' · ');
+      el.hidden = false;
+    });
   })();
 </script>
 </body>
