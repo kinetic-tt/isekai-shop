@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="robots" content="noindex,nofollow,noarchive" />
+<meta name="googlebot" content="noindex,nofollow" />
+<title>현실 실사 여주 3인 룩북 · 비공개 미리보기</title>
+<style>
+  :root {
+    --bg: #0d0f13;
+    --card: #171a21;
+    --line: rgba(240, 232, 220, 0.16);
+    --accent: #c9a96a;
+    --text: #f3efe7;
+    --muted: #9aa1ad;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Pretendard", sans-serif;
+    background: var(--bg); color: var(--text);
+    display: flex; justify-content: center; padding: 16px 12px 48px;
+  }
+  .wrap { width: 100%; max-width: 520px; }
+  .kicker { font-size: 11px; letter-spacing: 1.4px; color: var(--accent); font-weight: 800; margin: 0 0 4px; }
+  h1 { font-size: 19px; margin: 0 0 4px; letter-spacing: -0.3px; }
+  .sub { font-size: 12px; color: var(--muted); margin: 0 0 14px; line-height: 1.5; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 8px; }
+  .tab {
+    flex: 1 1 0; padding: 10px 4px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--card); color: var(--muted); font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+  .tab.active { background: var(--accent); color: #17130a; border-color: var(--accent); }
+  .subtabs { display: flex; gap: 6px; margin-bottom: 10px; }
+  .subtab {
+    flex: 1 1 0; padding: 8px 4px; border-radius: 9px; border: 1px solid var(--line);
+    background: transparent; color: var(--muted); font-weight: 700; font-size: 12px; cursor: pointer;
+  }
+  .subtab.active { background: rgba(201,169,106,0.18); color: var(--text); border-color: var(--accent); }
+  .meta { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; }
+  .meta .spec { font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 4px; }
+  .meta .desc { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; cursor: zoom-in; }
+  .card img { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; }
+  .cap { padding: 8px 9px 9px; }
+  .cap b { display: block; font-size: 12px; color: var(--text); margin-bottom: 2px; }
+  .cap span { font-size: 11px; color: var(--muted); line-height: 1.35; display: block; }
+  .foot { font-size: 11px; color: var(--muted); line-height: 1.6; margin-top: 16px; border-top: 1px solid var(--line); padding-top: 10px; }
+  .lb { position: fixed; inset: 0; background: rgba(5,6,8,0.94); display: none; align-items: center; justify-content: center; z-index: 50; padding: 14px; }
+  .lb.on { display: flex; }
+  .lb img { max-width: 100%; max-height: 92vh; border-radius: 10px; }
+  .lb .x { position: fixed; top: 12px; right: 14px; color: #fff; font-size: 26px; background: rgba(0,0,0,.4); border: 0; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; }
+  .lb .lbl { position: fixed; left: 0; right: 0; bottom: 12px; text-align: center; font-size: 12px; color: #ddd; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">비공개 미리보기 · REQ-20261228-74</p>
+  <h1>현실 실사 여주 3인 룩북</h1>
+  <p class="sub">3인 × 3코디 × 4포즈 · 총 36장 · 양상추 <code>images</code> CLI · 확정 마스터 <code>--edit</code> 레퍼런스 고정</p>
+  <div class="tabs" id="charTabs"></div>
+  <div class="subtabs" id="fitTabs"></div>
+  <div class="meta"><div class="spec" id="mSpec"></div><div class="desc" id="mDesc"></div></div>
+  <div class="grid" id="grid"></div>
+  <p class="foot">※ 검색엔진 노출 차단(<code>noindex,nofollow</code>) 비공개 미리보기 페이지입니다. 이미지를 누르면 원본 크기로 볼 수 있습니다.</p>
+</div>
+<div class="lb" id="lb"><button class="x" id="lbx" aria-label="close">×</button><img id="lbimg" alt="" /><div class="lbl" id="lblbl"></div></div>
+<script>
+const DATA = {"chars": [{"k": "yuria", "name": "유리아", "spec": "172cm · 8.3등신 · 5D 스모크 블랙", "mood": "차콜 갤러리 · 쿨 시크"}, {"k": "seria", "name": "세리아", "spec": "169cm · 8.2등신 · 5D 내추럴 누드", "mood": "성수·한남 · 클래식 우아"}, {"k": "elina", "name": "엘리나", "spec": "165cm · 8.0등신 · 5D 내추럴 누드", "mood": "연남·서촌 · 발랄 러블리"}], "outfits": {"R1": {"title": "R1 · 마스터 기본 코디", "desc": {"yuria": "블랙 레더 크롭 블레이저 + 화이트 실크 셔츠 + 블랙 미니스커트 + 5D 스모크 블랙 + 블랙 앵클부츠", "seria": "아이보리 롱 트렌치 + 크림 V넥 니트 + 실버블루 트위드 미니스커트 + 5D 누드 + 크림 앵클부츠", "elina": "크림 트위드 크롭 자켓 + 세이지 민트 탑 + 브라운 플리츠 미니스커트 + 5D 누드 + 브라운 메리제인"}}, "R2": {"title": "R2 · 카페·갤러리 실내 데일리", "desc": {"yuria": "화이트 셔츠 + 다크그레이 테일러드 베스트 + 블랙 미니스커트 + 5D 스모크 블랙 + 블랙 로퍼", "seria": "베이비핑크 캐시미어 가디건 + 아이보리 립 나시 + 네이비/차콜 미니스커트 + 5D 누드 + 크림 슬링백", "elina": "크림 케이블 크롭 니트 + 데님 플리츠 미니스커트 + 5D 누드 + 브라운 로퍼"}}, "R3": {"title": "R3 · 주말 나들이·이브닝 노을/야경", "desc": {"yuria": "블랙 오프숄더 니트 원피스 + 실버 주얼리 + 5D 스모크 블랙 + 블랙 스틸레토", "seria": "샴페인 새틴 미니 드레스 + 크림 숏 트위드 케이프 + 5D 누드 + 진주 힐", "elina": "와인 벨벳 리본 가디건 + 아이보리 트위드 스커트 + 5D 누드 + 에스프레소 메리제인 힐"}}}, "poses": {"R1": {"P1": "전신 기본 (확정 마스터 원본)", "P2": "걷다가 뒤돌아보며 미소", "P3": "테라스 카페 착석 · 다리 꼬기", "P4": "버스트 클로즈업 · 눈맞춤 훅"}, "R2": {"P1": "갤러리 거리 전신 산책", "P2": "전시 작품 구경 · 옆모습", "P3": "실내 착석 · 신발 벗어 옆에 · 5D 스타킹 발", "P4": "버스트 클로즈업 · 눈맞춤 훅"}, "R3": {"P1": "노을/야경 거리 전신", "P2": "난간/테라스 기대어 뒤돌아봄", "P3": "라운지 소파/체어 착석 · 다리 꼬기", "P4": "야경 보케 버스트"}}, "images": {"yuria": {"R1": [{"p": "P1", "src": "img/yuria_R1_P1.jpg", "cap": "전신 기본 (확정 마스터 원본)"}, {"p": "P2", "src": "img/yuria_R1_P2.jpg", "cap": "걷다가 뒤돌아보며 미소"}, {"p": "P3", "src": "img/yuria_R1_P3.jpg", "cap": "테라스 카페 착석 · 다리 꼬기"}, {"p": "P4", "src": "img/yuria_R1_P4.jpg", "cap": "버스트 클로즈업 · 눈맞춤 훅"}], "R2": [{"p": "P1", "src": "img/yuria_R2_P1.jpg", "cap": "갤러리 거리 전신 산책"}, {"p": "P2", "src": "img/yuria_R2_P2.jpg", "cap": "전시 작품 구경 · 옆모습"}, {"p": "P3", "src": "img/yuria_R2_P3.jpg", "cap": "실내 착석 · 신발 벗어 옆에 · 5D 스타킹 발"}, {"p": "P4", "src": "img/yuria_R2_P4.jpg", "cap": "버스트 클로즈업 · 눈맞춤 훅"}], "R3": [{"p": "P1", "src": "img/yuria_R3_P1.jpg", "cap": "노을/야경 거리 전신"}, {"p": "P2", "src": "img/yuria_R3_P2.jpg", "cap": "난간/테라스 기대어 뒤돌아봄"}, {"p": "P3", "src": "img/yuria_R3_P3.jpg", "cap": "라운지 소파/체어 착석 · 다리 꼬기"}, {"p": "P4", "src": "img/yuria_R3_P4.jpg", "cap": "야경 보케 버스트"}]}, "seria": {"R1": [{"p": "P1", "src": "img/seria_R1_P1.jpg", "cap": "전신 기본 (확정 마스터 원본)"}, {"p": "P2", "src": "img/seria_R1_P2.jpg", "cap": "걷다가 뒤돌아보며 미소"}, {"p": "P3", "src": "img/seria_R1_P3.jpg", "cap": "테라스 카페 착석 · 다리 꼬기"}, {"p": "P4", "src": "img/seria_R1_P4.jpg", "cap": "버스트 클로즈업 · 눈맞춤 훅"}], "R2": [{"p": "P1", "src": "img/seria_R2_P1.jpg", "cap": "갤러리 거리 전신 산책"}, {"p": "P2", "src": "img/seria_R2_P2.jpg", "cap": "전시 작품 구경 · 옆모습"}, {"p": "P3", "src": "img/seria_R2_P3.jpg", "cap": "실내 착석 · 신발 벗어 옆에 · 5D 스타킹 발"}, {"p": "P4", "src": "img/seria_R2_P4.jpg", "cap": "버스트 클로즈업 · 눈맞춤 훅"}], "R3": [{"p": "P1", "src": "img/seria_R3_P1.jpg", "cap": "노을/야경 거리 전신"}, {"p": "P2", "src": "img/seria_R3_P2.jpg", "cap": "난간/테라스 기대어 뒤돌아봄"}, {"p": "P3", "src": "img/seria_R3_P3.jpg", "cap": "라운지 소파/체어 착석 · 다리 꼬기"}, {"p": "P4", "src": "img/seria_R3_P4.jpg", "cap": "야경 보케 버스트"}]}, "elina": {"R1": [{"p": "P1", "src": "img/elina_R1_P1.jpg", "cap": "전신 기본 (확정 마스터 원본)"}, {"p": "P2", "src": "img/elina_R1_P2.jpg", "cap": "걷다가 뒤돌아보며 미소"}, {"p": "P3", "src": "img/elina_R1_P3.jpg", "cap": "테라스 카페 착석 · 다리 꼬기"}, {"p": "P4", "src": "img/elina_R1_P4.jpg", "cap": "버스트 클로즈업 · 눈맞춤 훅"}], "R2": [{"p": "P1", "src": "img/elina_R2_P1.jpg", "cap": "갤러리 거리 전신 산책"}, {"p": "P2", "src": "img/elina_R2_P2.jpg", "cap": "전시 작품 구경 · 옆모습"}, {"p": "P3", "src": "img/elina_R2_P3.jpg", "cap": "실내 착석 · 신발 벗어 옆에 · 5D 스타킹 발"}, {"p": "P4", "src": "img/elina_R2_P4.jpg", "cap": "버스트 클로즈업 · 눈맞춤 훅"}], "R3": [{"p": "P1", "src": "img/elina_R3_P1.jpg", "cap": "노을/야경 거리 전신"}, {"p": "P2", "src": "img/elina_R3_P2.jpg", "cap": "난간/테라스 기대어 뒤돌아봄"}, {"p": "P3", "src": "img/elina_R3_P3.jpg", "cap": "라운지 소파/체어 착석 · 다리 꼬기"}, {"p": "P4", "src": "img/elina_R3_P4.jpg", "cap": "야경 보케 버스트"}]}}};
+let curChar = "yuria", curFit = "R1";
+const el = id => document.getElementById(id);
+function render() {
+  const c = DATA.chars.find(x => x.k === curChar);
+  el("charTabs").innerHTML = DATA.chars.map(x =>
+    `<button class="tab ${x.k===curChar?'active':''}" data-c="${x.k}">${x.name}</button>`).join("");
+  el("fitTabs").innerHTML = ["R1","R2","R3"].map(r =>
+    `<button class="subtab ${r===curFit?'active':''}" data-r="${r}">${DATA.outfits[r].title.split(' · ')[0]}</button>`).join("");
+  el("mSpec").textContent = `${c.name} · ${c.spec} · ${c.mood}`;
+  el("mDesc").textContent = `${DATA.outfits[curFit].title} — ${DATA.outfits[curFit].desc[curChar]}`;
+  el("grid").innerHTML = DATA.images[curChar][curFit].map(x =>
+    `<div class="card" data-src="${x.src}" data-cap="${c.name} ${curFit} ${x.p} · ${x.cap}">
+       <img loading="lazy" src="${x.src}" alt="${c.name} ${curFit} ${x.p}" />
+       <div class="cap"><b>${x.p}</b><span>${x.cap}</span></div>
+     </div>`).join("");
+  document.querySelectorAll("#charTabs .tab").forEach(b => b.onclick = () => { curChar = b.dataset.c; render(); });
+  document.querySelectorAll("#fitTabs .subtab").forEach(b => b.onclick = () => { curFit = b.dataset.r; render(); });
+  document.querySelectorAll(".card").forEach(d => d.onclick = () => {
+    el("lbimg").src = d.dataset.src; el("lblbl").textContent = d.dataset.cap; el("lb").classList.add("on");
+  });
+}
+el("lb").onclick = e => el("lb").classList.remove("on");
+document.addEventListener("keydown", e => { if (e.key === "Escape") el("lb").classList.remove("on"); });
+render();
+</script>
+</body>
+</html>
