@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="robots" content="noindex,nofollow,noarchive" />
+<meta name="googlebot" content="noindex,nofollow" />
+<title>이세계 쓸모상점 · 기존 정본 코디 × 스타킹 훅 36종 v2 비공개 미리보기</title>
+<style>
+  :root { --bg:#0d0f13; --card:#171a21; --line:rgba(240,232,220,.16); --accent:#c9a96a; --text:#f3efe7; --muted:#9aa1ad; --badge:#7a5cf0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Pretendard",sans-serif;
+    background:var(--bg); color:var(--text); display:flex; justify-content:center; padding:16px 12px 48px; }
+  .wrap { width:100%; max-width:520px; }
+  .kicker { font-size:11px; letter-spacing:1.4px; color:var(--accent); font-weight:800; margin:0 0 4px; }
+  h1 { font-size:19px; margin:0 0 4px; letter-spacing:-.3px; }
+  .sub { font-size:12px; color:var(--muted); margin:0 0 14px; line-height:1.5; }
+  .tabs { display:flex; gap:8px; margin-bottom:8px; }
+  .tab { flex:1 1 0; padding:10px 4px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--muted); font-weight:700; font-size:13px; cursor:pointer; }
+  .tab.active { background:var(--accent); color:#17130a; border-color:var(--accent); }
+  .subtabs { display:flex; gap:6px; margin-bottom:10px; }
+  .subtab { flex:1 1 0; padding:8px 3px; border-radius:9px; border:1px solid var(--line); background:transparent; color:var(--muted); font-weight:700; font-size:11px; cursor:pointer; line-height:1.3; }
+  .subtab.active { background:rgba(201,169,106,.18); color:var(--text); border-color:var(--accent); }
+  .meta { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:12px; }
+  .meta .spec { font-size:12px; color:var(--accent); font-weight:700; margin-bottom:4px; }
+  .meta .desc { font-size:12.5px; color:var(--muted); line-height:1.5; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; cursor:zoom-in; }
+  .card img { display:block; width:100%; aspect-ratio:9/16; object-fit:contain; background:#0b0c10; }
+  .cap { padding:8px 9px 9px; }
+  .cap b { display:block; font-size:12px; color:var(--text); margin-bottom:2px; }
+  .cap span { font-size:10.5px; color:var(--muted); line-height:1.4; display:block; }
+  .badge { display:inline-block; font-size:9.5px; font-weight:800; color:#fff; background:var(--badge); border-radius:6px; padding:2px 6px; margin-bottom:4px; }
+  .foot { font-size:11px; color:var(--muted); line-height:1.6; margin-top:16px; border-top:1px solid var(--line); padding-top:10px; }
+  .lb { position:fixed; inset:0; background:rgba(5,6,8,.94); display:none; align-items:center; justify-content:center; z-index:50; padding:14px; }
+  .lb.on { display:flex; }
+  .lb img { max-width:100%; max-height:92vh; border-radius:10px; }
+  .lb .x { position:fixed; top:12px; right:14px; color:#fff; font-size:26px; background:rgba(0,0,0,.4); border:0; border-radius:50%; width:40px; height:40px; cursor:pointer; }
+  .lb .lbl { position:fixed; left:0; right:0; bottom:12px; text-align:center; font-size:12px; color:#ddd; padding:0 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">비공개 미리보기 · REQ-20261228-91/92/93/94</p>
+  <h1>기존 정본 코디 3종 × 4포즈 · 스타킹 훅 36종 v2</h1>
+  <p class="sub">세리아·엘리나·유리아 × 기존 확정 코디(OUT-001 제외: 연회복·시장 외출복·겨울복·야간 임무복) × 스타킹 변주 · 캐릭터마다 ① 발바닥 소품 감싸기(REQ-93) ② 모찌 깜짝(REQ-94) 각 1장 포함 · 양상추 <code>images</code> CLI · 전 장 신발 0개(맨발 스타킹)</p>
+  <div class="tabs" id="charTabs"></div>
+  <div class="subtabs" id="outTabs"></div>
+  <div class="meta"><div class="spec" id="mSpec"></div><div class="desc" id="mDesc"></div></div>
+  <div class="grid" id="grid"></div>
+  <p class="foot">※ 검색엔진 노출 차단(<code>noindex,nofollow</code>) 비공개 미리보기 페이지입니다. 이미지를 누르면 원본 크기로 볼 수 있습니다. 전 36장 9:16(756×1344).</p>
+</div>
+<div class="lb" id="lb"><button class="x" id="lbx" aria-label="close">×</button><img id="lbimg" alt="" /><div class="lbl" id="lblbl"></div></div>
+<script>
+const DATA = {"chars": [{"k": "seria", "name": "세리아", "spec": "C002 · 169cm · 8.2등신", "outfits": ["S-005", "S-003", "S-006"]}, {"k": "elina", "name": "엘리나", "spec": "C009 · 165cm · 8.2등신", "outfits": ["E-004", "E-002", "E-003"]}, {"k": "yuria", "name": "유리아", "spec": "C010 · 172cm · 8.3등신", "outfits": ["Y-004", "Y-003", "Y-002"]}], "outfits": {"S-005": {"k": "S-005", "id": "C002-OUT-005", "name": "연회복", "shade": "살색 5D", "shade_desc": "Ultra-sheer 5D Natural Nude"}, "S-003": {"k": "S-003", "id": "C002-OUT-003", "name": "시장 외출복", "shade": "커피 10D", "shade_desc": "Sheer 10D Coffee Brown (HOS-003)"}, "S-006": {"k": "S-006", "id": "C002-OUT-006", "name": "겨울복", "shade": "블랙 5D", "shade_desc": "Ultra-sheer 5D Smoke Black"}, "E-004": {"k": "E-004", "id": "C009-OUT-004", "name": "연회복", "shade": "살색 5D", "shade_desc": "Ultra-sheer 5D Natural Nude"}, "E-002": {"k": "E-002", "id": "C009-OUT-002", "name": "시장 외출복", "shade": "커피 10D", "shade_desc": "Sheer 10D Coffee Brown (HOS-003)"}, "E-003": {"k": "E-003", "id": "C009-OUT-003", "name": "겨울복", "shade": "블랙 10D", "shade_desc": "Sheer 10D Translucent Black (HOS-009)"}, "Y-004": {"k": "Y-004", "id": "C010-OUT-004", "name": "연회복", "shade": "살색 5D", "shade_desc": "Ultra-sheer 5D Natural Nude"}, "Y-003": {"k": "Y-003", "id": "C010-OUT-003", "name": "겨울복", "shade": "커피 5D", "shade_desc": "Ultra-sheer 5D Coffee Brown"}, "Y-002": {"k": "Y-002", "id": "C010-OUT-002", "name": "야간 임무복", "shade": "블랙 10D", "shade_desc": "Sheer 10D Translucent Black (HOS-009)"}}, "images": {"S-005": [{"code": "S-005-1", "name": "연회장 융단 바닥에 앉아 무릎 들고 양발바닥으로 둥근 벨벳 쿠션 감싸기 (REQ-93)", "req": "REQ-20261228-93", "src": "img/S-005-1.jpg", "res": "756×1344"}, {"code": "S-005-2", "name": "대연회장 대리석 계단을 내려오다 뒤돌아보기 (로우앵글 전신)", "req": "", "src": "img/S-005-2.jpg", "res": "756×1344"}, {"code": "S-005-3", "name": "촛불 연회장 홀 가운데서 빙글 돌며 미소 (전신)", "req": "", "src": "img/S-005-3.jpg", "res": "756×1344"}, {"code": "S-005-4", "name": "목걸이 펜던트를 손끝으로 만지며 미소 짓는 클로즈 버스트", "req": "", "src": "img/S-005-4.jpg", "res": "756×1344"}], "S-003": [{"code": "S-003-1", "name": "시장 빵 노점 수레에 기대어 후드 자락 잡기 (3/4 전신)", "req": "", "src": "img/S-003-1.jpg", "res": "756×1344"}, {"code": "S-003-2", "name": "운하 돌다리 난간에 걸터앉아 발목 교차 (전신)", "req": "", "src": "img/S-003-2.jpg", "res": "756×1344"}, {"code": "S-003-3", "name": "가을 시장 골목에서 작은 바구니 들고 걸으며 뒤돌아보기 (전신)", "req": "", "src": "img/S-003-3.jpg", "res": "756×1344"}, {"code": "S-003-4", "name": "꽃 노점 앞에서 흰 들꽃 다발 안고 미소 버스트", "req": "", "src": "img/S-003-4.jpg", "res": "756×1344"}], "S-006": [{"code": "S-006-1", "name": "눈 내리는 여관 처마 아래 서서 망토 여미는 3/4 전신", "req": "", "src": "img/S-006-1.jpg", "res": "756×1344"}, {"code": "S-006-2", "name": "겨울 오두막 나무 의자에 막 앉으려다 모찌 발견하고 깜짝 놀라 멈춘 순간 (REQ-94)", "req": "REQ-20261228-94", "src": "img/S-006-2.jpg", "res": "756×1344"}, {"code": "S-006-3", "name": "눈 덮인 소나무 숲길 걸어오기 (로우앵글 전신)", "req": "", "src": "img/S-006-3.jpg", "res": "756×1344"}, {"code": "S-006-4", "name": "눈송이 날리는 머리 위로 후드 쓰며 미소 버스트", "req": "", "src": "img/S-006-4.jpg", "res": "756×1344"}], "E-004": [{"code": "E-004-1", "name": "연회장 대리석 바닥에 앉아 무릎 들고 양발바닥으로 사과 바구니 감싸기 (REQ-93)", "req": "REQ-20261228-93", "src": "img/E-004-1.jpg", "res": "756×1344"}, {"code": "E-004-2", "name": "연회장 홀 가운데서 빙글 돌며 환하게 웃기 (전신)", "req": "", "src": "img/E-004-2.jpg", "res": "756×1344"}, {"code": "E-004-3", "name": "흰 대리석 주랑 기둥에 기대어 미소 짓기 (3/4 전신)", "req": "", "src": "img/E-004-3.jpg", "res": "756×1344"}, {"code": "E-004-4", "name": "흰 백합 한 송이를 볼 옆에 대고 미소 짓는 클로즈 버스트", "req": "", "src": "img/E-004-4.jpg", "res": "756×1344"}], "E-002": [{"code": "E-002-1", "name": "가을 시장 거리에서 작은 장바구니 들고 미소 (3/4 전신)", "req": "", "src": "img/E-002-1.jpg", "res": "756×1344"}, {"code": "E-002-2", "name": "광장 돌우물가에 앉아 올려다보기 (약간 하이앵글 전신)", "req": "", "src": "img/E-002-2.jpg", "res": "756×1344"}, {"code": "E-002-3", "name": "단풍 잎 쌓인 돌길에서 치맛자락 잡고 걸으며 뒤돌아보기 (전신)", "req": "", "src": "img/E-002-3.jpg", "res": "756×1344"}, {"code": "E-002-4", "name": "빨간 사과를 볼 옆에 들고 환하게 웃는 버스트", "req": "", "src": "img/E-002-4.jpg", "res": "756×1344"}], "E-003": [{"code": "E-003-1", "name": "눈 내리는 마을 골목 랜턴 불빛 아래서 미소 (3/4 전신)", "req": "", "src": "img/E-003-1.jpg", "res": "756×1344"}, {"code": "E-003-2", "name": "여관 침대 끝에 막 앉으려다 모찌 발견하고 깜짝 놀라 멈춘 순간 (REQ-94)", "req": "REQ-20261228-94", "src": "img/E-003-2.jpg", "res": "756×1344"}, {"code": "E-003-3", "name": "눈 오는 숲길 랜턴 들고 걸어오기 (로우앵글 전신)", "req": "", "src": "img/E-003-3.jpg", "res": "756×1344"}, {"code": "E-003-4", "name": "작은 서점 구석에서 책 안고 올려다보는 버스트", "req": "", "src": "img/E-003-4.jpg", "res": "756×1344"}], "Y-004": [{"code": "Y-004-1", "name": "연회장 대리석 바닥에 앉아 무릎 들고 양발바닥으로 빛나는 유리 구슬 감싸기 (REQ-93)", "req": "REQ-20261228-93", "src": "img/Y-004-1.jpg", "res": "756×1344"}, {"code": "Y-004-2", "name": "흰 대리석 주랑 기둥에 손 짚고 어깨 너머로 뒤돌아보기 (3/4 전신)", "req": "", "src": "img/Y-004-2.jpg", "res": "756×1344"}, {"code": "Y-004-3", "name": "곡선 대리석 계단을 내려오다 어깨 너머로 응시 (로우앵글 전신)", "req": "", "src": "img/Y-004-3.jpg", "res": "756×1344"}, {"code": "Y-004-4", "name": "파란 보석 브로치를 고쳐 달며 정면 응시하는 클로즈 버스트", "req": "", "src": "img/Y-004-4.jpg", "res": "756×1344"}], "Y-003": [{"code": "Y-003-1", "name": "눈 덮인 성벽 위에 서서 망토 펄럭이며 먼 곳 응시 (로우앵글 전신)", "req": "", "src": "img/Y-003-1.jpg", "res": "756×1344"}, {"code": "Y-003-2", "name": "성 안뜰 석조 블록에 한 무릎 세우고 앉아 검 손잡이에 손 얹기 (전신)", "req": "", "src": "img/Y-003-2.jpg", "res": "756×1344"}, {"code": "Y-003-3", "name": "눈 내리는 성문 회랑을 걸어 들어오며 뒤돌아보기 (3/4 전신)", "req": "", "src": "img/Y-003-3.jpg", "res": "756×1344"}, {"code": "Y-003-4", "name": "눈송이 머리 위로 어깨 너머로 응시하는 클로즈 버스트", "req": "", "src": "img/Y-003-4.jpg", "res": "756×1344"}], "Y-002": [{"code": "Y-002-1", "name": "달빛 드는 지붕 난간에 걸터앉아 어깨 너머로 뒤돌아보기 (전신)", "req": "", "src": "img/Y-002-1.jpg", "res": "756×1344"}, {"code": "Y-002-2", "name": "달빛 아래 후드를 벗으며 응시하는 클로즈 버스트", "req": "", "src": "img/Y-002-2.jpg", "res": "756×1344"}, {"code": "Y-002-3", "name": "달빛 드는 석조 복도 뒷모습으로 걸으며 어깨 너머 응시 (전신)", "req": "", "src": "img/Y-002-3.jpg", "res": "756×1344"}, {"code": "Y-002-4", "name": "석조 방 나무 의자에 막 앉으려다 모찌 발견하고 깜짝 놀라 멈춘 순간 (REQ-94)", "req": "REQ-20261228-94", "src": "img/Y-002-4.jpg", "res": "756×1344"}]}};
+let curChar = "seria", curOut = "S-005";
+const el = id => document.getElementById(id);
+const badge = r => r === "REQ-20261228-93" ? "REQ-93 · 발바닥 소품 감싸기" : r === "REQ-20261228-94" ? "REQ-94 · 모찌 깜짝" : "";
+function render() {
+  const c = DATA.chars.find(x => x.k === curChar);
+  if (!c.outfits.includes(curOut)) curOut = c.outfits[0];
+  const o = DATA.outfits[curOut];
+  el("charTabs").innerHTML = DATA.chars.map(x => `<button class="tab ${x.k===curChar?'active':''}" data-c="${x.k}">${x.name}</button>`).join("");
+  el("outTabs").innerHTML = c.outfits.map(k => { const q = DATA.outfits[k]; return `<button class="subtab ${k===curOut?'active':''}" data-o="${k}">${q.id.replace('C00','')}<br>${q.name}<br>${q.shade}</button>`; }).join("");
+  el("mSpec").textContent = `${c.name} · ${c.spec} · ${o.id} ${o.name} · ${o.shade}`;
+  el("mDesc").textContent = `${o.shade_desc} — 승마/외출/연회 등 기존 확정 정본 코디 그대로, 포즈·배경·스타킹만 변주`;
+  el("grid").innerHTML = DATA.images[curOut].map(x =>
+    `<div class="card" data-src="${x.src}?v=${VER}" data-cap="${c.name} · ${o.id} ${o.name} · ${o.shade} · ${x.code} ${x.name}">
+       ${x.req ? `<div style="padding:6px 8px 0"><span class="badge">${badge(x.req)}</span></div>` : ""}
+       <img loading="lazy" src="${x.src}?v=${VER}" alt="${c.name} ${o.name} ${x.code}" />
+       <div class="cap"><b>${x.code} · ${x.name.split(' (')[0]}</b><span>${x.res}</span></div>
+     </div>`).join("");
+  document.querySelectorAll("#charTabs .tab").forEach(b => b.onclick = () => { curChar = b.dataset.c; render(); });
+  document.querySelectorAll("#outTabs .subtab").forEach(b => b.onclick = () => { curOut = b.dataset.o; render(); });
+  document.querySelectorAll(".card").forEach(d => d.onclick = () => {
+    el("lbimg").src = d.dataset.src; el("lblbl").textContent = d.dataset.cap; el("lb").classList.add("on");
+  });
+}
+const VER = "202612281710";
+el("lb").onclick = () => el("lb").classList.remove("on");
+document.addEventListener("keydown", e => { if (e.key === "Escape") el("lb").classList.remove("on"); });
+render();
+</script>
+</body>
+</html>
