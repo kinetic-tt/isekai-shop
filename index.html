@@ -753,6 +753,7 @@
   /* ══════════════════════════════════════════════════════════════════
      상단 2탭 도감 세그먼트 — [🎁 아이템 도감] | [👤 캐릭터 도감]
      ══════════════════════════════════════════════════════════════════ */
+  .dex-tabs[hidden] { display: none; }
   .dex-tabs {
     position: sticky;
     top: max(8px, env(safe-area-inset-top));
@@ -2540,12 +2541,19 @@
     countLabel.textContent = '총 ' + visible + '개';
   }
 
-  /* 2탭 전환 */
+  /* 2탭 전환 — 캐릭터 도감은 일반 방문자 화면에서 숨김(REQ-20261228-109), ?preview=에서만 표시 */
+  const SHOW_CHAR_DEX = PREVIEW_EPISODE != null;
+  const dexTabs = document.getElementById('dexTabs');
   const tabItems = document.getElementById('tabItems');
   const tabChars = document.getElementById('tabChars');
   const panelItems = document.getElementById('panelItems');
   const panelChars = document.getElementById('panelChars');
+  if (!SHOW_CHAR_DEX) {
+    if (dexTabs) dexTabs.hidden = true;
+    panelChars.hidden = true;
+  }
   function selectTab(name) {
+    if (!SHOW_CHAR_DEX) name = 'items';
     const isItems = name === 'items';
     tabItems.setAttribute('aria-selected', String(isItems));
     tabChars.setAttribute('aria-selected', String(!isItems));
@@ -2561,6 +2569,7 @@
   tabChars.addEventListener('click', () => selectTab('chars'));
   [tabItems, tabChars].forEach((btn) => {
     btn.addEventListener('keydown', (e) => {
+      if (!SHOW_CHAR_DEX) return;
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       e.preventDefault();
       const toChars = btn === tabItems;
@@ -2570,10 +2579,10 @@
   });
 
   renderItems();
-  renderChars();
+  if (SHOW_CHAR_DEX) renderChars();
   applyItemSearch();
   input.addEventListener('input', applyItemSearch);
-  if (location.hash === '#chars') selectTab('chars');
+  if (SHOW_CHAR_DEX && location.hash === '#chars') selectTab('chars');
 
   /* ?preview=all&ep=N 딥링크 — 관제실 회차 카드 '🔍 홈피 미리보기' 버튼 (미리보기 모드에서만 동작)
      우선순위: ① ITEMS.ep === N 인 공개 카드 → 아이템 탭 + 카드로 스크롤·강조
