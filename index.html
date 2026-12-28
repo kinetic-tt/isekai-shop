@@ -832,72 +832,144 @@
   }
 
   /* ══════════════════════════════════════════════════════════════════
-     캐릭터 도감 (2026-12-28 REQ-73) — 캐릭터별 섹션 + 착장 카드 그리드 '한눈에'
-     · 캐릭터 칩으로 한 명만 고르거나 전체를 세로로 훑어본다.
-     · 캐릭터 섹션 아래 코디(착장) 카드 그리드 — 카드를 탭하면 상세 시트 모달.
+     캐릭터 도감 (2026-12-28 REQ-113) — 한 화면 뷰어
+     · 맨 위: 캐릭터 이름 칩(원형 썸네일 + 이름) — 전체 선택 탭 없음, 한 명만 선택(라디오)
+     · 바로 아래: 선택 캐릭터의 착장 버튼 바 — 한 벌만 선택(라디오)
+     · 한 화면: 그 착장의 기본(마스터) 사진 1장 + 이름·역할/키·착장명·설명
+     · 사진을 탭하면 기존 상세 시트 모달(핫스팟 핀·프로필·TMI·제휴 링크)이 열림
      ══════════════════════════════════════════════════════════════════ */
   .dex-char-tabs {
-    display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch;
-    margin: 0 -2px 12px; padding: 2px 2px 4px; scrollbar-width: none;
+    position: relative;
+    display: flex; gap: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    margin: 0 -18px 10px; padding: 2px 18px 2px; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 18px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 18px), transparent 100%);
   }
   .dex-char-tabs::-webkit-scrollbar { display: none; }
   .dex-char-tab {
-    flex: none; min-height: 40px; padding: 0 14px; border-radius: 999px;
+    flex: none; width: 58px; padding: 0; border: 0; background: none;
+    color: var(--muted); font-family: inherit;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: transform 0.12s ease;
+  }
+  .dex-char-tab:active { transform: scale(0.96); }
+  .dex-char-tab-ava {
+    width: 48px; height: 48px; border-radius: 50%; padding: 2px; display: block;
+    background: linear-gradient(135deg, rgba(232, 193, 90, 0.5), rgba(232, 193, 90, 0.10));
+    transition: background 0.15s ease, box-shadow 0.15s ease;
+  }
+  .dex-char-tab-ava img {
+    width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block;
+    border: 1.5px solid #0e1629; background: #15213d;
+  }
+  .dex-char-tab-ava b {
+    width: 100%; height: 100%; border-radius: 50%; border: 1.5px solid #0e1629;
+    display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 34%, #24385f 0%, #0c1426 78%);
+    color: var(--gold-bright); font-size: 17px; font-weight: 800;
+  }
+  .dex-char-tab-name { font-size: 11.5px; font-weight: 700; line-height: 1.2; }
+  .dex-char-tab[aria-checked="true"] .dex-char-tab-ava {
+    background: linear-gradient(135deg, #fde68a, #facc15 45%, #e8b024);
+    box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.55), 0 5px 14px rgba(250, 204, 21, 0.30);
+  }
+  .dex-char-tab[aria-checked="true"] .dex-char-tab-name { color: var(--gold-bright); font-weight: 800; }
+  .dex-char-tab:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 12px; }
+
+  /* 착장 버튼 바 — 선택된 캐릭터의 공개 착장만 가로로 */
+  .dex-outfit-bar {
+    display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    margin: 0 -2px 8px; padding: 1px 2px 2px; scrollbar-width: none;
+  }
+  .dex-outfit-bar::-webkit-scrollbar { display: none; }
+  .dex-outfit-btn {
+    flex: none; min-height: 36px; padding: 0 13px; border-radius: 999px;
     border: 1px solid rgba(232, 193, 90, 0.42); background: rgba(9, 14, 28, 0.5);
-    color: var(--muted); font-family: inherit; font-size: 13px; font-weight: 800;
+    color: var(--muted); font-family: inherit; font-size: 12.5px; font-weight: 800;
+    letter-spacing: -0.1px; display: inline-flex; align-items: center;
     white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent;
     transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease;
   }
-  .dex-char-tab:active { transform: scale(0.97); }
-  .dex-char-tab[aria-selected="true"] {
-    background: var(--buy-bg); border-color: transparent; color: #1c1400; box-shadow: var(--buy-shadow);
+  .dex-outfit-btn:active { transform: scale(0.97); }
+  .dex-outfit-btn[aria-checked="true"] {
+    background: var(--buy-bg); border-color: transparent; color: #1c1400;
+    box-shadow: var(--buy-shadow);
   }
-  .dex-char-tab:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .dex-outfit-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
-  .dex-char-sec { margin-bottom: 18px; }
-  .dex-char-sec[hidden] { display: none; }
-  .dex-char-head { display: flex; align-items: center; gap: 10px; margin: 0 2px 8px; min-width: 0; }
-  .dex-char-avatar {
-    flex: none; width: 46px; height: 46px; border-radius: 50%; overflow: hidden;
-    background: #f1f1f3; border: 1.5px solid rgba(232, 193, 90, 0.45);
-    display: flex; align-items: center; justify-content: center;
+  /* 한 화면 뷰 — 기본(마스터) 사진 1장(블러 앰비언트 배경 + contain) + 설명 */
+  .dex-char-view { min-width: 0; }
+  .dex-view-photo {
+    position: relative; display: block; width: 100%; padding: 0; margin: 0;
+    height: clamp(280px, 46vh, 430px);
+    border-radius: 16px; overflow: hidden; background: #0b1224;
+    border: 1px solid rgba(232, 193, 90, 0.38);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36), inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+    cursor: zoom-in; -webkit-tap-highlight-color: transparent;
+    font-family: inherit; color: var(--text);
   }
-  .dex-char-avatar img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top center; }
-  .dex-char-titles { flex: 1; min-width: 0; }
+  .dex-view-photo:active { transform: scale(0.992); }
+  .dex-view-photo:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .dex-view-bg {
+    position: absolute; inset: -12%; width: 124%; height: 124%;
+    object-fit: cover; filter: blur(22px) saturate(1.05) brightness(0.62);
+    display: block; pointer-events: none;
+  }
+  .dex-view-img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: contain; display: block; pointer-events: none;
+  }
+  .dex-view-photo .char-noimg { position: absolute; inset: 0; }
+  .dex-view-badge {
+    position: absolute; top: 10px; left: 10px; z-index: 2;
+    font-size: 10px; font-weight: 800; letter-spacing: 0.3px;
+    padding: 4px 9px; border-radius: 999px;
+    background: rgba(9, 14, 28, 0.76); border: 1px solid rgba(232, 193, 90, 0.38);
+    color: var(--gold);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+  .dex-view-zoom {
+    position: absolute; right: 10px; bottom: 10px; z-index: 2;
+    font-size: 10px; font-weight: 800; letter-spacing: 0.2px;
+    padding: 4px 9px; border-radius: 999px;
+    background: rgba(9, 14, 28, 0.76); border: 1px solid rgba(103, 216, 255, 0.40);
+    color: var(--cyan);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+
+  /* 이름 · 역할/키 · 현재 착장명 · 짧은 설명 (사진 바로 아래, 컴팩트) */
+  .dex-char-meta { margin-top: 9px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .dex-char-headrow { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
   .dex-char-name {
-    margin: 0; display: flex; align-items: baseline; gap: 6px;
-    font-size: 19px; font-weight: 800; line-height: 1.2; letter-spacing: -0.2px; color: var(--text);
+    margin: 0; font-size: 20px; font-weight: 800; line-height: 1.2;
+    letter-spacing: -0.2px; color: var(--text); white-space: nowrap;
   }
-  .dex-char-count { font-size: 11.5px; font-weight: 700; color: var(--gold-bright); white-space: nowrap; }
+  .dex-char-debut { flex: none; font-size: 10px; font-weight: 800; letter-spacing: 0.3px; color: var(--muted); white-space: nowrap; }
   .dex-char-role {
-    margin-top: 1px; font-size: 11.5px; font-weight: 700; line-height: 1.35; color: var(--gold-bright);
+    font-size: 12px; font-weight: 700; line-height: 1.35; color: var(--gold-bright);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .dex-outfit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  @media (min-width: 600px) { .dex-outfit-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; } }
-  .dex-outfit-card {
-    display: flex; flex-direction: column; min-width: 0; padding: 0; overflow: hidden;
-    background: var(--panel-soft); border: 1px solid var(--gold-dim); border-radius: 14px;
-    color: var(--text); font-family: inherit; text-align: left; cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    transition: transform 0.12s ease, border-color 0.15s ease;
+  .dex-outfit-line { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .dex-outfit-kicker {
+    flex: none; font-size: 9.5px; font-weight: 800; letter-spacing: 0.3px;
+    padding: 1px 6px; border-radius: 999px;
+    border: 1px solid rgba(232, 193, 90, 0.42); color: var(--gold-bright);
+    background: rgba(232, 193, 90, 0.08);
   }
-  .dex-outfit-card:active { transform: scale(0.98); }
-  .dex-outfit-card:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
-  .dex-outfit-thumb {
-    position: relative; width: 100%; aspect-ratio: 9 / 16; background: #f1f1f3; overflow: hidden;
-    display: flex; align-items: center; justify-content: center;
-    border-bottom: 1px solid rgba(232, 193, 90, 0.3);
+  .dex-outfit-title { font-size: 13px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dex-outfit-ep { flex: none; margin-left: auto; font-size: 10.5px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+  .dex-char-intro {
+    margin: 2px 0 0; font-size: 12px; line-height: 1.45; color: var(--muted);
+    word-break: keep-all; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .dex-outfit-thumb > img { width: 100%; height: 100%; display: block; object-fit: contain; }
-  .dex-outfit-thumb .char-noimg { font-size: 10.5px; padding: 8px; }
-  .dex-outfit-thumb .char-noimg b { font-size: 18px; }
-  .dex-outfit-cap { padding: 7px 8px 8px; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-  .dex-outfit-name {
-    font-size: 12.5px; font-weight: 800; line-height: 1.3; color: var(--text); word-break: keep-all;
+  .dex-outfit-note {
+    margin: 0; font-size: 11px; line-height: 1.4; color: #8fa1c4; word-break: keep-all;
     overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
   }
-  .dex-outfit-sub { font-size: 10.5px; font-weight: 700; color: var(--muted); line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @media (min-width: 600px) {
+    .dex-view-photo { height: clamp(320px, 50vh, 520px); }
+  }
 
   /* 상세 시트 — 큰 사진(핫스팟 핀) · 프로필 · 코디 칩 · TMI · 제휴 링크 */
   .char-modal {
@@ -1487,18 +1559,18 @@
       </div>
     </section>
 
-    <!-- Panel 2: Character Catalog -->
+    <!-- Panel 2: Character Catalog — REQ-20261228-113 한 화면 뷰어 -->
     <section class="frame dex-panel" id="panelChars" role="tabpanel" aria-labelledby="tabChars" hidden>
       <div class="section-title">
         <span>[에르디아] 캐릭터 도감</span>
         <span class="section-count" id="charCountLabel">총 0명</span>
       </div>
 
-      <div class="dex-char-tabs" id="charTabs" role="tablist" aria-label="캐릭터 선택"></div>
+      <!-- 1) 맨 위 상단 캐릭터 선택 바 — 전체 선택 탭 없음 · 한 명만 선택(라디오) -->
+      <div class="dex-char-tabs" id="charTabs" role="radiogroup" aria-label="캐릭터 선택"></div>
 
-      <div class="dex-char-sections" id="charGrid">
-        <!-- CHARACTERS 데이터에서 JS 렌더링 · appear_ep <= EFFECTIVE_EPISODE 인 캐릭터만 섹션 렌더 (나머지는 렌더 안 함) -->
-      </div>
+      <!-- 2) 선택 캐릭터의 착장 버튼 바 + 3) 한 화면(기본 사진 1장 + 설명) — JS 렌더링 -->
+      <div class="dex-char-view" id="charView"></div>
     </section>
 
     <footer>
@@ -1534,7 +1606,7 @@
     </div>
   </div>
 
-<script src="links.js?v=202612281923"></script>
+<script src="links.js?v=202612282015"></script>
 <script>
   /* ══════════════════════════════════════════════════════════════════════
      이세계 쓸모상점 도감 — 에피소드 연동 자동 해금
@@ -1543,9 +1615,11 @@
        공개된 에피소드 기준으로 자동 함께 해금됩니다.
      ─ 비공개 미리보기: ?preview=<숫자> 또는 ?preview=all 로 열었을 때만
        EFFECTIVE_EPISODE가 상향되어 미공개 캐릭터·착장·+핀·코디·설화/스탯을 미리 보입니다.
-     ─ 캐릭터 도감: 겉 카드 = 사진 + 이름 + 한 줄 역할 / 카드 탭 → 상세 시트 모달
-       (큰 사진·핫스팟 핀·코디 칩·프로필·명대사·해금 TMI·제휴 링크).
-       appear_ep > EFFECTIVE_EPISODE 인 캐릭터는 카드 자체를 렌더하지 않음(공개 예정·잠금 0건).
+     ─ 캐릭터 도감 (REQ-20261228-113 한 화면 뷰어):
+       맨 위 캐릭터 이름 칩(원형 썸네일)은 한 명만 선택(라디오) → 바로 아래 그 캐릭터의 착장 버튼 바
+       → 한 화면에 해당 착장의 기본(마스터) 사진 1장 + 이름·역할/키·착장명·설명.
+       사진 탭 → 상세 시트 모달(큰 사진·핫스팟 핀·착장 칩·프로필·명대사·해금 TMI·제휴 링크).
+       appear_ep > EFFECTIVE_EPISODE 인 캐릭터·착장은 렌더하지 않음(공개 예정·잠금 0건).
      ─ 아이템 도감: ep > EFFECTIVE_EPISODE 인 아이템은 카드 자체를 렌더하지 않음(???·공개 예정·소환 대기 0건).
        미리보기(?preview=)에서는 EFFECTIVE_EPISODE가 올라가 미공개 아이템도 그대로 보입니다.
      ─ 캐릭터·펫 프로필(기본 스펙·대표 명대사/울음·깨알 TMI): CHARACTERS[i].profile
@@ -1556,7 +1630,7 @@
   /* 자산 캐시 버전 — index.html·링크·썸네일·캐릭터 이미지가 바뀌면 이 값 하나만 올리면
      links.js?v= · JS가 렌더하는 로컬 이미지 URL 끝에 ?v= 가 자동으로 붙는다(외부 http(s):// URL 제외).
      관제실 link_sync.py push 도 이 값을 자동으로 올린다. */
-  const ASSET_VER = '202612281923';
+  const ASSET_VER = '202612282015';
 
   const PUBLISHED_EPISODE = 5;
 
@@ -2164,7 +2238,7 @@
   })();
 
   const itemGrid = document.getElementById('itemGrid');
-  const charGrid = document.getElementById('charGrid');
+  const charView = document.getElementById('charView');
   const countLabel = document.getElementById('countLabel');
   const charCountLabel = document.getElementById('charCountLabel');
   const input = document.getElementById('searchInput');
@@ -2272,70 +2346,179 @@
   function isStockingText(s) { return STOCKING_TEXT_RE.test(String(s || '')); }
   function isStockingHotspot(g) { return !!(g && (isStockingText(g.name) || isStockingText(g.lore))); }
 
-  let activeCharFilter = '';
+  /* ── 캐릭터 도감 한 화면 뷰어 (2026-12-28 REQ-113) ──
+     · 상단: 캐릭터 이름 칩(원형 썸네일 + 이름) — 전체 선택 탭 없음, 한 명만 선택(라디오)
+     · 바로 아래: 선택 캐릭터의 착장 버튼 바(라디오) — 캐릭터 전환 시 첫 공개 착장 자동 선택
+     · 한 화면: 그 착장의 기본(마스터) 사진 1장 + 이름·역할/키·착장명·설명 (포즈 나열 없음)
+     · 사진을 탭하면 기존 상세 시트 모달(핫스팟 핀·프로필·TMI·제휴 링크)이 열림 */
+  let activeCharId = '';
   function publishedOutfits(c) {
     const out = [];
     (c.outfits || []).forEach(function (o, i) { if (o.appear_ep <= EFFECTIVE_EPISODE) out.push({ o: o, i: i }); });
     return out;
   }
-
-  /* 캐릭터 섹션 — 머리(이름·역할) + 코디 카드 그리드. 카드를 탭하면 그 코디로 상세 시트가 열림.
-     appear_ep > EFFECTIVE_EPISODE 인 캐릭터는 아예 렌더하지 않습니다(공개 예정/잠금 카드 0건). */
-  function charSectionHTML(c) {
-    if (c.appear_ep > EFFECTIVE_EPISODE) return '';
+  function publishedChars() {
+    return CHARACTERS.filter(function (c) { return c.appear_ep <= EFFECTIVE_EPISODE && publishedOutfits(c).length > 0; });
+  }
+  function charAvatarHTML(c) {
     const list = publishedOutfits(c);
-    if (!list.length) return '';
-    const first = list[0].o;
-    const avatar = (first.image && first.imgW > 0 && first.imgH > 0)
-      ? '<img src="' + assetUrl(first.image) + '" alt="" aria-hidden="true" loading="lazy">'
-      : '<b aria-hidden="true">✦</b>';
-    const cards = list.map(function (x) {
-      const o = x.o;
-      const hasPhoto = !!(o.image && o.imgW > 0 && o.imgH > 0);
-      const parts = String(o.label || '').split('·');
-      const sub = parts.length > 1 ? parts[0].trim() : '';
-      const thumb = hasPhoto
-        ? '<img src="' + assetUrl(o.image) + '" alt="' + esc(c.name) + ' ' + esc(o.chip) + ' 일러스트" loading="lazy">'
-        : '<div class="char-noimg" role="img" aria-label="' + esc(c.name) + ' ' + esc(o.chip) + ' 마스터 이미지 준비 중"><b aria-hidden="true">✦</b><span>' + esc(o.chip) + '</span><small>준비 중</small></div>';
-      return '<button class="dex-outfit-card" type="button" data-char="' + c.id + '" data-outfit="' + x.i + '" aria-label="' + esc(c.name) + ' ' + esc(o.chip) + ' 상세 보기">'
-        + '<div class="dex-outfit-thumb">' + thumb + '</div>'
-        + '<div class="dex-outfit-cap"><span class="dex-outfit-name">' + esc(o.chip) + '</span>'
-        + (sub ? '<span class="dex-outfit-sub">' + esc(sub) + '</span>' : '')
-        + '</div></button>';
-    }).join('');
-    return '<section class="dex-char-sec" data-char="' + c.id + '" aria-label="' + esc(c.name) + ' 코디 모음">'
-      + '<div class="dex-char-head"><span class="dex-char-avatar" aria-hidden="true">' + avatar + '</span>'
-      + '<div class="dex-char-titles"><h2 class="dex-char-name">' + esc(c.name) + '<span class="dex-char-count">코디 ' + list.length + '</span></h2>'
-      + '<div class="dex-char-role">' + esc(c.role) + '</div></div></div>'
-      + '<div class="dex-outfit-grid">' + cards + '</div></section>';
+    const first = list.length ? list[0].o : { image: '', imgW: 0, imgH: 0 };
+    if (first.image && first.imgW > 0 && first.imgH > 0) {
+      const pos = (first.imgW / first.imgH < 0.7) ? '50% 6%' : '50% 50%';
+      return '<img src="' + assetUrl(first.image) + '" style="object-position:' + pos + '" alt="" aria-hidden="true" loading="lazy">';
+    }
+    return '<b aria-hidden="true">✦</b>';
   }
 
+  /* 코디 설명(note) — ' · ' 구분 토큰 중 스타킹 항목만 제거 (괄호 안 '·' 는 유지) */
+  function splitTop(s) {
+    const str = String(s || ''); const out = []; let depth = 0, cur = '';
+    for (let i = 0; i < str.length; i++) {
+      const ch = str[i];
+      if (ch === '(') depth++;
+      if (ch === ')') depth = Math.max(0, depth - 1);
+      const spaced = ch === '·' && /\s/.test(str[i - 1] || '') && /\s/.test(str[i + 1] || '');
+      if (spaced && depth === 0) { out.push(cur.trim()); cur = ''; }
+      else cur += ch;
+    }
+    if (cur.trim()) out.push(cur.trim());
+    return out;
+  }
+  function cleanOutfitNote(note) {
+    return splitTop(note).filter(function (t) { return !isStockingText(t); }).join(' · ');
+  }
+  function oneLine(s) { return String(s || '').replace(/\s*\n\s*/g, ' ').trim(); }
+  function charKeyLine(c) {
+    let line = String(c.role || '').trim();
+    const height = ((c.profile && c.profile.spec) || []).find(function (s) { return s.label === '키' && s.value; });
+    if (height) line += (line ? ' · ' : '') + '키 ' + height.value;
+    return line;
+  }
+
+  /* 1) 상단 캐릭터 선택 바 — 전체 선택 탭 없음 · 라디오(한 명만) */
   function renderCharTabs(published) {
-    const tabs = document.getElementById('charTabs');
-    if (!tabs) return;
-    if (activeCharFilter && !published.some(function (c) { return c.id === activeCharFilter; })) activeCharFilter = '';
-    tabs.innerHTML = '<button class="dex-char-tab" type="button" role="tab" data-char-tab="" aria-selected="' + (activeCharFilter === '' ? 'true' : 'false') + '">전체</button>'
-      + published.map(function (c) {
-          return '<button class="dex-char-tab" type="button" role="tab" data-char-tab="' + c.id + '" aria-selected="' + (activeCharFilter === c.id ? 'true' : 'false') + '">' + esc(c.name) + '</button>';
-        }).join('');
+    if (!charTabsEl) return;
+    charTabsEl.innerHTML = published.map(function (c) {
+      const on = c.id === activeCharId;
+      return '<button class="dex-char-tab" type="button" role="radio" aria-checked="' + (on ? 'true' : 'false') + '" data-char-tab="' + c.id + '" tabindex="' + (on ? '0' : '-1') + '" aria-label="' + esc(c.name) + ' 선택">'
+        + '<span class="dex-char-tab-ava" aria-hidden="true">' + charAvatarHTML(c) + '</span>'
+        + '<span class="dex-char-tab-name">' + esc(c.name) + '</span></button>';
+    }).join('');
   }
 
-  function applyCharFilter() {
-    charGrid.querySelectorAll('.dex-char-sec').forEach(function (sec) {
-      sec.hidden = !!(activeCharFilter && sec.dataset.char !== activeCharFilter);
-    });
+  function scrollActiveCharChip() {
+    if (!charTabsEl) return;
+    const on = charTabsEl.querySelector('.dex-char-tab[aria-checked="true"]');
+    if (!on) return;
+    const target = on.offsetLeft - (charTabsEl.clientWidth - on.offsetWidth) / 2;
+    charTabsEl.scrollLeft = Math.max(0, target);
+  }
+
+  /* 2)+3) 선택 캐릭터 — 착장 버튼 바 + 기본(마스터) 사진 1장 + 설명 (한 화면) */
+  function renderCharView(published) {
+    if (!charView) return;
+    const c = published.find(function (x) { return x.id === activeCharId; }) || published[0];
+    if (!c) { charView.innerHTML = ''; return; }
+    activeCharId = c.id;
+    const list = publishedOutfits(c);
+    if (!list.length) { charView.innerHTML = ''; return; }
+    const idx = currentOutfitIndex(c);
+    const o = c.outfits[idx];
+
+    const outfitBtns = list.map(function (x) {
+      const on = x.i === idx;
+      return '<button class="dex-outfit-btn" type="button" role="radio" aria-checked="' + (on ? 'true' : 'false') + '" data-outfit="' + x.i + '" tabindex="' + (on ? '0' : '-1') + '">' + esc(x.o.chip) + '</button>';
+    }).join('');
+
+    const hasPhoto = !!(o.image && o.imgW > 0 && o.imgH > 0);
+    const photoInner = hasPhoto
+      ? '<img class="dex-view-bg" src="' + assetUrl(o.image) + '" alt="" aria-hidden="true">'
+        + '<img class="dex-view-img" src="' + assetUrl(o.image) + '" alt="' + esc(c.name) + ' ' + esc(o.chip) + ' 기본 일러스트">'
+      : '';
+    const placeholder = hasPhoto ? '' : '<div class="char-noimg" role="img" aria-label="' + esc(c.name) + ' ' + esc(o.chip) + ' 마스터 이미지 준비 중"><b aria-hidden="true">✦</b><span>' + esc(c.name) + ' · ' + esc(o.chip) + '</span><small>마스터 이미지 준비 중</small></div>';
+
+    const note = cleanOutfitNote(o.note);
+    const info = '<div class="dex-char-meta">'
+      + '<div class="dex-char-headrow"><h2 class="dex-char-name">' + esc(c.name) + '</h2>'
+      + '<span class="dex-char-debut">' + ep3(c.appear_ep) + ' 첫 등장</span></div>'
+      + '<div class="dex-char-role">' + esc(charKeyLine(c)) + '</div>'
+      + '<div class="dex-outfit-line"><span class="dex-outfit-kicker">착장</span>'
+      + '<span class="dex-outfit-title">' + esc(o.chip) + '</span>'
+      + '<span class="dex-outfit-ep">' + ep3(o.appear_ep) + '</span></div>'
+      + '<p class="dex-char-intro">' + esc(oneLine(c.intro)) + '</p>'
+      + (note ? '<p class="dex-outfit-note">' + esc(note) + '</p>' : '')
+      + '</div>';
+
+    charView.innerHTML = '<div class="dex-outfit-bar" role="radiogroup" aria-label="' + esc(c.name) + ' 착장 선택">' + outfitBtns + '</div>'
+      + '<button class="dex-view-photo" type="button" data-zoom="1" aria-label="' + esc(c.name) + ' ' + esc(o.chip) + ' 크게 보기">'
+      + photoInner + placeholder
+      + '<span class="dex-view-badge">' + ep3(o.appear_ep) + '</span>'
+      + '<span class="dex-view-zoom" aria-hidden="true">⤢ 크게 보기</span>'
+      + '</button>'
+      + info;
+  }
+
+  /* 캐릭터 전환 — 라디오 선택(한 명만). 전환 시 그 캐릭터의 첫 공개 착장 자동 선택 */
+  function selectChar(id) {
+    if (!id) return false;
+    const published = publishedChars();
+    const c = published.find(function (x) { return x.id === id; });
+    if (!c) return false;
+    const changed = id !== activeCharId;
+    activeCharId = id;
+    if (changed) {
+      const first = publishedOutfits(c)[0];
+      if (first) activeOutfit[c.id] = first.i;
+    }
+    renderCharTabs(published);
+    renderCharView(published);
+    scrollActiveCharChip();
+    return changed;
   }
 
   const charTabsEl = document.getElementById('charTabs');
   if (charTabsEl) {
     charTabsEl.addEventListener('click', function (e) {
       const btn = e.target.closest('.dex-char-tab[data-char-tab]');
-      if (!btn) return;
-      activeCharFilter = btn.dataset.charTab || '';
-      charTabsEl.querySelectorAll('.dex-char-tab').forEach(function (b) {
-        b.setAttribute('aria-selected', String((b.dataset.charTab || '') === activeCharFilter));
-      });
-      applyCharFilter();
+      if (btn) selectChar(btn.dataset.charTab);
+    });
+    charTabsEl.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'Home' && e.key !== 'End') return;
+      const chips = Array.prototype.slice.call(charTabsEl.querySelectorAll('.dex-char-tab'));
+      const cur = chips.findIndex(function (b) { return b.dataset.charTab === activeCharId; });
+      if (cur < 0 || !chips.length) return;
+      e.preventDefault();
+      let next = cur;
+      if (e.key === 'ArrowLeft') next = (cur - 1 + chips.length) % chips.length;
+      if (e.key === 'ArrowRight') next = (cur + 1) % chips.length;
+      if (e.key === 'Home') next = 0;
+      if (e.key === 'End') next = chips.length - 1;
+      const id = chips[next].dataset.charTab;
+      selectChar(id);
+      const nb = charTabsEl.querySelector('.dex-char-tab[data-char-tab="' + id + '"]');
+      if (nb) nb.focus({ preventScroll: true });
+    });
+  }
+
+  /* 착장 버튼 탭 → 해당 착장으로 교체 · 사진 탭 → 기존 상세 시트 모달 */
+  if (charView) {
+    charView.addEventListener('click', function (e) {
+      const ob = e.target.closest('.dex-outfit-btn[data-outfit]');
+      if (ob) {
+        const idx = parseInt(ob.dataset.outfit, 10);
+        const c = CHARACTERS.find(function (x) { return x.id === activeCharId; });
+        if (!c || !c.outfits[idx]) return;
+        activeOutfit[c.id] = idx;
+        renderCharView(publishedChars());
+        const nb = charView.querySelector('.dex-outfit-btn[data-outfit="' + idx + '"]');
+        if (nb) nb.focus({ preventScroll: true });
+        return;
+      }
+      const zoom = e.target.closest('.dex-view-photo[data-zoom]');
+      if (zoom) {
+        const c = CHARACTERS.find(function (x) { return x.id === activeCharId; });
+        if (c) openCharModal(c.id, currentOutfitIndex(c));
+      }
     });
   }
 
@@ -2407,12 +2590,15 @@
   }
 
   function renderChars() {
-    const published = CHARACTERS.filter((c) => c.appear_ep <= EFFECTIVE_EPISODE);
-    charGrid.innerHTML = published.map(charSectionHTML).join('');
+    const published = publishedChars();
+    if (!published.some(function (c) { return c.id === activeCharId; })) {
+      activeCharId = published.length ? published[0].id : '';
+    }
     const outfitCount = published.reduce(function (a, c) { return a + publishedOutfits(c).length; }, 0);
-    charCountLabel.textContent = '총 ' + published.length + '명 · 코디 ' + outfitCount + '개';
+    charCountLabel.textContent = '총 ' + published.length + '명 · 착장 ' + outfitCount + '개';
     renderCharTabs(published);
-    applyCharFilter();
+    renderCharView(published);
+    scrollActiveCharChip();
   }
 
   /* 상세 시트 모달 열기/닫기 */
@@ -2436,6 +2622,7 @@
     if (outfitIdx != null && c.outfits[outfitIdx] && c.outfits[outfitIdx].appear_ep <= EFFECTIVE_EPISODE) {
       activeOutfit[id] = outfitIdx;
     }
+    activeCharId = id;
     lastCharId = id;
     paintCharSheet(id);
     charModal.hidden = false;
@@ -2453,17 +2640,13 @@
     renderChars();
     if (id) {
       const idx = activeOutfit[id] != null ? activeOutfit[id] : 0;
-      const card = charGrid.querySelector('.dex-outfit-card[data-char="' + id + '"][data-outfit="' + idx + '"]')
-        || charGrid.querySelector('.dex-outfit-card[data-char="' + id + '"]');
-      if (card) card.focus();
+      const btn = charView.querySelector('.dex-outfit-btn[data-outfit="' + idx + '"]')
+        || charView.querySelector('.dex-view-photo');
+      if (btn) btn.focus({ preventScroll: true });
     }
   }
 
-  /* 코디 카드 — 탭/Enter/Space 로 그 코디의 상세 시트 열기 (실제 <button> 이라 키보드 기본 동작 포함) */
-  charGrid.addEventListener('click', (e) => {
-    const card = e.target.closest('.dex-outfit-card[data-char]');
-    if (card) openCharModal(card.dataset.char, parseInt(card.dataset.outfit, 10));
-  });
+  /* 상세 시트 모달은 charView(.dex-view-photo) 탭 → openCharModal 로 열림 (코디 카드 그리드 제거) */
 
   /* 코디 아이템(핫스팟) 선택 — + 핀·코디 행 어느 쪽을 눌러도 같은 상세 팝업(설화 포함)이 열림 */
   function selectHotspot(root, idx) {
@@ -2616,7 +2799,9 @@
     });
     if (hitChar) {
       activeOutfit[hitChar.id] = hitIdx;
+      activeCharId = hitChar.id;
       selectTab('chars');
+      renderChars();
       openCharModal(hitChar.id);
       return;
     }
