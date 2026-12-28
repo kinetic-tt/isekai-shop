@@ -93,7 +93,7 @@
     <button class="tab" data-ep="EP002">EP002</button>
     <button class="tab" data-ep="EP003">EP003</button>
     <button class="tab" data-ep="EP004">EP004</button>
-    <button class="tab active" data-ep="EP005">EP005(도감표지)</button>
+    <button class="tab active" data-ep="EP005_PILOT">EP005(도감표지)</button>
   </div>
 
   <div class="carousel-shell">
@@ -130,7 +130,7 @@ const DATA = {
     tiktokCap: '이세계 기사단 앞에서 스퀴시 눌렀더니… #이세계쓸모상점 #판타지 #웹툰 #AI쇼츠 #스퀴시',
     tiktokReply: '풀영상은 유튜브 이세계쓸모상점 검색! 차원 상점 도감 ITEM-0004 확인 (쿠팡 파트너스 활동 고지 포함)'
   },
-  EP005: {
+  EP005_PILOT: {
     note: '시범본 1안(도감표지) — 1·5번 = 도감 확정 포즈 C002 세리아 OUT-005 P1·P4 (CONFIRMED-20261228-04) / 2~4번 = EP005 V5.5 확정 본편 컷 C04·C09·C10 (폐기·구버전 이미지 0건) · 순수 스토리 회차라 제휴 대가성 문구 0',
     threadsBody: '안개 늪에서 주운 건… 빛나는 꽃무늬 돌조각? 🪨✨ (넘겨 보세요 →)',
     threadsReply: '풀영상은 프로필 링크의 유튜브 @이세계쓸모상점! 도감에서 세리아 연회복 코디도 확인해 보세요.',
@@ -174,7 +174,7 @@ track.addEventListener('scroll', () => {
 document.getElementById('prevBtn').onclick = () => { track.scrollTo({ left: Math.max(0, curIdx - 1) * track.clientWidth, behavior: 'smooth' }); };
 document.getElementById('nextBtn').onclick = () => { track.scrollTo({ left: Math.min(4, curIdx + 1) * track.clientWidth, behavior: 'smooth' }); };
 document.querySelectorAll('.tab').forEach(t => t.onclick = () => loadEp(t.dataset.ep));
-loadEp('EP005');
+loadEp('EP005_PILOT');
 </script>
 </body>
 </html>
