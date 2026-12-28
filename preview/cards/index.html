@@ -124,7 +124,7 @@ const DATA = {
     tiktokReply: '풀영상은 유튜브 이세계쓸모상점 검색! 차원 상점 도감 ITEM-0003 확인 (쿠팡 파트너스 활동 고지 포함)'
   },
   EP004: {
-    note: 'v2 (REQ-20261228-41) — 정면 전신 P1 제거 · 1번 표지 = 유리아 OUT-004 P4 bust (CONFIRMED-20261228-11 세트) + 훅 카피 / 2~5번 시간순 = C02(호박이 상자 위 등장) → C04(세리아 보호 선언) → C08(호박이 가방으로 폴짝) → C10(등불 골목 뒷모습 + 도감 유도) · EP004 V5.4 확정 컷',
+    note: 'v3 (REQ-20261228-46) — 실제 등장인물 일치 교정! 1번 표지 = 세리아 OUT-001 P3 놀람(유리아 미등장 제거) + 훅 카피 / 2~5번 시간순 = C02(호박이 상자 위 등장) → C04(세리아 보호 선언) → C08(호박이 가방으로 폴짝) → C10(등불 골목 뒷모습 + 도감 유도) · EP004 V5.4 확정 컷',
     threadsBody: '살벌한 분위기에서 꺼낸 게 말랑 스퀴시…? (넘겨 보세요 →)',
     threadsReply: '풀영상은 프로필 링크의 유튜브 @이세계쓸모상점, 도감 ITEM-0004에서 볼 수 있어요!\n※ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
     tiktokCap: '이세계 기사단 앞에서 스퀴시 눌렀더니… #이세계쓸모상점 #판타지 #웹툰 #AI쇼츠 #스퀴시',
@@ -155,7 +155,7 @@ function loadEp(ep) {
   curEp = ep;
   curIdx = 0;
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.ep === ep));
-  track.innerHTML = [1,2,3,4,5].map(n => `<div class="slide"><img src="./${ep}/${n}.jpg?v=20261228-v4" alt="${ep} 카드 ${n}/5" loading="eager" /></div>`).join('');
+  track.innerHTML = [1,2,3,4,5].map(n => `<div class="slide"><img src="./${ep}/${n}.jpg?v=20261228-v5" alt="${ep} 카드 ${n}/5" loading="eager" /></div>`).join('');
   dots.innerHTML = [1,2,3,4,5].map(() => `<span class="dot"></span>`).join('');
   track.scrollLeft = 0;
   updateUI();
