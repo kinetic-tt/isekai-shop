@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="robots" content="noindex,nofollow,noarchive" />
+<meta name="googlebot" content="noindex,nofollow" />
+<title>이세계 쓸모상점 · 스타킹 훅 포즈 36종 비공개 미리보기</title>
+<style>
+  :root { --bg:#0d0f13; --card:#171a21; --line:rgba(240,232,220,.16); --accent:#c9a96a; --text:#f3efe7; --muted:#9aa1ad; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Pretendard",sans-serif;
+    background:var(--bg); color:var(--text); display:flex; justify-content:center; padding:16px 12px 48px; }
+  .wrap { width:100%; max-width:520px; }
+  .kicker { font-size:11px; letter-spacing:1.4px; color:var(--accent); font-weight:800; margin:0 0 4px; }
+  h1 { font-size:19px; margin:0 0 4px; letter-spacing:-.3px; }
+  .sub { font-size:12px; color:var(--muted); margin:0 0 14px; line-height:1.5; }
+  .tabs { display:flex; gap:8px; margin-bottom:8px; }
+  .tab { flex:1 1 0; padding:10px 4px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--muted); font-weight:700; font-size:13px; cursor:pointer; }
+  .tab.active { background:var(--accent); color:#17130a; border-color:var(--accent); }
+  .subtabs { display:flex; gap:6px; margin-bottom:10px; }
+  .subtab { flex:1 1 0; padding:8px 4px; border-radius:9px; border:1px solid var(--line); background:transparent; color:var(--muted); font-weight:700; font-size:12px; cursor:pointer; }
+  .subtab.active { background:rgba(201,169,106,.18); color:var(--text); border-color:var(--accent); }
+  .meta { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-bottom:12px; }
+  .meta .spec { font-size:12px; color:var(--accent); font-weight:700; margin-bottom:4px; }
+  .meta .desc { font-size:12.5px; color:var(--muted); line-height:1.5; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; cursor:zoom-in; }
+  .card img { display:block; width:100%; aspect-ratio:9/16; object-fit:contain; background:#0b0c10; }
+  .cap { padding:8px 9px 9px; }
+  .cap b { display:block; font-size:12px; color:var(--text); margin-bottom:2px; }
+  .cap span { font-size:10.5px; color:var(--muted); line-height:1.4; display:block; }
+  .foot { font-size:11px; color:var(--muted); line-height:1.6; margin-top:16px; border-top:1px solid var(--line); padding-top:10px; }
+  .lb { position:fixed; inset:0; background:rgba(5,6,8,.94); display:none; align-items:center; justify-content:center; z-index:50; padding:14px; }
+  .lb.on { display:flex; }
+  .lb img { max-width:100%; max-height:92vh; border-radius:10px; }
+  .lb .x { position:fixed; top:12px; right:14px; color:#fff; font-size:26px; background:rgba(0,0,0,.4); border:0; border-radius:50%; width:40px; height:40px; cursor:pointer; }
+  .lb .lbl { position:fixed; left:0; right:0; bottom:12px; text-align:center; font-size:12px; color:#ddd; padding:0 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">비공개 미리보기 · REQ-20261228-84</p>
+  <h1>여주 3인 × 3색 × 고유 4포즈 · 스타킹 훅 36종</h1>
+  <p class="sub">세리아·엘리나·유리아 × 살색/커피/블랙 5D × 파일럿 12종(p2·p3·p5·p6)과 겹치지 않는 고유 포즈 4종 = 총 36장 · 양상추 <code>images</code> CLI · 확정 마스터 <code>--edit</code></p>
+  <div class="tabs" id="charTabs"></div>
+  <div class="subtabs" id="shadeTabs"></div>
+  <div class="meta"><div class="spec" id="mSpec"></div><div class="desc" id="mDesc"></div></div>
+  <div class="grid" id="grid"></div>
+  <p class="foot">※ 검색엔진 노출 차단(<code>noindex,nofollow</code>) 비공개 미리보기 페이지입니다. 이미지를 누르면 원본 크기로 볼 수 있습니다. 일부 컷(S-B3 가로형 · 4컷 3:4)은 비율에 맞춰 여백 표시됩니다.</p>
+</div>
+<div class="lb" id="lb"><button class="x" id="lbx" aria-label="close">×</button><img id="lbimg" alt="" /><div class="lbl" id="lblbl"></div></div>
+<script>
+const DATA = {"chars": [{"k": "seria", "name": "세리아", "spec": "C002 · 169cm · 8.2등신 · 5D"}, {"k": "elina", "name": "엘리나", "spec": "C009 · 165cm · 8.2등신 · 5D"}, {"k": "yuria", "name": "유리아", "spec": "C010 · 172cm · 8.3등신 · 5D"}], "shades": [{"k": "nude", "name": "살색 5D", "desc": "Ultra-sheer 5D Natural Nude Beige"}, {"k": "coffee", "name": "커피 5D", "desc": "Ultra-sheer 5D Coffee Brown"}, {"k": "black", "name": "블랙 5D", "desc": "Ultra-sheer 5D Smoke Black"}], "images": {"seria": {"nude": [{"code": "S-N1", "name": "발코니 난간 기대 뒤돌아보기", "ko": "돌 발코니 난간에 옆으로 기대고 햇살 역광을 받으며 뒤돌아보는 3/4 반전신 (허리·힙 라인 자연 부각) · 파일럿 비겹침: 창가 풀바디 옆시선(p2)과 달리 야외 돌 발코니 난간·역광·뒤돌아보기 3/4 반전신", "src": "img/seria_nude_S-N1.jpg", "res": "756×1344"}, {"code": "S-N2", "name": "여관 창가 턱 짚은 아이컨택 버스트", "ko": "여관 창가 턱에 한쪽 손 짚고 살짝 숙인 상체 + 아이컨택 미소 버스트 (쇄골·네크라인 화보 구도) · 파일럿 비겹침: p2(창틀에 기대 옆시선 풀바디)와 달리 정면 아이컨택·상체 숙임·웨이스트업 버스트", "src": "img/seria_nude_S-N2.jpg", "res": "864×1152"}, {"code": "S-N3", "name": "나무 의자 다리 꼬기·구두 한 짝 벗기", "ko": "소박한 나무 의자에 비스듬히 앉아 다리를 길게 꼬고 한쪽 구두를 살짝 벗어 둔 컷 (발목·정강이 광택) · 파일럿 비겹침: 침대 끝자락 양발 뻗기(p5)와 달리 나무 의자에 다리 꼬기·구두 벗기", "src": "img/seria_nude_S-N3.jpg", "res": "756×1344"}, {"code": "S-N4", "name": "석조 회랑 계단 오르다 뒤돌아보기", "ko": "석조 회랑 계단을 천천히 오르다 어깨 너머로 웃어 주는 로우앵글 뒤태→옆선 (뒷모습 S라인) · 파일럿 비겹침: p3(계단에 앉아 신발 고치기)와 달리 서서 계단 오르기·뒤돌아보기·로우앵글", "src": "img/seria_nude_S-N4.jpg", "res": "756×1344"}], "coffee": [{"code": "S-C1", "name": "나무 테이블 모서리 걸터앉아 턱 괴기", "ko": "나무 테이블 모서리에 가볍게 걸터앉아 턱을 괴고 올려다보는 정면 3/4 샷 (다리 길이 강조) · 파일럿 비겹침: p5(침대 끝자락 기대앉기)와 달리 테이블 모서리 걸터앉기·턱 괴고 올려다보기", "src": "img/seria_coffee_S-C1.jpg", "res": "756×1344"}, {"code": "S-C2", "name": "벽난로 앞 러그 옆으로 앉기", "ko": "벽난로 앞 러그 위 옆으로 앉아 양다리를 한쪽으로 모아 포갠 휴식 포즈 (허벅지~종아리 곡선) · 파일럿 비겹침: p5(침대 끝자락 기대앉아 양발 뻗기)와 달리 바닥 러그·옆으로 앉아 다리 모아 포개기", "src": "img/seria_coffee_S-C2.jpg", "res": "864×1152"}, {"code": "S-C3", "name": "아치형 분수대 난간 기대 다리 교차", "ko": "[교체] 길가 아치형 분수대 난간에 살짝 기대어 다리 교차하고 옆을 바라보는 오후 화보 컷 · 파일럿 비겹침: p2(실내 창가)와 달리 야외 길가 아치형 분수대·다리 교차·옆시선 오후 화보", "src": "img/seria_coffee_S-C3.jpg", "res": "756×1344"}, {"code": "S-C4", "name": "황혼 여관 테라스 스커트 잡고 걷기", "ko": "황혼빛 여관 테라스 둥근 테이블 옆, 한 손으로 스커트를 살짝 잡으며 걷는 스냅 (역동적 실루엣) · 파일럿 비겹침: 12종 모두 정지 포즈 — 유일한 보행 스냅·스커트 자락 스윙", "src": "img/seria_coffee_S-C4.jpg", "res": "756×1344"}], "black": [{"code": "S-B1", "name": "밤 돌담길 가로등 아래 벽 기대기", "ko": "밤의 돌담길 가로등 아래 벽에 등을 기대고 한쪽 무릎을 세운 로우앵글 풀샷 (시크한 각선미) · 파일럿 비겹침: 실내 창가·벤치·침대·책장 어느 것도 아닌 야간 골목 벽 기대기", "src": "img/seria_black_S-B1.jpg", "res": "756×1344"}, {"code": "S-B2", "name": "달빛 창가 커튼 젖히기 버스트", "ko": "달빛 드는 창틀 옆 커튼을 살짝 젖히며 옆선을 드러내는 드라마틱 클로즈 버스트 (눈빛 훅) · 파일럿 비겹침: p2(풀바디·창틀 기대기)와 달리 웨이스트업 클로즈 버스트·커튼 젖히기·달빛 아이컨택", "src": "img/seria_black_S-B2.jpg", "res": "864×1152"}, {"code": "S-B3", "name": "낡은 가죽 소파에 비스듬히 누운 전신", "ko": "낡은 가죽 소파 팔걸이에 살짝 기대어 비스듬히 누운 듯 릴랙스한 전신 (대각선 라인) · 파일럿 비겹침: 앉기(p5)와 달리 소파에 누운 듯 기대는 대각선 릴랙스 전신", "src": "img/seria_black_S-B3.jpg", "res": "1344×756"}, {"code": "S-B4", "name": "성벽 난간에 앉아 밤하늘 올려다보기", "ko": "달빛 아래 낮은 성벽 난간에 걸터앉아 양손을 뒤로 짚고 고개를 젖혀 밤하늘을 보는 옆모습 컷 (허리~다리 아치) · 파일럿 비겹침: p3(돌계단 앉아 신발 고치기)와 달리 낮은 성벽 난간·양손 뒤짚음·밤하늘 응시 옆모습", "src": "img/seria_black_S-B4.jpg", "res": "756×1344"}]}, "elina": {"nude": [{"code": "E-N1", "name": "부엌 조리대 옆 선반 컵에 손 뻗기", "ko": "햇살 드는 부엌 나무 조리대 옆, 선반 컵에 손을 뻗는 옆모습 (자연스러운 앞뒤 곡선) · 파일럿 비겹침: p6(책장 앞 까치발 뒷모습)와 달리 부엌 조리대·옆모습·선반 컵·까치발 아님", "src": "img/elina_nude_E-N1.jpg", "res": "756×1344"}, {"code": "E-N2", "name": "꽃 아치 아래 정원 벤치에 앉기", "ko": "꽃이 핀 정원 아치 아래 나무 벤치에 앉아 두 발을 살며시 엇갈린 채 미소 짓는 3/4 전신 · 파일럿 비겹침: p3(벤치에 발 올려 신발 고치기)·p2(창가)와 달리 정원 꽃 아치·두 발 엇갈려 앉기", "src": "img/elina_nude_E-N2.jpg", "res": "756×1344"}, {"code": "E-N3", "name": "여관 문 열고 들어오며 머리 넘기기 클로즈업", "ko": "여관 현관 문을 열고 들어오며 머리카락을 귀 뒤로 넘기는 클로즈업 훅 (아이컨택+목선) · 파일럿 비겹침: 12종 모두 풀바디/뒷모습 계열 — 유일한 클로즈업 훅", "src": "img/elina_nude_E-N3.jpg", "res": "864×1152"}, {"code": "E-N4", "name": "풀밭 돌길 바람에 치맛자락 누르며 뒤돌아보기", "ko": "푸른 풀밭 돌길에서 바람에 흩날리는 치맛자락을 한 손으로 누르며 뒤돌아본 컷 (활기찬 S라인) · 파일럿 비겹침: 전부 실내이거나 정적 — 유일한 야외 초원 바람 스냅", "src": "img/elina_nude_E-N4.jpg", "res": "756×1344"}], "coffee": [{"code": "E-C1", "name": "카페 의자에 다리 옆으로 빼고 홍차 들기", "ko": "작은 카페 나무 의자에 다리를 비스듬히 옆으로 빼고 앉아 홍차를 드는 포즈 (무릎·허벅지 광택) · 파일럿 비겹침: p5(침대 끝자락)·p3(벤치 신발)와 달리 카페 의자·다리 옆으로 빼기·홍차", "src": "img/elina_coffee_E-C1.jpg", "res": "756×1344"}, {"code": "E-C2", "name": "[교체] 다락방 둥근 스툴에 다리 꼬고 턱 괴기", "ko": "[교체] 햇살 드는 다락방 높은 창가 둥근 스툴에 다리 꼬고 턱을 괸 장난스런 컷 · 파일럿 비겹침: p2(창가 기대기)·p5(침대)와 달리 다락방·높은 창가·둥근 스툴·다리 꼬고 턱 괴기", "src": "img/elina_coffee_E-C2.jpg", "res": "756×1344"}, {"code": "E-C3", "name": "낡은 오크통 옆 기대 한 발 교차", "ko": "낡은 오크통 옆에 기대어 한 발을 다른 발목 앞에 교차해 선 화보 구도 (차분한 허리선) · 파일럿 비겹침: p2(창틀 기대기)와 달리 오크통·정면 3/4·발목 교차", "src": "img/elina_coffee_E-C3.jpg", "res": "756×1344"}, {"code": "E-C4", "name": "[교체] 여관 뒤뜰 낮은 담장 위 손 짚고 뒤돌아보기", "ko": "[교체] 여관 뒤뜰 낮은 담장 위 한 손 짚고 살며시 뒤돌아보는 산책 스냅 · 파일럿 비겹침: p3(계단에 앉아 신발 묶기)와 달리 뒤뜰·낮은 담장·손 짚고 뒤돌아보기 스냅", "src": "img/elina_coffee_E-C4.jpg", "res": "756×1344"}], "black": [{"code": "E-B1", "name": "어두운 나무 기둥 등지고 한 손 허리", "ko": "어두운 나무 기둥을 등지고 한 손은 허리에, 시선은 아래로 살짝 내린 무드 샷 (반전 시크) · 파일럿 비겹침: 12종의 밝고 순한 톤과 반전 — 어두운 홀 기둥 등지기·허리 손·시선 내림", "src": "img/elina_black_E-B1.jpg", "res": "756×1344"}, {"code": "E-B2", "name": "벨벳 의자에 깊게 기대 하이앵글", "ko": "벨벳 느낌의 짙은 의자에 깊게 기대어 다리를 앞으로 길게 뻗은 하이앵글 컷 (각선미 집중) · 파일럿 비겹침: p5(눈높이 침대)와 달리 하이앵글·짙은 벨벳 의자 깊게 기대기·발목 교차 뻗기", "src": "img/elina_black_E-B2.jpg", "res": "756×1344"}, {"code": "E-B3", "name": "빗방울 맺힌 저녁 창가 팔짱 어깨 너머", "ko": "빗방울 맺힌 저녁 창가, 팔짱을 가볍게 낀 채 어깨 너머로 돌아보는 3/4 (깊이감 있는 뒤옆선) · 파일럿 비겹침: p2(창틀에 기대 옆시선)와 달리 창에 기대지 않고 팔짱·어깨 너머 아이컨택", "src": "img/elina_black_E-B3.jpg", "res": "756×1344"}, {"code": "E-B4", "name": "나무 계단 내려오다 멈춘 로우앵글", "ko": "여관 나무 계단 난간을 한 손으로 짚고 내려오다 멈춘 로우앵글 전신 (실루엣 확장) · 파일럿 비겹침: p3(돌계단에 앉아 신발 묶기)와 달리 서서 내려오기·난간 짚기·로우앵글", "src": "img/elina_black_E-B4.jpg", "res": "756×1344"}]}, "yuria": {"nude": [{"code": "Y-N1", "name": "성벽 난간에 팔꿈치 걸고 먼 곳 보기", "ko": "성벽 난간에 팔꿈치를 걸고 먼 곳을 바라보는 옆태 전신 (긴 다리·허리 8.3등신 강조) · 파일럿 비겹침: p2(창틀 기대 옆시선)와 달리 야외 성벽 난간·팔꿈치 걸기·먼 곳 응시", "src": "img/yuria_nude_Y-N1.jpg", "res": "756×1344"}, {"code": "Y-N2", "name": "석조 회랑 바닥에 무릎 세우고 반앉아 장비 정돈", "ko": "햇빛 비치는 석조 회랑 바닥, 한쪽 무릎을 세우고 반앉아 장비를 정돈하는 컷 (역동적 비율) · 파일럿 비겹침: p5(침대에 기대앉기)와 달리 석조 회랑 바닥·무릎 세우기·장비 정돈", "src": "img/yuria_nude_Y-N2.jpg", "res": "756×1344"}, {"code": "Y-N3", "name": "정오 창가 앞 포니테일 묶어 올리기 버스트", "ko": "정오 창가 앞 포니테일을 높이 묶어 올리며 목선을 드러내는 버스트 훅 (시선 강탈 구도) · 파일럿 비겹침: 12종 모두 풀바디/뒷모습 — 유일한 정면 버스트 훅", "src": "img/yuria_nude_Y-N3.jpg", "res": "756×1344"}, {"code": "Y-N4", "name": "넓은 중정 보폭 크게 걷기 로우앵글", "ko": "넓은 중정 돌바닥 위, 보폭을 크게 걷는 정면~3/4 로우앵글 스트릿 샷 (워킹 화보 느낌) · 파일럿 비겹침: 12종 전부 정지 포즈 — 유일한 보행 스트릿 컷", "src": "img/yuria_nude_Y-N4.jpg", "res": "756×1344"}], "coffee": [{"code": "Y-C1", "name": "노을 테라스 테이블 손 짚고 내려다보기", "ko": "노을빛 테라스 테이블에 한쪽 손을 짚고 비스듬히 서서 내려다보는 컷 (쿨한 상하 비율) · 파일럿 비겹침: p2(창가 기대 옆시선)와 달리 야외 노을 테라스·테이블 짚기·내려다보기", "src": "img/yuria_coffee_Y-C1.jpg", "res": "756×1344"}, {"code": "Y-C2", "name": "두꺼운 융단 위 한 다리 접고 한 다리 뻗어 기대앉기", "ko": "두꺼운 융단 위 한쪽 다리는 접고 한쪽 다리는 뻗어 기대앉은 성숙한 구도 (매끈한 톤 대비) · 파일럿 비겹침: p5(침대 끝자락)와 달리 바닥 융단·한 다리 접고 기대앉기", "src": "img/yuria_coffee_Y-C2.jpg", "res": "756×1344"}, {"code": "Y-C3", "name": "서고 아치 창 앞 뒷모습 어깨 너머 응시", "ko": "서고의 높은 아치 창 앞에서 뒷모습→어깨 너머로 강렬히 응시하는 샷 (카리스마 뒤태) · 파일럿 비겹침: p6(책장 앞 까치발 책 꺼내기 뒷 3/4)와 달리 서서 손 뒤로 모으고 아치 창 앞에서 강렬한 뒤돌아 응시", "src": "img/yuria_coffee_Y-C3.jpg", "res": "756×1344"}, {"code": "Y-C4", "name": "낮은 돌 벤치 두 손 무릎 위·발끝 살짝 띄우기", "ko": "낮은 돌 벤치에 걸터앉아 두 손을 무릎 위에 모으고 발끝을 살짝 띄운 각도 (정돈된 발목 라인) · 파일럿 비겹침: p3(한 발 올려 신발 고치기)와 달리 두 발 바닥 나란히·발끝 살짝 띄우기", "src": "img/yuria_coffee_Y-C4.jpg", "res": "756×1344"}], "black": [{"code": "Y-B1", "name": "촛불 홀 석조 기둥에 한 발바닥 대고 기대기", "ko": "촛불 켜진 홀의 석조 기둥에 한쪽 발바닥을 가볍게 대고 기댄 쿨 화보 풀샷 (압도적 아우라) · 파일럿 비겹침: p2(창가)·p3(벤치)와 달리 촛불 홀·석조 기둥·발바닥 대기", "src": "img/yuria_black_Y-B1.jpg", "res": "756×1344"}, {"code": "Y-B2", "name": "높은 바 스툴 한 다리 길게 내린 로우앵글", "ko": "높은 바 스툴에 걸터앉아 한 다리를 바닥으로 길게 내린 로우앵글 샷 (극대화된 다리 길이) · 파일럿 비겹침: p5(침대 끝자락)와 달리 높은 바 스툴·한 다리 길게 내리기·로우앵글", "src": "img/yuria_black_Y-B2.jpg", "res": "756×1344"}, {"code": "Y-B3", "name": "어두운 복도 벨트 만지며 걸어오기 버스트", "ko": "어두운 복도에서 벨트를 만지며 걸어오는 도도한 3/4 버스트 (눈빛+실루엣) · 파일럿 비겹침: 12종 모두 정지 — 유일한 걸어오는 버스트", "src": "img/yuria_black_Y-B3.jpg", "res": "756×1344"}, {"code": "Y-B4", "name": "[교체] 별빛 성문 밖 광장 한 발 앞으로·자락 스치는 로우앵글", "ko": "[교체] 별빛 내리는 성문 밖 광장 난간 아래 한 발을 앞으로 내밀고 킬트 자락이 밤바람에 스치는 시네마틱 로우앵글 전신 (기본복에 망토가 없어 '스커트 자락'으로 치환) · 파일럿 비겹침: 12종 어느 것도 아닌 야간 성문 광장·로우앵글", "src": "img/yuria_black_Y-B4.jpg", "res": "756×1344"}]}}};
+let curChar = "seria", curShade = "nude";
+const el = id => document.getElementById(id);
+function render() {
+  const c = DATA.chars.find(x => x.k === curChar);
+  const s = DATA.shades.find(x => x.k === curShade);
+  el("charTabs").innerHTML = DATA.chars.map(x => `<button class="tab ${x.k===curChar?'active':''}" data-c="${x.k}">${x.name}</button>`).join("");
+  el("shadeTabs").innerHTML = DATA.shades.map(x => `<button class="subtab ${x.k===curShade?'active':''}" data-s="${x.k}">${x.name}</button>`).join("");
+  el("mSpec").textContent = `${c.name} · ${c.spec} · ${s.name}`;
+  el("mDesc").textContent = `${s.desc} — 파일럿 12종(p2 창가·p3 벤치/계단 신발·p5 침대 끝자락·p6 책장 까치발)과 구도가 겹치지 않는 4종`;
+  el("grid").innerHTML = DATA.images[curChar][curShade].map(x =>
+    `<div class="card" data-src="${x.src}" data-cap="${c.name} · ${s.name} · ${x.code} ${x.name}">
+       <img loading="lazy" src="${x.src}" alt="${c.name} ${s.name} ${x.code}" />
+       <div class="cap"><b>${x.code} · ${x.name}</b><span>${x.res}</span></div>
+     </div>`).join("");
+  document.querySelectorAll("#charTabs .tab").forEach(b => b.onclick = () => { curChar = b.dataset.c; render(); });
+  document.querySelectorAll("#shadeTabs .subtab").forEach(b => b.onclick = () => { curShade = b.dataset.s; render(); });
+  document.querySelectorAll(".card").forEach(d => d.onclick = () => {
+    el("lbimg").src = d.dataset.src; el("lblbl").textContent = d.dataset.cap; el("lb").classList.add("on");
+  });
+}
+el("lb").onclick = () => el("lb").classList.remove("on");
+document.addEventListener("keydown", e => { if (e.key === "Escape") el("lb").classList.remove("on"); });
+render();
+</script>
+</body>
+</html>
