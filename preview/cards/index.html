@@ -195,7 +195,7 @@ function loadEp(ep) {
   curEp = ep;
   curIdx = 0;
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.ep === ep));
-  track.innerHTML = [1,2,3,4,5].map(n => `<div class="slide"><img src="./${ep}/${n}.jpg?v=20261228-v7" alt="${ep} 카드 ${n}/5" loading="eager" /></div>`).join('');
+  track.innerHTML = [1,2,3,4,5].map(n => `<div class="slide"><img src="./${ep}/${n}.jpg?v=20261228-v8" alt="${ep} 카드 ${n}/5" loading="eager" /></div>`).join('');
   dots.innerHTML = [1,2,3,4,5].map(() => `<span class="dot"></span>`).join('');
   track.scrollLeft = 0;
   updateUI();
