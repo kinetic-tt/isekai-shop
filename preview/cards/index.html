@@ -157,7 +157,7 @@ const DATA = {
     tiktokReply: '풀영상은 유튜브 이세계쓸모상점 검색! 차원 상점 도감 ITEM-0006 확인 (쿠팡 파트너스 활동 고지 포함)'
   },
   EP008: {
-    note: 'v1 (REQ-20261228-48) — 1번 표지 = 세리아 OUT-001 P4 검 액션(도감 seria_out001_p4 · EP008 경갑 의상 · P4 각도) + 훅 카피 / 2~5번 시간순 = C03(셋이다, 내 곁에 있어라) → C05(먼저, 시선부터 끌고) → C09(먼저 시선, 그다음 소리) → C10(그럼 내 것도 찾아오거라 + 도감 유도) · EP008 V5.2 VEO 확정 컷',
+    note: 'v2 (REQ-20261228-54) — 폐기: seria_out001_p4_action_v5.png(인체공학적 오류 삭제·격리) / 1번 표지 교체 = EP008 V5 확정 본편 C01(늑대 3마리 대치·세리아·현우·모찌·호박이) + 훅 카피 / 2~5번 시간순 = C03 → C05 → C09 → C10',
     threadsBody: '늑대 3마리가 길을 막았는데 꺼낸 게 스퀴시와 비명 닭…? 🐺 (넘겨 보세요 →)',
     threadsReply: '풀영상은 프로필 링크의 유튜브 @이세계쓸모상점, 도감에서 ITEM-0001·ITEM-0005를 확인해 보세요!\n※ 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
     tiktokCap: '늑대 3마리를 스퀴시와 비명 닭으로 쫓아낸 방법 🐓💨 #이세계쓸모상점 #판타지 #웹툰 #AI쇼츠 #비명지르는고무닭',
@@ -195,7 +195,7 @@ function loadEp(ep) {
   curEp = ep;
   curIdx = 0;
   document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.ep === ep));
-  track.innerHTML = [1,2,3,4,5].map(n => `<div class="slide"><img src="./${ep}/${n}.jpg?v=20261228-v6" alt="${ep} 카드 ${n}/5" loading="eager" /></div>`).join('');
+  track.innerHTML = [1,2,3,4,5].map(n => `<div class="slide"><img src="./${ep}/${n}.jpg?v=20261228-v7" alt="${ep} 카드 ${n}/5" loading="eager" /></div>`).join('');
   dots.innerHTML = [1,2,3,4,5].map(() => `<span class="dot"></span>`).join('');
   track.scrollLeft = 0;
   updateUI();
