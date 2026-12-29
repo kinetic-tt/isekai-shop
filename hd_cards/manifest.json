@@ -1,0 +1,809 @@
+{
+  "schema": "isekai-hd-cards/v1",
+  "req": "REQ-20261229-66",
+  "base_url": "https://kinetic-tt.github.io/isekai-shop/hd_cards",
+  "generated_at": "2026-12-29T15:58:00+09:00",
+  "note": "무자막 고화질 원본 100장. 경로 = hd_cards/<raw_source_path 그대로>. worker.js buildAssetUrl 이 `${ASSET_BASE_URL}/${percent-encoded raw_source_path}` 로 URL 을 만들므로 이 구조와 1:1 일치한다.",
+  "cards": [
+    {
+      "ep": "EP002",
+      "card": 1,
+      "raw_source_path": "projects/이세계-쓸모상점/02_CHARACTER_BIBLE/c002_seria/poses/seria_out003_p4_window_v5.png",
+      "bytes": 2470283,
+      "md5": "6de43076e68ae40907bf894ba5fddf73",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/02_CHARACTER_BIBLE/c002_seria/poses/seria_out003_p4_window_v5.png"
+    },
+    {
+      "ep": "EP002",
+      "card": 2,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP002_V431_C02_IMAGE_v001.png",
+      "bytes": 2215410,
+      "md5": "48495b5a971a7c354832ef29d7d38c31",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP002_V431_C02_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP002",
+      "card": 3,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP002_V431_C05_IMAGE_v001.png",
+      "bytes": 2099588,
+      "md5": "b0fb3814c00fc15a4a00046d28ecb1ce",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP002_V431_C05_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP002",
+      "card": 4,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP002_V431_C07_IMAGE_v001.png",
+      "bytes": 2185428,
+      "md5": "bde55cfe5122b8c3ff367334124d36d5",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP002_V431_C07_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP002",
+      "card": 5,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP002_V431_C10_IMAGE_v001.png",
+      "bytes": 2292620,
+      "md5": "7d6da519e53305cbef97db728d5390c5",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP002_V431_C10_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP003",
+      "card": 1,
+      "raw_source_path": "projects/이세계-쓸모상점/02_CHARACTER_BIBLE/out004_ep013/poses/elina_out004_p4_bust_v5.png",
+      "bytes": 2446241,
+      "md5": "d1741a0113798f303b5b6950d906f677",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/02_CHARACTER_BIBLE/out004_ep013/poses/elina_out004_p4_bust_v5.png"
+    },
+    {
+      "ep": "EP003",
+      "card": 2,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP003_V5_6_C02_IMAGE_v002_NOCHICKEN.png",
+      "bytes": 2673314,
+      "md5": "0ffad0af2f58a2a2dbe8575eded21cf2",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP003_V5_6_C02_IMAGE_v002_NOCHICKEN.png"
+    },
+    {
+      "ep": "EP003",
+      "card": 3,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP003_V5_C06_IMAGE_v001.png",
+      "bytes": 2300350,
+      "md5": "87659cd9b9100c0d8b76128bbee3003c",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP003_V5_C06_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP003",
+      "card": 4,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP003_V5_C08_IMAGE_v001.png",
+      "bytes": 2463316,
+      "md5": "eec7f5de93a147a05b823d3f7661474d",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP003_V5_C08_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP003",
+      "card": 5,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP003_V5_C11_IMAGE_v001.png",
+      "bytes": 2602790,
+      "md5": "2bcc3213a119ffa9d9173de0d324bd7a",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP003_V5_C11_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP004",
+      "card": 1,
+      "raw_source_path": "projects/이세계-쓸모상점/02_CHARACTER_BIBLE/out004_ep013/poses/yuria_out004_p4_bust_v5.png",
+      "bytes": 2576371,
+      "md5": "028b5261e18a184660f715ac4baf4349",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/02_CHARACTER_BIBLE/out004_ep013/poses/yuria_out004_p4_bust_v5.png"
+    },
+    {
+      "ep": "EP004",
+      "card": 2,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP004_V5_C02_IMAGE_v001.png",
+      "bytes": 2527693,
+      "md5": "0f52e09e4f355de7652f7aa09bf1ada1",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP004_V5_C02_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP004",
+      "card": 3,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP004_V5_C04_IMAGE_v001.png",
+      "bytes": 2418573,
+      "md5": "5de2bc0d43b1d207eaf79df35fb40ee3",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP004_V5_C04_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP004",
+      "card": 4,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP004_V5_C08_IMAGE_v001.png",
+      "bytes": 2314808,
+      "md5": "c291cb6cda24eb2f7a738c622dd896fa",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP004_V5_C08_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP004",
+      "card": 5,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP004_V5_C10_IMAGE_v001.png",
+      "bytes": 2461028,
+      "md5": "2e496c2f4916816e96960ff0dab32eee",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP004_V5_C10_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP005",
+      "card": 1,
+      "raw_source_path": "projects/이세계-쓸모상점/02_CHARACTER_BIBLE/c002_seria/poses/seria_out005_p4_bust_v5.png",
+      "bytes": 2150798,
+      "md5": "f86667f65cd476eeeddbf72744211ca5",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/02_CHARACTER_BIBLE/c002_seria/poses/seria_out005_p4_bust_v5.png"
+    },
+    {
+      "ep": "EP005",
+      "card": 2,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP005_V5_C01_IMAGE_v001.png",
+      "bytes": 2555925,
+      "md5": "f88e607ad20fe5c28e28b6c2ffc31d39",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP005_V5_C01_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP005",
+      "card": 3,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP005_V5_4_C04_IMAGE_v001.png",
+      "bytes": 2248343,
+      "md5": "467961b2f0aef7427354e815f4a74026",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP005_V5_4_C04_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP005",
+      "card": 4,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP005_V5_5_C09_IMAGE_v001.png",
+      "bytes": 2190632,
+      "md5": "afa5f00597fa85985fc84e9a1d5f29ef",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP005_V5_5_C09_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP005",
+      "card": 5,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP005_V5_4_C10_IMAGE_v001.png",
+      "bytes": 2455779,
+      "md5": "2bbd8afecbe43ab65a3c12c25b3bbe6a",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP005_V5_4_C10_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP006",
+      "card": 1,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP006_V5_C08_IMAGE_v001.png",
+      "bytes": 1787662,
+      "md5": "0887794d240bd1a950544cb482211a0c",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP006_V5_C08_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP006",
+      "card": 2,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP006_V5_4_C02_IMAGE_v001.png",
+      "bytes": 2214516,
+      "md5": "b914dca2de1d503a5d978ccac761f4c7",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP006_V5_4_C02_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP006",
+      "card": 3,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP006_V5_8_C04_IMAGE_v001.png",
+      "bytes": 2193129,
+      "md5": "bdf9d9fb06b87812867cdaf0b385893b",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP006_V5_8_C04_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP006",
+      "card": 4,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP006_V5_9_C09_IMAGE_v001.png",
+      "bytes": 2116232,
+      "md5": "e8462d9267728253871ce4b0b6df2695",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP006_V5_9_C09_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP006",
+      "card": 5,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP006_V5_4_C10_IMAGE_v001.png",
+      "bytes": 2052484,
+      "md5": "41991778df5109b7ead8413622dcce60",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP006_V5_4_C10_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP007",
+      "card": 1,
+      "raw_source_path": "projects/이세계-쓸모상점/02_CHARACTER_BIBLE/c009_elina/poses/elina_p3_surprised_coin_v5.png",
+      "bytes": 2125184,
+      "md5": "9729abba8a3f10b89600e0274a16d181",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/02_CHARACTER_BIBLE/c009_elina/poses/elina_p3_surprised_coin_v5.png"
+    },
+    {
+      "ep": "EP007",
+      "card": 2,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP007_V5_C02_IMAGE_v001.png",
+      "bytes": 2702164,
+      "md5": "5c2d07d799f24093c4e9529f745e65a7",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP007_V5_C02_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP007",
+      "card": 3,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP007_V5_C04_IMAGE_v001.png",
+      "bytes": 2625299,
+      "md5": "9c928fa3238cfe9c504ad0123daf128b",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP007_V5_C04_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP007",
+      "card": 4,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP007_V5_C06_IMAGE_v001.png",
+      "bytes": 2511436,
+      "md5": "7590e0bee0656e94c1a52afa40cadd8e",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP007_V5_C06_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP007",
+      "card": 5,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP007_V5_3_C10_IMAGE_v001.png",
+      "bytes": 2915681,
+      "md5": "4693f49f10a7190e73ed29d61949e2c2",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP007_V5_3_C10_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP008",
+      "card": 1,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP008_V5_C01_IMAGE_v001.png",
+      "bytes": 2812468,
+      "md5": "e59d74097cf21caf7413f4c57bd074f0",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP008_V5_C01_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP008",
+      "card": 2,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP008_V5_C03_IMAGE_v001.png",
+      "bytes": 2807984,
+      "md5": "4dbc1d82cd1c485cb287ad5ba24d3bbf",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP008_V5_C03_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP008",
+      "card": 3,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP008_V5_C05_IMAGE_v001.png",
+      "bytes": 2845681,
+      "md5": "03093c35d661203429474ce8cc96c43f",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP008_V5_C05_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP008",
+      "card": 4,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP008_V5_C09_IMAGE_v001.png",
+      "bytes": 2412463,
+      "md5": "6cf51b25e6a7a5da1342e67e77d8febf",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP008_V5_C09_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP008",
+      "card": 5,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP008_V5_C10_IMAGE_v001.png",
+      "bytes": 2332533,
+      "md5": "4065f03180f1d58efe931d5bed8f39e9",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP008_V5_C10_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP009",
+      "card": 1,
+      "raw_source_path": "projects/이세계-쓸모상점/02_CHARACTER_BIBLE/c009_elina/poses/elina_p4_thinking_chin_v5.png",
+      "bytes": 2026515,
+      "md5": "b2206e1bb317f1e389749ec163ad86eb",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/02_CHARACTER_BIBLE/c009_elina/poses/elina_p4_thinking_chin_v5.png"
+    },
+    {
+      "ep": "EP009",
+      "card": 2,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP009_V5_C02_IMAGE_v001.png",
+      "bytes": 2739549,
+      "md5": "a20a18dc1485db2c4ca36bdbb875768b",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP009_V5_C02_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP009",
+      "card": 3,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP009_V5_C04_IMAGE_v001.png",
+      "bytes": 2289719,
+      "md5": "385f8e4f317a8a1857b800b719f77a52",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP009_V5_C04_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP009",
+      "card": 4,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP009_V5_C11_IMAGE_v001.png",
+      "bytes": 2564154,
+      "md5": "5ad76494faa441f447f3bff5f8ca5dcc",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP009_V5_C11_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP009",
+      "card": 5,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP009_V5_C13_IMAGE_v001.png",
+      "bytes": 1797632,
+      "md5": "a3e7f1019c9315109a0cb37f58dd37f2",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP009_V5_C13_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP010",
+      "card": 1,
+      "raw_source_path": "projects/이세계-쓸모상점/02_CHARACTER_BIBLE/c010_yuria/poses/yuria_out001_pose_seated_rest.png",
+      "bytes": 1870090,
+      "md5": "80b0950ee17b4f11f20cb78867b0f2fc",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/02_CHARACTER_BIBLE/c010_yuria/poses/yuria_out001_pose_seated_rest.png"
+    },
+    {
+      "ep": "EP010",
+      "card": 2,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP010_V5_C02_IMAGE_v001.png",
+      "bytes": 2988318,
+      "md5": "a62cc9768de1c2c92703f7898ac82768",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP010_V5_C02_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP010",
+      "card": 3,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP010_V5_C04_IMAGE_v001.png",
+      "bytes": 2691505,
+      "md5": "9b94bef4eeaa1cfc04b7af0222fb31e6",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP010_V5_C04_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP010",
+      "card": 4,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP010_V5_C10_IMAGE_v001.png",
+      "bytes": 2432967,
+      "md5": "e6c814c1c0ca8b67369bbbd71aae96c2",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP010_V5_C10_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP010",
+      "card": 5,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP010_V5_C13_IMAGE_v001.png",
+      "bytes": 2378379,
+      "md5": "2abe15c6a14386c020add671997b65e5",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP010_V5_C13_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP011",
+      "card": 1,
+      "raw_source_path": "projects/이세계-쓸모상점/02_CHARACTER_BIBLE/stocking_pose_expansion_v1/pilot_12/elina/elina_p2_window.png",
+      "bytes": 1520220,
+      "md5": "f857f4ef1fe855828292c0a89312c8d2",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/02_CHARACTER_BIBLE/stocking_pose_expansion_v1/pilot_12/elina/elina_p2_window.png"
+    },
+    {
+      "ep": "EP011",
+      "card": 2,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP011_V5_C02_IMAGE_v001.png",
+      "bytes": 2807304,
+      "md5": "a1e78e4e288fb412197a45f3b525de87",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP011_V5_C02_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP011",
+      "card": 3,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP011_V5_C04_IMAGE_v001.png",
+      "bytes": 2491559,
+      "md5": "62421b9a1661b2d228e57b96ad9a0ef8",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP011_V5_C04_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP011",
+      "card": 4,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP011_V5_C08_IMAGE_v001.png",
+      "bytes": 2460207,
+      "md5": "fe8d52d7a090b53bc53b2e73ee581e73",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP011_V5_C08_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP011",
+      "card": 5,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP011_V5_C10_IMAGE_v001.png",
+      "bytes": 2371833,
+      "md5": "d612513374b199936d084e5e15fbc564",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP011_V5_C10_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP012",
+      "card": 1,
+      "raw_source_path": "projects/이세계-쓸모상점/02_CHARACTER_BIBLE/stocking_hook_36_v2_outfits/seria/out003_market_coffee10d/S-003-4.png",
+      "bytes": 1788546,
+      "md5": "6f24c0eda336d71760c43467c15c79e8",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/02_CHARACTER_BIBLE/stocking_hook_36_v2_outfits/seria/out003_market_coffee10d/S-003-4.png"
+    },
+    {
+      "ep": "EP012",
+      "card": 2,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP012_V5_C02_IMAGE_v001.png",
+      "bytes": 2833556,
+      "md5": "6d1f6457eead4db382d2f556eb822cad",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP012_V5_C02_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP012",
+      "card": 3,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP012_V5_C07_IMAGE_v001.png",
+      "bytes": 2566816,
+      "md5": "3953f62488168b00e777f4a0da9709c1",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP012_V5_C07_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP012",
+      "card": 4,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP012_V5_C09_IMAGE_v001.png",
+      "bytes": 2595642,
+      "md5": "8617f35994a72f03633167c88f4fd188",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP012_V5_C09_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP012",
+      "card": 5,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP012_V5_2_C10_IMAGE_v001.png",
+      "bytes": 2603902,
+      "md5": "9423538d35964f6bae121dbb976e24d7",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP012_V5_2_C10_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP013",
+      "card": 1,
+      "raw_source_path": "projects/이세계-쓸모상점/02_CHARACTER_BIBLE/stocking_hook_36_v2_outfits/yuria/out004_banquet_nude5d/Y-004-4.png",
+      "bytes": 1700307,
+      "md5": "e4e0df34a93386a0974e495b3888712a",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/02_CHARACTER_BIBLE/stocking_hook_36_v2_outfits/yuria/out004_banquet_nude5d/Y-004-4.png"
+    },
+    {
+      "ep": "EP013",
+      "card": 2,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP013_V5_C02_IMAGE_v001.png",
+      "bytes": 2540737,
+      "md5": "991039d8fa2455e4cafd7b9a6d9cbdb4",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP013_V5_C02_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP013",
+      "card": 3,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP013_V5_2_C04_IMAGE_v001.png",
+      "bytes": 2165909,
+      "md5": "8752895db76b6f0a68ecc022f164425d",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP013_V5_2_C04_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP013",
+      "card": 4,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP013_V5_1_C08_IMAGE_v001.png",
+      "bytes": 2197250,
+      "md5": "a8a21e34641edb36e223a0fd67e80495",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP013_V5_1_C08_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP013",
+      "card": 5,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP013_V5_3_C10_IMAGE_v001.png",
+      "bytes": 2318419,
+      "md5": "0d995f5c374c8d58bd63795480f886c3",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP013_V5_3_C10_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP014",
+      "card": 1,
+      "raw_source_path": "projects/이세계-쓸모상점/02_CHARACTER_BIBLE/stocking_hook_36_v2_outfits/seria/out003_market_coffee10d/S-003-3.png",
+      "bytes": 1790582,
+      "md5": "0fde7a0f30d934384ab94933e1b7ae05",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/02_CHARACTER_BIBLE/stocking_hook_36_v2_outfits/seria/out003_market_coffee10d/S-003-3.png"
+    },
+    {
+      "ep": "EP014",
+      "card": 2,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP014_V5_C02_IMAGE_v001.png",
+      "bytes": 2548144,
+      "md5": "75249c0d36b6904e296153b00e067909",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP014_V5_C02_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP014",
+      "card": 3,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP014_V6_0_C06_IMAGE_v001.png",
+      "bytes": 2694865,
+      "md5": "10c6db4568eb52b4c0922e090117bc6b",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP014_V6_0_C06_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP014",
+      "card": 4,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP014_V5_C09_IMAGE_v001.png",
+      "bytes": 2310938,
+      "md5": "42db0d3e93b4790b21a8a14d9f56f1b6",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP014_V5_C09_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP014",
+      "card": 5,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP014_V5_C10_IMAGE_v001.png",
+      "bytes": 2599596,
+      "md5": "a1610234fd10663d2326a4c917cb4a0d",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP014_V5_C10_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP015",
+      "card": 1,
+      "raw_source_path": "projects/이세계-쓸모상점/02_CHARACTER_BIBLE/stocking_hook_36_v2_outfits/elina/out002_market_coffee10d/E-002-4.png",
+      "bytes": 1571513,
+      "md5": "4600d91e057fcd83897144302a8f0e52",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/02_CHARACTER_BIBLE/stocking_hook_36_v2_outfits/elina/out002_market_coffee10d/E-002-4.png"
+    },
+    {
+      "ep": "EP015",
+      "card": 2,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP015_V5_C02_IMAGE_v001.png",
+      "bytes": 2912451,
+      "md5": "e47343a8a58e0599ef5473d3ab49aa71",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP015_V5_C02_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP015",
+      "card": 3,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP015_V5_C04_IMAGE_v001.png",
+      "bytes": 2502319,
+      "md5": "c40d43f618f0390b399869b8e60feb59",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP015_V5_C04_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP015",
+      "card": 4,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP015_V5_C07_IMAGE_v001.png",
+      "bytes": 2763204,
+      "md5": "75c79a2dda22b04d4a93c0a2bb5553ee",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP015_V5_C07_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP015",
+      "card": 5,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP015_V5_C10_IMAGE_v001.png",
+      "bytes": 2530417,
+      "md5": "31e2093eab79555b22a4a6f38c4d561a",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP015_V5_C10_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP016",
+      "card": 1,
+      "raw_source_path": "projects/이세계-쓸모상점/02_CHARACTER_BIBLE/stocking_hook_36_v2_outfits/seria/out005_banquet_nude5d/S-005-3.png",
+      "bytes": 1666461,
+      "md5": "cd366f698544ce96108a9b6286b6481e",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/02_CHARACTER_BIBLE/stocking_hook_36_v2_outfits/seria/out005_banquet_nude5d/S-005-3.png"
+    },
+    {
+      "ep": "EP016",
+      "card": 2,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP016_V5_C02_IMAGE_v001.png",
+      "bytes": 2493148,
+      "md5": "71e004810c2bbc111b06724cbc902e82",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP016_V5_C02_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP016",
+      "card": 3,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP016_V5_3_C05_IMAGE_v001.png",
+      "bytes": 2874953,
+      "md5": "b8c68a6ff87d152bc826d15186619b7e",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP016_V5_3_C05_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP016",
+      "card": 4,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP016_V5_C08_IMAGE_v001.png",
+      "bytes": 2681696,
+      "md5": "928739a5a8a58cfedd280fe841b5fe46",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP016_V5_C08_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP016",
+      "card": 5,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP016_V5_C10_IMAGE_v001.png",
+      "bytes": 2868865,
+      "md5": "54a16cb63702fbeec2865d207f8b533c",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP016_V5_C10_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP017",
+      "card": 1,
+      "raw_source_path": "projects/이세계-쓸모상점/02_CHARACTER_BIBLE/stocking_pose_expansion_v1/pilot_12/seria/seria_p2_window.png",
+      "bytes": 1422790,
+      "md5": "d0d972d11a5667a1d9ebe962fae3b6d5",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/02_CHARACTER_BIBLE/stocking_pose_expansion_v1/pilot_12/seria/seria_p2_window.png"
+    },
+    {
+      "ep": "EP017",
+      "card": 2,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP017_V5_C02_IMAGE_v001.png",
+      "bytes": 2055498,
+      "md5": "00a3da37f6fa714474ef2fbb3890dcf7",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP017_V5_C02_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP017",
+      "card": 3,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP017_V5_C05_IMAGE_v001.png",
+      "bytes": 2146179,
+      "md5": "983c2ecd97c6d90a4d92529047e7b8e8",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP017_V5_C05_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP017",
+      "card": 4,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP017_V5_C09_IMAGE_v001.png",
+      "bytes": 2160283,
+      "md5": "6b89d1186869e28f8419a89778b570e5",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP017_V5_C09_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP017",
+      "card": 5,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP017_V5_C10_IMAGE_v001.png",
+      "bytes": 2125752,
+      "md5": "482c125810aedf249274924bb0a2edcb",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP017_V5_C10_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP018",
+      "card": 1,
+      "raw_source_path": "projects/이세계-쓸모상점/02_CHARACTER_BIBLE/stocking_hook_36_v2_outfits/seria/out006_winter_black5d/S-006-4.png",
+      "bytes": 1635747,
+      "md5": "7c30a9217a94d27a02ceb5e0036ddaed",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/02_CHARACTER_BIBLE/stocking_hook_36_v2_outfits/seria/out006_winter_black5d/S-006-4.png"
+    },
+    {
+      "ep": "EP018",
+      "card": 2,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP018_V5_C02_IMAGE_v001.png",
+      "bytes": 2018151,
+      "md5": "762b74e081d407514ffd6fc8b7456ab1",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP018_V5_C02_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP018",
+      "card": 3,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP018_V5_C05_IMAGE_v001.png",
+      "bytes": 1841471,
+      "md5": "04443ba07efd8c7eb457143e0d780a53",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP018_V5_C05_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP018",
+      "card": 4,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP018_V5_C07_IMAGE_v001.png",
+      "bytes": 2182227,
+      "md5": "72db4270de3d61337e6ec27d75bd76e5",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP018_V5_C07_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP018",
+      "card": 5,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP018_V5_C10_IMAGE_v001.png",
+      "bytes": 1636524,
+      "md5": "79f05356951292df791454231d30d310",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP018_V5_C10_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP019",
+      "card": 1,
+      "raw_source_path": "projects/이세계-쓸모상점/02_CHARACTER_BIBLE/stocking_pose_expansion_v1/pilot_12/yuria/yuria_p2_window.png",
+      "bytes": 1474901,
+      "md5": "07ac8e634f2b9db2d19caf589ea1e3ea",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/02_CHARACTER_BIBLE/stocking_pose_expansion_v1/pilot_12/yuria/yuria_p2_window.png"
+    },
+    {
+      "ep": "EP019",
+      "card": 2,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP019_V5_C02_IMAGE_v001.png",
+      "bytes": 2507187,
+      "md5": "c8d00b654a064680953867a8f095e36f",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP019_V5_C02_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP019",
+      "card": 3,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP019_V5_C05_IMAGE_v001.png",
+      "bytes": 2436655,
+      "md5": "3a814cbd3e8b4f59fa843b1ce2ceb67f",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP019_V5_C05_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP019",
+      "card": 4,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP019_V5_C07_IMAGE_v001.png",
+      "bytes": 2989007,
+      "md5": "088524be2c58a0bb00333874a23ab84c",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP019_V5_C07_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP019",
+      "card": 5,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP019_V5_C10_IMAGE_v001.png",
+      "bytes": 2894673,
+      "md5": "58711dea27166f064c493bb67ac16071",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP019_V5_C10_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP020",
+      "card": 1,
+      "raw_source_path": "projects/이세계-쓸모상점/02_CHARACTER_BIBLE/stocking_pose_expansion_v1/pilot_12/seria/seria_p5_bed_rug.png",
+      "bytes": 1504487,
+      "md5": "97ca8f0f02af104852a5d5657e03081d",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/02_CHARACTER_BIBLE/stocking_pose_expansion_v1/pilot_12/seria/seria_p5_bed_rug.png"
+    },
+    {
+      "ep": "EP020",
+      "card": 2,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP020_V5_C02_IMAGE_v001.png",
+      "bytes": 2067882,
+      "md5": "62095c27a06506f6e832ba230960dc34",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP020_V5_C02_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP020",
+      "card": 3,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP020_V5_C05_IMAGE_v001.png",
+      "bytes": 2083023,
+      "md5": "835fe03fa2f20bada1f5e4989e33f550",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP020_V5_C05_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP020",
+      "card": 4,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP020_V5_C08_IMAGE_v001.png",
+      "bytes": 2447395,
+      "md5": "9a75fe8e40e2ccd758b54fb1caa4aaa4",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP020_V5_C08_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP020",
+      "card": 5,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP020_V5_C10_IMAGE_v001.png",
+      "bytes": 2209576,
+      "md5": "ed677285acba8055c963fdef05c75474",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP020_V5_C10_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP021",
+      "card": 1,
+      "raw_source_path": "projects/이세계-쓸모상점/02_CHARACTER_BIBLE/stocking_hook_36_v2_outfits/elina/out002_market_coffee10d/E-002-3.png",
+      "bytes": 1766843,
+      "md5": "e628d6f74921a3adcf64c5b6e6745f18",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/02_CHARACTER_BIBLE/stocking_hook_36_v2_outfits/elina/out002_market_coffee10d/E-002-3.png"
+    },
+    {
+      "ep": "EP021",
+      "card": 2,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP021_V5_C02_IMAGE_v001.png",
+      "bytes": 2697541,
+      "md5": "dabddea2f852263b3f2550e6506374fa",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP021_V5_C02_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP021",
+      "card": 3,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP021_V5_C06_IMAGE_v001.png",
+      "bytes": 2066677,
+      "md5": "fac041ba62f9d11f24083a20a181b550",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP021_V5_C06_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP021",
+      "card": 4,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP021_V5_C08_IMAGE_v001.png",
+      "bytes": 2300842,
+      "md5": "c4dc8ac0bf48280d1803c436c99a04eb",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP021_V5_C08_IMAGE_v001.png"
+    },
+    {
+      "ep": "EP021",
+      "card": 5,
+      "raw_source_path": "projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP021_V5_C10_IMAGE_v001.png",
+      "bytes": 2744501,
+      "md5": "80feefa97c1137d81ff9eae20a921e94",
+      "url": "https://kinetic-tt.github.io/isekai-shop/hd_cards/projects/이세계-쓸모상점/10_IMAGE_ASSETS/EP021_V5_C10_IMAGE_v001.png"
+    }
+  ]
+}
