@@ -2526,6 +2526,7 @@
     renderCharTabs(published);
     renderCharView(published);
     scrollActiveCharChip();
+    if (changed) pushView();   /* 캐릭터 전환 = 화면 전환 한 칸(뒤로 가기 → 직전 캐릭터) */
     return changed;
   }
 
@@ -2563,6 +2564,7 @@
         if (!c || !c.outfits[idx]) return;
         activeOutfit[c.id] = idx;
         renderCharView(publishedChars());
+        pushView();   /* 착장 전환 = 화면 전환 한 칸(뒤로 가기 → 직전 착장) */
         const nb = charView.querySelector('.dex-outfit-btn[data-outfit="' + idx + '"]');
         if (nb) nb.focus({ preventScroll: true });
         return;
@@ -2681,6 +2683,7 @@
     charModal.hidden = false;
     document.body.classList.add('modal-open');
     charSheetClose.focus();
+    pushView();   /* 상세 시트 모달 열림 = 화면 전환 한 칸(뒤로 가기 → 모달 닫힘) */
   }
 
   function closeCharModal() {
@@ -2719,6 +2722,14 @@
       pop.hidden = true;
       pop.innerHTML = '';
       delete pop.dataset.hotspot;
+      /* +핀 팝업 닫기 = 직전 화면(팝업 없던 상세 시트)으로 — 뒤로 가기와 같은 결과 */
+      const st = (history.state && history.state.isekaiView) ? history.state : null;
+      const base = st && typeof st.modalBase === 'number' ? st.modalBase : 0;
+      if (histBooted && !histApplying && st && st.hotspot != null && typeof st.depth === 'number' && st.depth > base) {
+        history.back();
+      } else {
+        replaceView();
+      }
       return;
     }
     pop.innerHTML = pinPopHTML(g);
@@ -2729,6 +2740,7 @@
     if (rect.top < box.top || rect.bottom > box.bottom) {
       pop.scrollIntoView({ block: 'nearest' });
     }
+    pushView();   /* +핀 팝업 열림 = 한 칸(뒤로 가기 → 팝업만 닫힘) */
   }
 
   /* 상세 시트 — 착장 칩 · + 핀 · 코디 행 · 핀 팝업 처리 */
@@ -2738,6 +2750,7 @@
       const id = charSheetBody.dataset.char;
       activeOutfit[id] = parseInt(chip.dataset.outfit, 10);
       paintCharSheet(id);
+      pushView();   /* 모달 안 착장 전환 = 한 칸(뒤로 가기 → 직전 착장) */
       return;
     }
     const pin = e.target.closest('.pin');
@@ -2757,12 +2770,25 @@
     }
   });
 
-  charSheetClose.addEventListener('click', closeCharModal);
+  /* 닫기(✕·배경 탭·Esc)는 모달을 연 항목 바로 앞(modalBase)까지 되돌린다 — 뒤로 가기와 같은 결과(모달만 닫힘). */
+  function closeCharModalSmart() {
+    const st = (history.state && history.state.isekaiView) ? history.state : null;
+    const base = st && typeof st.modalBase === 'number' ? st.modalBase : 0;
+    if (histBooted && !histApplying && st && st.modal === 'char' && typeof st.depth === 'number' && st.depth > base) {
+      history.go(-(st.depth - base));
+      return;
+    }
+    closeCharModal();
+    replaceView();
+  }
+  charSheetClose.addEventListener('click', closeCharModalSmart);
   charModal.addEventListener('click', (e) => {
-    if (e.target === charModal || e.target.hasAttribute('data-modal-close')) closeCharModal();
+    if (e.target === charModal || e.target.hasAttribute('data-modal-close')) closeCharModalSmart();
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !charModal.hidden) closeCharModal();
+    if (e.key !== 'Escape') return;
+    if (!charModal.hidden) closeCharModalSmart();
+    else if (contactOpen) closeContactModalSmart();
   });
 
   function applyItemSearch() {
@@ -2788,18 +2814,153 @@
     if (dexTabs) dexTabs.hidden = true;
     panelChars.hidden = true;
   }
-  function selectTab(name) {
+  /* ══════════════════════════════════════════════════════════════════════════
+     HISTORY VIEW STACK — REQ-20261230-99 (모바일 뒤로 가기 = 페이지 이탈 대신 직전 화면 복귀)
+     ─ 사용자가 화면을 바꾸는 클릭(탭 전환 · 캐릭터/착장 선택 · 상세 시트 모달 열기 · 모달 안 착장 칩 ·
+       +핀 팝업 · 소환 의뢰 모달 · 검색어 입력 시작)마다 history.pushState({ isekaiView:true, ... }) 로 한 칸씩 쌓는다.
+     ─ 뒤로 가기(popstate) → 그 항목이 기억한 화면(열린 모달 → 캐릭터 상세 → 이전 탭 순)으로
+       페이지를 떠나지 않고 되돌린다.
+     ─ 첫 진입 항목(depth 0)에서의 뒤로 가기는 쌓인 칸이 없으므로 브라우저 기본 동작(페이지 이탈) 그대로.
+     ─ 닫기 버튼(✕·배경 탭·Esc)은 모달을 연 항목 바로 앞(modalBase)까지 history.go(-N) 로 되돌린다 → 뒤로 가기와 같은 결과.
+     ══════════════════════════════════════════════════════════════════════════ */
+  let currentTabName = 'items';   // 'items' | 'chars' — 현재 화면의 탭
+  let histBooted = false;         // 첫 진입 항목 태그 완료 여부(초기화 전에는 push 안 함)
+  let histApplying = false;       // popstate 로 화면을 복원하는 중(이때는 push/replace 안 함)
+  let contactOpen = false;        // 소환 의뢰(연락처) 모달 열림 여부
+  let bootViewState = null;       // 첫 진입 화면 스냅샷(state 없는 popstate 대비)
+
+  function openHotspotKey() {
+    if (!charSheetBody) return null;
+    const pop = charSheetBody.querySelector('.pin-pop');
+    return (pop && !pop.hidden && pop.dataset.hotspot != null) ? String(pop.dataset.hotspot) : null;
+  }
+
+  function viewSnapshot() {
+    const cid = activeCharId || '';
+    const modalName = (charModal && !charModal.hidden) ? 'char' : (contactOpen ? 'contact' : null);
+    return {
+      isekaiView: true,
+      tab: currentTabName,
+      char: cid,
+      outfit: (cid && activeOutfit[cid] != null) ? activeOutfit[cid] : 0,
+      modal: modalName,
+      hotspot: modalName === 'char' ? openHotspotKey() : null,
+      q: input ? input.value.trim() : ''
+    };
+  }
+
+  function sameView(a, b) {
+    if (!a || !b) return false;
+    return a.tab === b.tab && (a.char || '') === (b.char || '') && (a.outfit || 0) === (b.outfit || 0)
+      && (a.modal || null) === (b.modal || null) && (a.hotspot || null) === (b.hotspot || null)
+      && (a.q || '') === (b.q || '');
+  }
+
+  function viewUrl(v) {
+    const base = location.pathname + location.search;
+    return v.tab === 'chars' ? (base + '#chars') : base;
+  }
+
+  /* 화면 상태를 한 칸 쌓는다. 이미 기억된 상태와 같으면 쌓지 않는다. opts.search=true → 검색어로 들어온 항목. */
+  function pushView(opts) {
+    if (!histBooted || histApplying) return false;
+    const st = viewSnapshot();
+    const prev = (history.state && history.state.isekaiView) ? history.state : null;
+    if (prev && sameView(prev, st)) return false;
+    const prevDepth = (prev && typeof prev.depth === 'number') ? prev.depth : 0;
+    st.depth = prevDepth + 1;
+    if (st.modal === 'char') {
+      st.modalBase = (prev && prev.modal === 'char' && typeof prev.modalBase === 'number') ? prev.modalBase : prevDepth;
+    } else if (st.modal === 'contact') {
+      st.modalBase = (prev && prev.modal === 'contact' && typeof prev.modalBase === 'number') ? prev.modalBase : prevDepth;
+    } else {
+      st.modalBase = null;
+    }
+    st.searchEntry = !!(opts && opts.search);
+    try {
+      history.pushState(st, '', viewUrl(st));
+    } catch (e) { return false; }   /* file:// 등 히스토리 제한 환경 */
+    return true;
+  }
+
+  /* 항목을 새로 쌓지 않고 현재 항목의 상태만 갱신(같은 검색어를 이어서 타이핑할 때 등). */
+  function replaceView() {
+    if (!histBooted || histApplying) return;
+    const prev = (history.state && history.state.isekaiView) ? history.state : null;
+    const st = viewSnapshot();
+    st.depth = (prev && typeof prev.depth === 'number') ? prev.depth : 0;
+    st.modalBase = prev ? (typeof prev.modalBase === 'number' ? prev.modalBase : null) : null;
+    st.searchEntry = prev ? !!prev.searchEntry : false;
+    if (prev && sameView(prev, st)) return;
+    try {
+      history.replaceState(st, '', viewUrl(st));
+    } catch (e) {}
+  }
+
+  /* popstate — 그 항목이 기억한 화면으로 되돌린다(히스토리 추가 없음). */
+  function applyView(v) {
+    histApplying = true;
+    try {
+      const wantTab = (v && v.tab === 'chars') ? 'chars' : 'items';
+      setTabUI(wantTab);
+      const published = publishedChars();
+      if (v && v.char && published.some(function (c) { return c.id === v.char; })) {
+        activeCharId = v.char;
+        const c = published.find(function (x) { return x.id === v.char; });
+        if (c && typeof v.outfit === 'number' && c.outfits[v.outfit] && c.outfits[v.outfit].appear_ep <= EFFECTIVE_EPISODE) {
+          activeOutfit[v.char] = v.outfit;
+        }
+      }
+      if (wantTab === 'chars') renderChars();
+      if (v && v.modal === 'char') {
+        if (contactOpen) { contactOpen = false; modal.style.display = 'none'; }
+        const cid = activeCharId;
+        openCharModal(cid, activeOutfit[cid]);
+        const hs = (v.hotspot != null && v.hotspot !== '') ? parseInt(v.hotspot, 10) : -1;
+        if (hs >= 0) selectHotspot(charSheetBody, hs);
+      } else {
+        if (!charModal.hidden) closeCharModal();
+        if (v && v.modal === 'contact') {
+          contactOpen = true;
+          modal.style.display = 'flex';
+        } else if (contactOpen) {
+          contactOpen = false;
+          modal.style.display = 'none';
+        }
+      }
+      const q = (v && v.q) ? v.q : '';
+      if (input && input.value !== q) input.value = q;
+      applyItemSearch();
+    } finally {
+      histApplying = false;
+    }
+  }
+
+  window.addEventListener('popstate', function (e) {
+    if (!histBooted) return;
+    const st = e.state;
+    try {
+      if (st && st.isekaiView) applyView(st);
+      else if (bootViewState) applyView(bootViewState);
+    } catch (err) { /* 화면 복원 실패가 페이지를 막지 않게 */ }
+  });
+
+  function setTabUI(name) {
     if (!SHOW_CHAR_DEX) name = 'items';
     const isItems = name === 'items';
+    currentTabName = isItems ? 'items' : 'chars';
     tabItems.setAttribute('aria-selected', String(isItems));
     tabChars.setAttribute('aria-selected', String(!isItems));
     tabItems.tabIndex = isItems ? 0 : -1;
     tabChars.tabIndex = isItems ? -1 : 0;
     panelItems.hidden = !isItems;
     panelChars.hidden = isItems;
-    try {
-      history.replaceState(null, '', isItems ? (location.pathname + location.search) : '#chars');
-    } catch (e) { /* file:// 등 히스토리 제한 무시 */ }
+  }
+  /* 탭 클릭 → 화면 전환 한 칸 쌓기(뒤로 가기 = 직전 탭 복귀) */
+  function selectTab(name) {
+    if (!SHOW_CHAR_DEX) name = 'items';
+    setTabUI(name);
+    pushView();
   }
   tabItems.addEventListener('click', () => selectTab('items'));
   tabChars.addEventListener('click', () => selectTab('chars'));
@@ -2818,6 +2979,24 @@
   if (SHOW_CHAR_DEX) renderChars();
   applyItemSearch();
   input.addEventListener('input', applyItemSearch);
+  /* 검색으로 목록이 바뀌는 것도 화면 전환 — 빈 검색창에서 첫 입력 때 한 칸 쌓고(뒤로 가기 → 검색 전 목록),
+     이어서 타이핑할 때는 그 항목만 갱신, 검색어를 지우면 쌓아 둔 검색 항목을 되돌린다. */
+  input.addEventListener('input', function () {
+    if (!histBooted || histApplying) return;
+    const q = input.value.trim();
+    const cur = (history.state && history.state.isekaiView) ? history.state : null;
+    const prevQ = cur ? (cur.q || '') : '';
+    if (q === prevQ) return;
+    if (q && !prevQ) {
+      pushView({ search: true });
+    } else if (q) {
+      replaceView();
+    } else if (cur && cur.searchEntry && typeof cur.depth === 'number' && cur.depth > 0) {
+      history.back();
+    } else {
+      replaceView();
+    }
+  });
   if (SHOW_CHAR_DEX && location.hash === '#chars') selectTab('chars');
 
   /* ?preview=all&ep=N 딥링크 — 관제실 회차 카드 '🔍 홈피 미리보기' 버튼 (미리보기 모드에서만 동작)
@@ -2866,14 +3045,28 @@
   })();
 
   const modal = document.getElementById('contactModal');
-  document.getElementById('openContact').addEventListener('click', () => {
-    modal.style.display = 'flex';
-  });
-  document.getElementById('closeContact').addEventListener('click', () => {
+  function closeContactModal() {
+    contactOpen = false;
     modal.style.display = 'none';
+  }
+  function closeContactModalSmart() {
+    const st = (history.state && history.state.isekaiView) ? history.state : null;
+    const base = st && typeof st.modalBase === 'number' ? st.modalBase : 0;
+    if (histBooted && !histApplying && st && st.modal === 'contact' && typeof st.depth === 'number' && st.depth > base) {
+      history.go(-(st.depth - base));
+      return;
+    }
+    closeContactModal();
+    replaceView();
+  }
+  document.getElementById('openContact').addEventListener('click', () => {
+    contactOpen = true;
+    modal.style.display = 'flex';
+    pushView();   /* 소환 의뢰 모달 열림 = 한 칸(뒤로 가기 → 모달 닫힘) */
   });
+  document.getElementById('closeContact').addEventListener('click', closeContactModalSmart);
   modal.addEventListener('click', (e) => {
-    if (e.target === modal) modal.style.display = 'none';
+    if (e.target === modal) closeContactModalSmart();
   });
 
   const emailAddr = 'isekai.shop.biz@gmail.com';
@@ -2908,6 +3101,22 @@
       /* clipboard unavailable: email text stays selectable */
     }
   });
+
+  /* ── HISTORY VIEW STACK 초기화 (REQ-20261230-99) ──
+     첫 진입 항목을 '지금 화면 그대로'(depth 0) 로 태그한다(replaceState — 항목 추가 없음).
+     이 항목에서 더 뒤로 가면 쌓인 칸이 없으므로 브라우저 기본(페이지 이탈) 그대로. */
+  (function initHistoryViewStack() {
+    if (!window.history || !history.pushState || !history.replaceState) return;
+    try {
+      const st = viewSnapshot();
+      st.depth = 0;
+      st.modalBase = st.modal ? 0 : null;
+      st.searchEntry = false;
+      bootViewState = st;
+      history.replaceState(st, '', location.href);
+      histBooted = true;
+    } catch (e) { /* file:// 등 히스토리 제한 환경: 스택 기능만 끄고 기존 동작 유지 */ }
+  })();
 </script>
 
 <script>
