@@ -1257,23 +1257,6 @@
   }
   .goods-item.is-active .goods-name { color: var(--gold-bright); }
   .goods-item.is-active .goods-caret { transform: rotate(180deg); color: var(--gold-bright); opacity: 1; }
-  .goods-link {
-    flex: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 34px;
-    padding: 0 12px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 800;
-    text-decoration: none;
-    color: #1c1400;
-    background: var(--buy-bg);
-    box-shadow: var(--buy-shadow);
-    white-space: nowrap;
-  }
-  .goods-link:active { transform: scale(0.97); }
 
   /* ── 착장 전환 칩 (공개된 착장이 2개 이상일 때만 표시 · 미공개 착장은 숨김) ── */
   .outfit-chips {
@@ -1649,7 +1632,7 @@
     </div>
   </div>
 
-<script src="links.js?v=202612311941"></script>
+<script src="links.js?v=202612312024"></script>
 <script>
   /* ══════════════════════════════════════════════════════════════════════
      이세계 쓸모상점 도감 — 에피소드 연동 자동 해금
@@ -1668,12 +1651,12 @@
      ─ 캐릭터·펫 프로필(기본 스펙·대표 명대사/울음·깨알 TMI): CHARACTERS[i].profile
        TMI 줄은 tmi.ep <= EFFECTIVE_EPISODE 인 줄만 표시합니다(미해금 줄은 렌더하지 않음).
        쿼리 없는 일반 방문자는 EFFECTIVE_EPISODE = PUBLISHED_EPISODE (기존과 100% 동일, 스포 0%).
-     ─ 코디·소품 제휴 링크: link 값이 있는 아이템에만 버튼을 표시합니다(링크 없는 아이템은 이름·설화만).
+     ─ 코디(착장) 소품 목록: 이름·설화만 표시합니다. 코디 링크(제휴 URL·바로 보기·보러 가기)는 제거됨(REQ-20261231-40).
      ══════════════════════════════════════════════════════════════════════ */
   /* 자산 캐시 버전 — index.html·링크·썸네일·캐릭터 이미지가 바뀌면 이 값 하나만 올리면
      links.js?v= · JS가 렌더하는 로컬 이미지 URL 끝에 ?v= 가 자동으로 붙는다(외부 http(s):// URL 제외).
      관제실 link_sync.py push 도 이 값을 자동으로 올린다. */
-  const ASSET_VER = '202612311941';
+  const ASSET_VER = '202612312024';
 
   const PUBLISHED_EPISODE = 8;
 
@@ -2248,9 +2231,9 @@
     }
   ];
 
-  /* 링크 오버레이 — links.js(window.SHOP_LINKS)가 제휴 링크의 단일 원천이다(관제실 link_registry → link_sync.py 생성).
+  /* 링크 오버레이 — links.js(window.SHOP_LINKS)가 아이템(소품) 제휴 링크의 단일 원천이다(관제실 link_registry → link_sync.py 생성).
      links.js 가 없으면 index.html 기존 값을 그대로 둔다(하위호환).
-     items: 쿠팡(it.link) · 네이버(it.naver) 병기 / coords: 핫스팟 이름(name) 대조 후 일치할 때만 연결(순서 변경 시 다른 상품으로 연결 0). */
+     items: 쿠팡(it.link) · 네이버(it.naver) 병기. 코디(착장) 링크는 제거됨(REQ-20261231-40 · links.js coords 미사용). */
   (function applyShopLinks() {
     const LK = (typeof window !== 'undefined' && window.SHOP_LINKS) ? window.SHOP_LINKS : null;
     if (!LK) return;
@@ -2259,16 +2242,6 @@
       const s = lkItems[it.code] || {};
       it.link = s.coupang || '';
       it.naver = s.naver || '';
-    });
-    const lkCoords = LK.coords || {};
-    CHARACTERS.forEach(function (c) {
-      (c.outfits || []).forEach(function (o) {
-        const oid = String(o.id || '').toLowerCase().replace(/[^a-z0-9]+/g, '') || 'out';
-        (o.hotspots || []).forEach(function (h, i) {
-          const s = lkCoords[String(c.id).toLowerCase() + '_' + oid + '_' + (i + 1)];
-          h.link = (s && s.name === h.name) ? (s.url || '') : '';
-        });
-      });
     });
   })();
 
@@ -2367,12 +2340,9 @@
   const activeOutfit = {};
 
   function pinPopHTML(g) {
-    const act = g.link
-      ? '<a class="goods-link" href="' + g.link + '" target="_blank" rel="noopener">바로 보기</a>'
-      : '';
     const lore = g.lore ? '<p class="pin-pop-lore">' + g.lore + '</p>' : '';
     return '<div class="pin-pop-head"><div class="pin-pop-text"><span class="pin-pop-kicker">이 아이템은?</span><strong class="pin-pop-name">' + g.name + '</strong></div>'
-      + act + '<button class="pin-pop-close" type="button" aria-label="아이템 정보 닫기">✕</button></div>'
+      + '<button class="pin-pop-close" type="button" aria-label="아이템 정보 닫기">✕</button></div>'
       + lore;
   }
 
@@ -2652,17 +2622,14 @@
       : '<div class="char-noimg" role="img" aria-label="' + esc(c.name) + ' ' + esc(outfit.chip) + ' 마스터 이미지 준비 중">'
         + '<b aria-hidden="true">✦</b><span>' + esc(c.name) + ' · ' + esc(outfit.chip) + '</span><small>마스터 이미지 준비 중</small></div>';
 
-    /* 코디·소품 — 제휴 링크가 있는 아이템에만 '보러 가기' 버튼을 붙입니다. */
+    /* 코디(착장) 소품 목록 — 이름·설화만 표시(제휴 링크 버튼은 2026-12-31 REQ-20261231-40 으로 제거). */
     const goods = outfit.hotspots.map((g, i) => {
       if (isStockingHotspot(g)) return '';
-      const act = g.link
-        ? '<a class="goods-link" href="' + g.link + '" target="_blank" rel="noopener">보러 가기</a>'
-        : '';
       return '<li class="goods-item" data-hotspot="' + i + '">'
         + '<button class="goods-pick" type="button" data-hotspot="' + i + '" aria-expanded="false">'
         + '<span class="goods-name">' + esc(g.name) + '</span>'
         + '<span class="goods-caret" aria-hidden="true">▾</span></button>'
-        + act + '</li>';
+        + '</li>';
     }).join('');
     const goodsBlock = goods
       ? '<div class="goods-label">비슷한 분위기 코디·소품</div><ul class="goods-list">' + goods + '</ul>'
